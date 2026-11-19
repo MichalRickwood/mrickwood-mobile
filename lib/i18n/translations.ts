@@ -848,6 +848,20 @@ export interface Dict {
     unsavedBody: string;
     unsavedStay: string;
     unsavedDiscard: string;
+    payCta: string;
+    payTitle: string;
+    payBody: string;
+    payCard: string;
+    payInvoice: string;
+    payCancel: string;
+    payConfirmTitle: string;
+    payConfirmBody: string;
+    payConfirm: string;
+    payNote: string;
+    paidNotice: string;
+    checkoutNotice: string;
+    proformaNotice: string;
+    payFailed: string;
   };
   companyLookup: {
     label: string;
@@ -3708,6 +3722,20 @@ const cs: Dict = {
     unsavedBody: "Máte vybrané nové země, které ještě nebyly uloženy. Opravdu chcete jít zpět?",
     unsavedStay: "Zůstat",
     unsavedDiscard: "Zahodit a jít zpět",
+    payCta: "Zaplatit",
+    payTitle: "Zkušební doba už proběhla",
+    payBody: "Vybrané země zaplatíte kartou, nebo zálohovou fakturou.",
+    payCard: "Kartou",
+    payInvoice: "Zálohovou fakturou",
+    payCancel: "Zrušit",
+    payConfirmTitle: "Potvrdit platbu",
+    payConfirmBody: "Z uložené karty strhneme {castka}. Země se zapnou hned, do konce současného období.",
+    payConfirm: "Zaplatit",
+    payNote: "Zkušební doba je jen jednou. Další země zaplatíte kartou, nebo zálohovou fakturou.",
+    paidNotice: "Zaplaceno, země jsou zapnuté.",
+    checkoutNotice: "Po dokončení platby se země zapnou samy.",
+    proformaNotice: "Zálohovou fakturu {cislo} jsme poslali e-mailem. Země se zapnou po připsání platby.",
+    payFailed: "Platba se nepovedla.",
   },
   companyLookup: {
     label: "Fakturační údaje (firma)",
@@ -4639,6 +4667,20 @@ const en: Dict = {
     unsavedBody: "You have selected new countries that haven't been saved. Go back anyway?",
     unsavedStay: "Stay",
     unsavedDiscard: "Discard and go back",
+    payCta: "Pay",
+    payTitle: "Your free trial has ended",
+    payBody: "Pay for the selected countries by card or by proforma invoice.",
+    payCard: "By card",
+    payInvoice: "Proforma invoice",
+    payCancel: "Cancel",
+    payConfirmTitle: "Confirm payment",
+    payConfirmBody: "We will charge {castka} to your saved card. The countries switch on right away until the end of the current period.",
+    payConfirm: "Pay",
+    payNote: "The free trial is available only once. Pay for more countries by card or by proforma invoice.",
+    paidNotice: "Paid, the countries are on.",
+    checkoutNotice: "The countries switch on automatically once the payment is complete.",
+    proformaNotice: "We have emailed proforma invoice {cislo}. The countries switch on once the payment arrives.",
+    payFailed: "Payment failed.",
   },
   companyLookup: {
     label: "Billing details (company)",
@@ -5572,6 +5614,20 @@ const de: Dict = {
     unsavedBody: "Sie haben neue Länder ausgewählt, die noch nicht gespeichert wurden. Trotzdem zurück?",
     unsavedStay: "Bleiben",
     unsavedDiscard: "Verwerfen und zurück",
+    payCta: "Bezahlen",
+    payTitle: "Ihre Testphase ist abgelaufen",
+    payBody: "Bezahlen Sie die ausgewählten Länder per Karte oder per Vorausrechnung.",
+    payCard: "Per Karte",
+    payInvoice: "Vorausrechnung",
+    payCancel: "Abbrechen",
+    payConfirmTitle: "Zahlung bestätigen",
+    payConfirmBody: "Wir belasten Ihre gespeicherte Karte mit {castka}. Die Länder werden sofort bis zum Ende des laufenden Zeitraums freigeschaltet.",
+    payConfirm: "Bezahlen",
+    payNote: "Die Testphase gibt es nur einmal. Weitere Länder bezahlen Sie per Karte oder per Vorausrechnung.",
+    paidNotice: "Bezahlt, die Länder sind freigeschaltet.",
+    checkoutNotice: "Nach Abschluss der Zahlung werden die Länder automatisch freigeschaltet.",
+    proformaNotice: "Wir haben Ihnen die Vorausrechnung {cislo} per E-Mail geschickt. Die Länder werden nach Zahlungseingang freigeschaltet.",
+    payFailed: "Die Zahlung ist fehlgeschlagen.",
   },
   companyLookup: {
     label: "Rechnungsdaten (Firma)",
@@ -6503,6 +6559,20 @@ const sk: Dict = {
     unsavedBody: "Vybrali ste nové krajiny, ktoré neboli uložené. Chcete sa aj tak vrátiť?",
     unsavedStay: "Zostať",
     unsavedDiscard: "Zahodiť a vrátiť sa",
+    payCta: "Zaplatiť",
+    payTitle: "Skúšobná doba už prebehla",
+    payBody: "Vybrané krajiny zaplatíte kartou alebo zálohovou faktúrou.",
+    payCard: "Kartou",
+    payInvoice: "Zálohovou faktúrou",
+    payCancel: "Zrušiť",
+    payConfirmTitle: "Potvrdiť platbu",
+    payConfirmBody: "Z uloženej karty strhneme {castka}. Krajiny sa zapnú hneď, do konca súčasného obdobia.",
+    payConfirm: "Zaplatiť",
+    payNote: "Skúšobná doba je len raz. Ďalšie krajiny zaplatíte kartou alebo zálohovou faktúrou.",
+    paidNotice: "Zaplatené, krajiny sú zapnuté.",
+    checkoutNotice: "Po dokončení platby sa krajiny zapnú samy.",
+    proformaNotice: "Zálohovú faktúru {cislo} sme poslali e-mailom. Krajiny sa zapnú po pripísaní platby.",
+    payFailed: "Platba sa nepodarila.",
   },
   companyLookup: {
     label: "Fakturačné údaje (firma)",
@@ -7434,6 +7504,20 @@ const fr: Dict = {
     unsavedBody: "Vous avez sélectionné de nouveaux pays qui n'ont pas été enregistrés. Revenir quand même ?",
     unsavedStay: "Rester",
     unsavedDiscard: "Abandonner et revenir",
+    payCta: "Payer",
+    payTitle: "Votre essai gratuit est terminé",
+    payBody: "Payez les pays sélectionnés par carte ou par facture d'acompte.",
+    payCard: "Par carte",
+    payInvoice: "Facture d'acompte",
+    payCancel: "Annuler",
+    payConfirmTitle: "Confirmer le paiement",
+    payConfirmBody: "Nous débiterons {castka} sur votre carte enregistrée. Les pays sont activés immédiatement jusqu'à la fin de la période en cours.",
+    payConfirm: "Payer",
+    payNote: "L'essai gratuit n'est possible qu'une fois. Payez les autres pays par carte ou par facture d'acompte.",
+    paidNotice: "Payé, les pays sont activés.",
+    checkoutNotice: "Les pays seront activés automatiquement une fois le paiement effectué.",
+    proformaNotice: "Nous vous avons envoyé la facture d'acompte {cislo} par e-mail. Les pays seront activés dès réception du paiement.",
+    payFailed: "Le paiement a échoué.",
   },
   companyLookup: {
     label: "Coordonnées de facturation (entreprise)",
@@ -8365,6 +8449,20 @@ const it: Dict = {
     unsavedBody: "Hai selezionato nuovi paesi che non sono stati salvati. Tornare indietro comunque?",
     unsavedStay: "Resta",
     unsavedDiscard: "Annulla e torna indietro",
+    payCta: "Paga",
+    payTitle: "Il periodo di prova è terminato",
+    payBody: "Paga i paesi selezionati con carta o con fattura proforma.",
+    payCard: "Con carta",
+    payInvoice: "Fattura proforma",
+    payCancel: "Annulla",
+    payConfirmTitle: "Conferma il pagamento",
+    payConfirmBody: "Addebiteremo {castka} sulla carta salvata. I paesi si attivano subito fino alla fine del periodo in corso.",
+    payConfirm: "Paga",
+    payNote: "Il periodo di prova è disponibile una sola volta. Paga gli altri paesi con carta o con fattura proforma.",
+    paidNotice: "Pagato, i paesi sono attivi.",
+    checkoutNotice: "I paesi si attiveranno automaticamente a pagamento completato.",
+    proformaNotice: "Ti abbiamo inviato via e-mail la fattura proforma {cislo}. I paesi si attivano all'arrivo del pagamento.",
+    payFailed: "Pagamento non riuscito.",
   },
   companyLookup: {
     label: "Dati di fatturazione (azienda)",

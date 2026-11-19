@@ -10,6 +10,7 @@ import { endpoints } from "@/lib/endpoints";
 import { ApiError } from "@/lib/api";
 import MatchCard from "@/components/MatchCard";
 import LeadsPaywall from "@/components/LeadsPaywall";
+import SortPickerModal, { type SortKey } from "@/components/SortPickerModal";
 import { useToggleTenderPreference } from "@/lib/use-tender-preference";
 import { useTheme } from "@/lib/theme-context";
 import { useI18n } from "@/lib/i18n";
@@ -24,13 +25,17 @@ export default function StarredScreen() {
   const { t } = useI18n();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const [view, setView] = useState<ListView>("starred");
+  // Řazení jako na webu (server řadí seradTendry podle sort), sdílený výběr se Zakázkami.
+  const [sort, setSort] = useState<SortKey>("newest");
+  const [sortPickerOpen, setSortPickerOpen] = useState(false);
 
   const q = useInfiniteQuery({
-    queryKey: ["matches", view],
+    queryKey: ["matches", view, sort],
     initialPageParam: null as string | null,
     queryFn: ({ pageParam }) =>
       endpoints.myMatches({
         view,
+        ...(sort !== "newest" ? { sort } : {}),
         ...(pageParam ? { cursor: pageParam } : {}),
       }),
     getNextPageParam: (last) => last.nextCursor ?? undefined,
@@ -135,10 +140,31 @@ export default function StarredScreen() {
           ) : null
         }
       />
+      <SortPickerModal
+        visible={sortPickerOpen}
+        value={sort}
+        onClose={() => setSortPickerOpen(false)}
+        onPick={setSort}
+      />
       <View style={styles.header}>
-        <Text style={styles.title}>
-          {view === "starred" ? t("matches", "starredTab") : t("matches", "excludedTab")}
-        </Text>
+        <View style={styles.titleRow}>
+          <Text style={styles.title}>
+            {view === "starred" ? t("matches", "starredTab") : t("matches", "excludedTab")}
+          </Text>
+          <Pressable
+            onPress={() => setSortPickerOpen(true)}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={t("filters", "sortTitle")}
+            style={({ pressed }) => [
+              styles.sortBtn,
+              sort !== "newest" && styles.sortBtnActive,
+              pressed && { opacity: 0.7 },
+            ]}
+          >
+            <Text style={[styles.sortIcon, sort !== "newest" && styles.sortIconActive]}>⇅</Text>
+          </Pressable>
+        </View>
         <View style={styles.segWrap}>
           <Pressable
             onPress={() => setView("starred")}
@@ -177,6 +203,20 @@ const makeStyles = (colors: Colors) =>
     reverse: { flexDirection: "column-reverse" },
     header: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.md },
     title: { fontSize: fontSize.xxl, fontWeight: "700", color: colors.text, letterSpacing: -0.5 },
+    titleRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+    sortBtn: {
+      width: 36,
+      height: 36,
+      borderRadius: radius.full,
+      borderWidth: 1,
+      borderColor: colors.border,
+      backgroundColor: colors.card,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    sortBtnActive: { backgroundColor: colors.accent, borderColor: colors.accent },
+    sortIcon: { fontSize: 16, color: colors.textSubtle },
+    sortIconActive: { color: colors.accentForeground },
     subtitle: { fontSize: fontSize.sm, color: colors.textSubtle, marginTop: spacing.xs },
     segWrap: {
       flexDirection: "row",

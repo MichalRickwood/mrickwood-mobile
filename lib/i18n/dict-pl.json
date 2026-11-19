@@ -955,7 +955,21 @@
     "unsavedTitle": "Niezapisany wybór",
     "unsavedBody": "Wybrano nowe kraje, które nie zostały zapisane. Mimo to wrócić?",
     "unsavedStay": "Zostań",
-    "unsavedDiscard": "Odrzuć i wróć"
+    "unsavedDiscard": "Odrzuć i wróć",
+    "payCta": "Zapłać",
+    "payTitle": "Okres próbny już minął",
+    "payBody": "Za wybrane kraje zapłacisz kartą lub fakturą zaliczkową.",
+    "payCard": "Kartą",
+    "payInvoice": "Fakturą zaliczkową",
+    "payCancel": "Anuluj",
+    "payConfirmTitle": "Potwierdź płatność",
+    "payConfirmBody": "Obciążymy zapisaną kartę kwotą {castka}. Kraje włączą się od razu, do końca bieżącego okresu.",
+    "payConfirm": "Zapłać",
+    "payNote": "Okres próbny jest tylko raz. Za kolejne kraje zapłacisz kartą lub fakturą zaliczkową.",
+    "paidNotice": "Zapłacono, kraje są włączone.",
+    "checkoutNotice": "Po zakończeniu płatności kraje włączą się same.",
+    "proformaNotice": "Fakturę zaliczkową {cislo} wysłaliśmy e-mailem. Kraje włączą się po zaksięgowaniu płatności.",
+    "payFailed": "Płatność nie powiodła się."
   },
   "companyLookup": {
     "label": "Dane do faktury (firma)",

@@ -36,6 +36,7 @@ import PurchaseModal from "@/components/PurchaseModal";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import * as Localization from "expo-localization";
+import * as WebBrowser from "expo-web-browser";
 import { endpoints } from "@/lib/endpoints";
 import { markGuidePending } from "@/lib/guide";
 import { useI18n, bcp47 } from "@/lib/i18n";
@@ -129,6 +130,16 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
       if (s.service === "LEADS" && s.scope && isLive(s)) set.add(s.scope);
     }
     return set;
+  }, [subRows]);
+  // Zkušební doba je jen jednou (web /onboarding/countries, 30. 10. 2026): kdo už LEADS měl
+  // a trial mu neběží, další země platí. Batch trial by server odmítl 409.
+  const poTrialu = useMemo(() => {
+    const now = Date.now();
+    const leads = subRows.filter((s) => s.service === "LEADS");
+    const trialBezi = leads.some(
+      (s) => s.state === "TRIAL" && (!s.trialEndsAt || new Date(s.trialEndsAt).getTime() >= now),
+    );
+    return leads.length > 0 && !trialBezi;
   }, [subRows]);
   // Stav per aktivní země — „Zkušební období do…" / „Aktivní do…" v řádku.
   const rowByScope = useMemo(() => {
@@ -255,6 +266,11 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
       await endpoints.updateProfileV2({ country: derived }).catch(() => {});
     }
 
+    if (poTrialu) {
+      zvolitPlatbu();
+      return;
+    }
+
     setActivating(true);
     setError(null);
     try {
@@ -287,13 +303,92 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
     }
   }
 
+  async function poPlatbe(zprava: string) {
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["account-subscriptions"] }),
+      qc.invalidateQueries({ queryKey: ["billing"] }),
+      qc.invalidateQueries({ queryKey: ["service", "leads"] }),
+      qc.invalidateQueries({ queryKey: ["matches"] }),
+    ]);
+    setNotice(zprava);
+  }
+
+  /** Po trialu: výběr Kartou / Zálohovou fakturou (stejné API jako web). */
+  function zvolitPlatbu() {
+    const zeme = newSelections;
+    Alert.alert(t("onboardingCountries", "payTitle"), t("onboardingCountries", "payBody"), [
+      { text: t("onboardingCountries", "payCancel"), style: "cancel" },
+      { text: t("onboardingCountries", "payInvoice"), onPress: () => void zaplatitFakturou(zeme) },
+      { text: t("onboardingCountries", "payCard"), onPress: () => void zaplatitKartou(zeme) },
+    ]);
+  }
+
+  async function zaplatitKartou(zeme: string[]) {
+    setActivating(true);
+    setError(null);
+    try {
+      const v = await endpoints.addLeadsCountries(zeme, true);
+      if (v.stav === "faktura") return await zaplatitFakturou(zeme);
+      if (v.stav === "checkout") {
+        await WebBrowser.openBrowserAsync(v.url);
+        return await poPlatbe(t("onboardingCountries", "checkoutNotice"));
+      }
+      if (v.stav === "zaplaceno") return await poPlatbe(t("onboardingCountries", "paidNotice"));
+      // Běžící předplatné: doplatek z uložené karty až po potvrzení částky.
+      Alert.alert(
+        t("onboardingCountries", "payConfirmTitle"),
+        t("onboardingCountries", "payConfirmBody", { castka: v.castka }),
+        [
+          { text: t("onboardingCountries", "payCancel"), style: "cancel" },
+          {
+            text: t("onboardingCountries", "payConfirm"),
+            onPress: async () => {
+              setActivating(true);
+              try {
+                const z = await endpoints.addLeadsCountries(zeme, false);
+                if (z.stav === "checkout") {
+                  await WebBrowser.openBrowserAsync(z.url);
+                  await poPlatbe(t("onboardingCountries", "checkoutNotice"));
+                } else await poPlatbe(t("onboardingCountries", "paidNotice"));
+              } catch (e) {
+                setError(e instanceof Error ? e.message : t("onboardingCountries", "payFailed"));
+              } finally {
+                setActivating(false);
+              }
+            },
+          },
+        ],
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("onboardingCountries", "payFailed"));
+    } finally {
+      setActivating(false);
+    }
+  }
+
+  async function zaplatitFakturou(zeme: string[]) {
+    setActivating(true);
+    setError(null);
+    try {
+      const billing = await endpoints.getBilling().catch(() => null);
+      const cycle = billing?.billingCycle === "YEARLY" ? "YEARLY" : "MONTHLY";
+      const p = await endpoints.createProforma(cycle, zeme);
+      await poPlatbe(t("onboardingCountries", "proformaNotice", { cislo: p.invoiceNumber }));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("onboardingCountries", "payFailed"));
+    } finally {
+      setActivating(false);
+    }
+  }
+
   function countryLabel(code: string): string {
     const c = countries?.find((x) => x.code === code);
     return c ? (c.labels as Record<string, string>)[locale] ?? c.labels.en : code;
   }
 
   // iOS Apple IAP: přímý nákup země v Nastavení (placené předplatné přes StoreKit).
-  const iapEnabled = Platform.OS === "ios" && isIapAvailable() && mode === "settings";
+  // iOS po trialu platí jen přes Apple IAP i v onboardingu (žádný jiný platební mechanismus, 3.1.1).
+  const iapEnabled = Platform.OS === "ios" && isIapAvailable() && (mode === "settings" || poTrialu);
 
   async function invalidateAfterIap() {
     await Promise.all([
@@ -455,7 +550,9 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
   // konstantní šířku (title jinak hopká mezi slotama když se button objeví/zmizí).
   const ctaLabel = activating
     ? t("onboardingCountries", "activating")
-    : mode === "settings"
+    : poTrialu
+      ? t("onboardingCountries", "payCta")
+      : mode === "settings"
       ? t("onboardingCountries", "addSelected")
       : hasActiveTrial
         ? t("onboardingCountries", "ctaAddToTrial")
@@ -537,7 +634,9 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
             {mode === "onboarding" && (
               <>
                 <Text style={styles.subtitle}>{t("onboardingCountries", "subtitle")}</Text>
-                <Text style={styles.trialNote}>{t("onboardingCountries", "trialNote")}</Text>
+                <Text style={styles.trialNote}>
+                  {t("onboardingCountries", poTrialu ? "payNote" : "trialNote")}
+                </Text>
               </>
             )}
             {error && (

@@ -747,7 +747,21 @@
     "unsavedTitle": "未保存の選択",
     "unsavedBody": "保存されていない国が選択されています。このまま戻りますか？",
     "unsavedStay": "このまま留まる",
-    "unsavedDiscard": "破棄して戻る"
+    "unsavedDiscard": "破棄して戻る",
+    "payCta": "支払う",
+    "payTitle": "無料トライアルは終了しました",
+    "payBody": "選択した国はカードまたは前払い請求書でお支払いください。",
+    "payCard": "カード",
+    "payInvoice": "前払い請求書",
+    "payCancel": "キャンセル",
+    "payConfirmTitle": "支払いの確認",
+    "payConfirmBody": "保存済みのカードに{castka}を請求します。国はすぐに有効になり、現在の期間の終わりまで利用できます。",
+    "payConfirm": "支払う",
+    "payNote": "無料トライアルは1回のみです。追加の国はカードまたは前払い請求書でお支払いください。",
+    "paidNotice": "支払い完了、国が有効になりました。",
+    "checkoutNotice": "支払いが完了すると国は自動的に有効になります。",
+    "proformaNotice": "前払い請求書{cislo}をメールでお送りしました。入金確認後に国が有効になります。",
+    "payFailed": "支払いに失敗しました。"
   },
   "companyLookup": {
     "label": "請求先情報（会社）",

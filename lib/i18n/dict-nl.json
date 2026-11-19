@@ -955,7 +955,21 @@
     "unsavedTitle": "Niet-opgeslagen selectie",
     "unsavedBody": "U heeft nieuwe landen geselecteerd die nog niet zijn opgeslagen. Toch teruggaan?",
     "unsavedStay": "Blijven",
-    "unsavedDiscard": "Wijzigingen verwijderen en teruggaan"
+    "unsavedDiscard": "Wijzigingen verwijderen en teruggaan",
+    "payCta": "Betalen",
+    "payTitle": "Je proefperiode is voorbij",
+    "payBody": "Betaal de gekozen landen per kaart of met een voorschotfactuur.",
+    "payCard": "Per kaart",
+    "payInvoice": "Voorschotfactuur",
+    "payCancel": "Annuleren",
+    "payConfirmTitle": "Betaling bevestigen",
+    "payConfirmBody": "We schrijven {castka} af van je opgeslagen kaart. De landen worden meteen geactiveerd tot het einde van de huidige periode.",
+    "payConfirm": "Betalen",
+    "payNote": "De proefperiode is er maar één keer. Betaal extra landen per kaart of met een voorschotfactuur.",
+    "paidNotice": "Betaald, de landen zijn actief.",
+    "checkoutNotice": "De landen worden automatisch geactiveerd zodra de betaling rond is.",
+    "proformaNotice": "We hebben voorschotfactuur {cislo} gemaild. De landen worden geactiveerd zodra de betaling binnen is.",
+    "payFailed": "Betaling mislukt."
   },
   "companyLookup": {
     "label": "Facturatiegegevens (bedrijf)",

@@ -955,7 +955,21 @@
     "unsavedTitle": "Selección sin guardar",
     "unsavedBody": "Ha seleccionado nuevos países que no han sido guardados. ¿Desea volver igualmente?",
     "unsavedStay": "Permanecer",
-    "unsavedDiscard": "Descartar y volver"
+    "unsavedDiscard": "Descartar y volver",
+    "payCta": "Pagar",
+    "payTitle": "Tu periodo de prueba ha terminado",
+    "payBody": "Paga los países seleccionados con tarjeta o con factura proforma.",
+    "payCard": "Con tarjeta",
+    "payInvoice": "Factura proforma",
+    "payCancel": "Cancelar",
+    "payConfirmTitle": "Confirmar pago",
+    "payConfirmBody": "Cargaremos {castka} en tu tarjeta guardada. Los países se activan de inmediato hasta el final del periodo actual.",
+    "payConfirm": "Pagar",
+    "payNote": "La prueba gratuita solo es posible una vez. Paga más países con tarjeta o con factura proforma.",
+    "paidNotice": "Pagado, los países están activos.",
+    "checkoutNotice": "Los países se activarán automáticamente cuando se complete el pago.",
+    "proformaNotice": "Te hemos enviado por correo la factura proforma {cislo}. Los países se activan cuando llegue el pago.",
+    "payFailed": "El pago no se ha realizado."
   },
   "companyLookup": {
     "label": "Datos de facturación (empresa)",

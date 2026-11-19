@@ -829,7 +829,8 @@ export const endpoints = {
   },
 
   // Proforma faktura (pro INVOICE režim) — v2
-  createProforma: async (cycle: BillingCycle) => {
+  // `scopes` = LEADS země navíc (placení zemí po trialu, stejně jako web /onboarding/countries).
+  createProforma: async (cycle: BillingCycle, scopes?: string[]) => {
     const r = await api.post<{
       data: {
         invoiceId: string;
@@ -838,8 +839,20 @@ export const endpoints = {
         dueDate: string;
         cycle: BillingCycle;
       };
-    }>("/api/v2/account/billing/proforma", { cycle });
+    }>("/api/v2/account/billing/proforma", scopes?.length ? { cycle, scopes } : { cycle });
     return { ok: true as const, ...r.data };
+  },
+  // Přidání LEADS zemí po trialu kartou (web pridatZemeKartou): běžící předplatné → doplatek
+  // z uložené karty (nahled vrátí jen částku), bez něj Stripe Checkout, platba fakturou → „faktura".
+  addLeadsCountries: async (scopes: string[], nahled: boolean) => {
+    const r = await api.post<{
+      data:
+        | { stav: "potvrdit"; castka: string }
+        | { stav: "zaplaceno"; zeme: string[] }
+        | { stav: "checkout"; url: string }
+        | { stav: "faktura" };
+    }>("/api/v2/account/billing/zeme", { scopes, nahled });
+    return r.data;
   },
   deleteProforma: async () => {
     await api.delete("/api/v2/account/billing/proforma");
