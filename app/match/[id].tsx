@@ -88,8 +88,17 @@ export default function MatchDetailScreen() {
 
   const markViewed = useMutation({
     mutationFn: (matchId: string) => endpoints.markViewed(matchId),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["matches"] });
+    // „Viděno“ se zapíše rovnou do načtených seznamů. Dřív se kvůli tomu znovu stahoval celý
+    // seznam (všechny načtené stránky) a po návratu z detailu seznam odskočil nahoru.
+    onSuccess: (_d, matchId) => {
+      const ted = new Date().toISOString();
+      const oznac = (m: LeadMatchRow) => (m.matchId === matchId && !m.viewedAt ? { ...m, viewedAt: ted } : m);
+      qc.setQueriesData<CachedShape>({ queryKey: ["matches"] }, (data) => {
+        if (!data) return data;
+        if ("pages" in data) return { ...data, pages: data.pages.map((p) => ({ ...p, matches: p.matches.map(oznac) })) };
+        if ("matches" in data) return { ...data, matches: data.matches.map(oznac) };
+        return data;
+      });
     },
   });
 

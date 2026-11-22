@@ -59,8 +59,11 @@ export default function StarredScreen() {
   const empty = !q.isLoading && matches.length === 0;
   const paymentRequired = q.error instanceof ApiError && q.error.status === 402;
 
+  // Kolečko jen při ručním stažení; obnovení na pozadí (focus tabu) by seznam odrolovalo nahoru (viz matches.tsx).
+  const [rucniObnova, setRucniObnova] = useState(false);
   const onRefresh = useCallback(() => {
-    void q.refetch();
+    setRucniObnova(true);
+    void q.refetch().finally(() => setRucniObnova(false));
   }, [q]);
 
   // 402 = LEADS entitlement neaktivní (post-trial) → paywall, viz (tabs)/index.tsx.
@@ -102,7 +105,7 @@ export default function StarredScreen() {
         ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
         refreshControl={
           <RefreshControl
-            refreshing={q.isRefetching && !q.isFetchingNextPage}
+            refreshing={rucniObnova}
             onRefresh={onRefresh}
             tintColor={colors.textSubtle}
           />

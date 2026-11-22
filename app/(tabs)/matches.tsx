@@ -310,9 +310,14 @@ export default function MatchesScreen() {
     matchesCountQuery.data?.totalCount ??
     null;
 
+  // Kolečko obnovení řídí JEN ruční stažení seznamu. Dřív ho zapínalo každé obnovení na pozadí
+  // (návrat z detailu po označení „viděno“, znovuotevření filtru s načtenými stránkami): iOS při
+  // programově zapnutém kolečku odroluje seznam nahoru a u víc načtených stránek tam zůstal stát,
+  // dokud se všechny nestáhly znovu (hlášení 22. 11. 2026).
+  const [rucniObnova, setRucniObnova] = useState(false);
   const onRefresh = useCallback(() => {
-    void matchesQuery.refetch();
-    void filtersQuery.refetch();
+    setRucniObnova(true);
+    void Promise.allSettled([matchesQuery.refetch(), filtersQuery.refetch()]).finally(() => setRucniObnova(false));
   }, [matchesQuery, filtersQuery]);
 
   const empty = !matchesQuery.isLoading && displayMatches.length === 0;
@@ -378,7 +383,7 @@ export default function MatchesScreen() {
         ItemSeparatorComponent={() => <View style={{ height: spacing.md }} />}
         refreshControl={
           <RefreshControl
-            refreshing={matchesQuery.isRefetching && !matchesQuery.isFetchingNextPage}
+            refreshing={rucniObnova}
             onRefresh={onRefresh}
             tintColor={colors.textSubtle}
           />
