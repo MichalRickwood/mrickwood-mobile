@@ -44,8 +44,9 @@ interface InfiniteData {
 export function useToggleTenderPreference() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ tenderId, status }: { tenderId: number; status: Status }) =>
-      endpoints.setTenderPreference(tenderId, status),
+    // filterId: filtr, ve kterém uživatel zakázku vyřadil (server k palci dolů uloží příčinu shody)
+    mutationFn: ({ tenderId, status, filterId }: { tenderId: number; status: Status; filterId?: string | null }) =>
+      endpoints.setTenderPreference(tenderId, status, filterId),
     onMutate: async ({ tenderId, status }) => {
       const pred = vyloucene.has(tenderId);
       if (status === "EXCLUDED" && !pred) nastavVyloucene(new Set(vyloucene).add(tenderId));

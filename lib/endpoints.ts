@@ -511,12 +511,12 @@ export const endpoints = {
   },
 
   // Tender preferences (hvězdička / vyloučit) — v2 split na /star + /exclude per match.
-  setTenderPreference: async (tenderId: number, status: "STARRED" | "EXCLUDED" | "NONE") => {
+  setTenderPreference: async (tenderId: number, status: "STARRED" | "EXCLUDED" | "NONE", filterId?: string | null) => {
     const matchId = `live-${tenderId}`;
     if (status === "STARRED") {
       await api.post(`/api/v2/leads/matches/${matchId}/star`, { starred: true });
     } else if (status === "EXCLUDED") {
-      await api.post(`/api/v2/leads/matches/${matchId}/exclude`, { excluded: true });
+      await api.post(`/api/v2/leads/matches/${matchId}/exclude`, { excluded: true, ...(filterId ? { filterId } : {}) });
     } else {
       // NONE — vyčistí jakýkoliv status (lib funkce DELETE-uje row)
       await api.post(`/api/v2/leads/matches/${matchId}/star`, { starred: false });

@@ -375,7 +375,7 @@ export default function MatchesScreen() {
               setPreference.mutate({ tenderId, status: next ? "STARRED" : "NONE" })
             }
             onExclude={(tenderId) =>
-              setPreference.mutate({ tenderId, status: "EXCLUDED" })
+              setPreference.mutate({ tenderId, status: "EXCLUDED", filterId: activeFilterId })
             }
           />
         )}
