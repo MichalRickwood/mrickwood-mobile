@@ -20,6 +20,24 @@ export function useLokalneVyloucene(): Set<number> {
   );
 }
 
+/**
+ * Zakázka právě vyřazená palcem dolů, ke které se uživatele zeptáme na důvod
+ * (lišta ExcludeReasonBar). Důvod je nepovinný, lišta po chvíli sama zmizí.
+ */
+export interface KDuvodu { tenderId: number; filterId: string | null }
+let kDuvodu: KDuvodu | null = null;
+const posluchaciDuvodu = new Set<() => void>();
+export function nastavKDuvodu(next: KDuvodu | null) {
+  kDuvodu = next;
+  posluchaciDuvodu.forEach((f) => f());
+}
+export function useKDuvodu(): KDuvodu | null {
+  return useSyncExternalStore(
+    (f) => { posluchaciDuvodu.add(f); return () => { posluchaciDuvodu.delete(f); }; },
+    () => kDuvodu,
+  );
+}
+
 type Status = "STARRED" | "EXCLUDED" | "NONE";
 
 interface MatchesPage {
@@ -47,9 +65,11 @@ export function useToggleTenderPreference() {
     // filterId: filtr, ve kterém uživatel zakázku vyřadil (server k palci dolů uloží příčinu shody)
     mutationFn: ({ tenderId, status, filterId }: { tenderId: number; status: Status; filterId?: string | null }) =>
       endpoints.setTenderPreference(tenderId, status, filterId),
-    onMutate: async ({ tenderId, status }) => {
+    onMutate: async ({ tenderId, status, filterId }) => {
       const pred = vyloucene.has(tenderId);
       if (status === "EXCLUDED" && !pred) nastavVyloucene(new Set(vyloucene).add(tenderId));
+      if (status === "EXCLUDED") nastavKDuvodu({ tenderId, filterId: filterId ?? null });
+      else if (kDuvodu?.tenderId === tenderId) nastavKDuvodu(null);
       if (status !== "EXCLUDED" && pred) { const n = new Set(vyloucene); n.delete(tenderId); nastavVyloucene(n); }
       await qc.cancelQueries({ queryKey: ["matches"] });
       const snapshots = qc.getQueriesData<InfiniteData>({ queryKey: ["matches"] });
@@ -91,6 +111,7 @@ export function useToggleTenderPreference() {
       const n = new Set(vyloucene);
       if (ctx?.pred) n.add(tenderId); else n.delete(tenderId);
       nastavVyloucene(n);
+      if (kDuvodu?.tenderId === tenderId) nastavKDuvodu(null);
       void qc.invalidateQueries({ queryKey: ["matches"] });
     },
     // Žádný invalidate v onSettled — UI už ukazuje správný stav z optimistic

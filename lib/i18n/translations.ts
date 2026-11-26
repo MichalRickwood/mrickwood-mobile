@@ -32,6 +32,15 @@ export interface Dict {
   brand: {
     tagline: string;
   };
+  excludeReason: {
+    title: string;
+    industry: string;
+    region: string;
+    size: string;
+    notInterested: string;
+    thanks: string;
+    close: string;
+  };
   guide: {
     title: string;
     settingsRow: string;
@@ -2884,6 +2893,15 @@ const ADMIN_EN: Dict["admin"] = {
 };
 
 const cs: Dict = {
+  excludeReason: {
+    title: "Proč vás zakázka nezajímá?",
+    industry: "Jiný obor",
+    region: "Jiný region",
+    size: "Nevhodná velikost",
+    notInterested: "Jen mě nezajímá",
+    thanks: "Děkujeme, pomůže nám to zpřesnit výběr.",
+    close: "Zavřít",
+  },
   admin: ADMIN_CS,
   brand: { tagline: "Evropské zakázky na jednom místě" },
   guide: {
@@ -3816,6 +3834,15 @@ const cs: Dict = {
 };
 
 const en: Dict = {
+  excludeReason: {
+    title: "Why is this tender not relevant?",
+    industry: "Wrong industry",
+    region: "Wrong region",
+    size: "Wrong size",
+    notInterested: "Just not interested",
+    thanks: "Thank you, this helps us improve your results.",
+    close: "Close",
+  },
   admin: ADMIN_EN,
   brand: { tagline: "Europe's tenders unified" },
   guide: {
@@ -4747,6 +4774,15 @@ const en: Dict = {
 };
 
 const de: Dict = {
+  excludeReason: {
+    title: "Warum ist diese Ausschreibung nicht relevant?",
+    industry: "Andere Branche",
+    region: "Andere Region",
+    size: "Unpassende Größe",
+    notInterested: "Einfach kein Interesse",
+    thanks: "Danke, das hilft uns, die Auswahl zu verbessern.",
+    close: "Schließen",
+  },
   admin: ADMIN_EN,
   brand: { tagline: "Europas Ausschreibungen vereint" },
   guide: {
@@ -5680,6 +5716,15 @@ const de: Dict = {
 };
 
 const sk: Dict = {
+  excludeReason: {
+    title: "Prečo vás zákazka nezaujíma?",
+    industry: "Iný odbor",
+    region: "Iný región",
+    size: "Nevhodná veľkosť",
+    notInterested: "Len ma nezaujíma",
+    thanks: "Ďakujeme, pomôže nám to spresniť výber.",
+    close: "Zavrieť",
+  },
   admin: ADMIN_EN,
   brand: { tagline: "Európske zákazky na jednom mieste" },
   guide: {
@@ -6611,6 +6656,15 @@ const sk: Dict = {
 };
 
 const fr: Dict = {
+  excludeReason: {
+    title: "Pourquoi ce marché ne vous intéresse-t-il pas ?",
+    industry: "Autre secteur",
+    region: "Autre région",
+    size: "Taille inadaptée",
+    notInterested: "Simplement pas intéressé",
+    thanks: "Merci, cela nous aide à affiner la sélection.",
+    close: "Fermer",
+  },
   admin: ADMIN_EN,
   brand: { tagline: "Les appels d'offres d'Europe réunis" },
   guide: {
@@ -7542,6 +7596,15 @@ const fr: Dict = {
 };
 
 const it: Dict = {
+  excludeReason: {
+    title: "Perché questa gara non è rilevante?",
+    industry: "Settore diverso",
+    region: "Regione diversa",
+    size: "Dimensione non adatta",
+    notInterested: "Semplicemente non mi interessa",
+    thanks: "Grazie, ci aiuta a migliorare la selezione.",
+    close: "Chiudi",
+  },
   admin: ADMIN_EN,
   brand: { tagline: "Le gare d'Europa, in un unico posto" },
   guide: {

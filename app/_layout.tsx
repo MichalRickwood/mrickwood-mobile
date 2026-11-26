@@ -13,6 +13,7 @@ import { ApiError } from "@/lib/api";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { ThemeProvider, useTheme } from "@/lib/theme-context";
 import { endpoints } from "@/lib/endpoints";
+import ExcludeReasonBar from "@/components/ExcludeReasonBar";
 import { trackScreen, reportClientError } from "@/lib/tracker";
 import { nahlasChybyUpdatu } from "@/lib/updates-health";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
@@ -340,6 +341,7 @@ export default function RootLayout() {
               <NotificationTapHandler />
               <MfaHlidac />
               <RouterGuard />
+              <ExcludeReasonBar />
             </AuthProvider>
           </PersistQueryClientProvider>
         </ThemeProvider>

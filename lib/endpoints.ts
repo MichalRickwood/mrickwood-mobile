@@ -524,6 +524,20 @@ export const endpoints = {
     return { ok: true as const };
   },
 
+  // Důvod palce dolů (nepovinný, posílá se dodatečně k už vyřazené zakázce).
+  setExcludeReason: async (
+    tenderId: number,
+    reason: "WRONG_INDUSTRY" | "WRONG_REGION" | "WRONG_SIZE" | "NOT_INTERESTED",
+    filterId?: string | null,
+  ) => {
+    await api.post(`/api/v2/leads/matches/live-${tenderId}/exclude`, {
+      excluded: true,
+      reason,
+      ...(filterId ? { filterId } : {}),
+    });
+    return { ok: true as const };
+  },
+
   // Filtry usera — v2 envelope { data } → adaptér na { filters }.
   myFilters: async () => {
     const r = await api.get<{ data: V2Filter[] }>("/api/v2/leads/filters");
