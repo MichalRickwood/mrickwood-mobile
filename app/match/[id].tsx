@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Stack, useLocalSearchParams, useRouter, type Router } from "expo-router";
@@ -110,6 +110,8 @@ export default function MatchDetailScreen() {
   const [translation, setTranslation] = useState<{ title: string; description: string | null } | null>(null);
   const [showTranslation, setShowTranslation] = useState(true);
   const [translateBusy, setTranslateBusy] = useState(false);
+  const [translatePending, setTranslatePending] = useState(false);
+  const translatePokusy = useRef(0);
   const [aiSheetOpen, setAiSheetOpen] = useState(false);
   const [translateQuota, setTranslateQuota] = useState<{
     remainingFree: number;
@@ -132,6 +134,12 @@ export default function MatchDetailScreen() {
     setTranslateBusy(true);
     try {
       const res = await endpoints.translateTender(tenderId, locale);
+      if (res.pending) {
+        // Překlad připravuje server; zeptáme se znovu (viz efekt níže).
+        setTranslatePending(true);
+        return;
+      }
+      setTranslatePending(false);
       setTranslation({ title: res.title, description: res.description });
       setShowTranslation(true);
       setTranslateQuota((q) =>
@@ -152,6 +160,18 @@ export default function MatchDetailScreen() {
     }
   }
 
+  // Čekající ruční překlad: zeptat se znovu každých 20 s, nejdéle 10 minut.
+  useEffect(() => {
+    if (!translatePending || translation || translateBusy) return;
+    if (translatePokusy.current >= 30) return;
+    const tm = setTimeout(() => {
+      translatePokusy.current += 1;
+      void translateTender();
+    }, 20_000);
+    return () => clearTimeout(tm);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [translatePending, translation, translateBusy]);
+
   const wantsQuota = wantsTranslation && tenderId != null;
   useEffect(() => {
     if (!wantsQuota || !tenderId) return;
@@ -162,9 +182,13 @@ export default function MatchDetailScreen() {
         if (cancelled) return;
         setTranslateQuota(q);
         // Už dřív přeloženou zakázku rovnou obnovíme (repeat = zdarma, z cache).
-        if (q.alreadyTranslated) {
+        if (q.ready?.title) {
+          // Překlad připravený předem: rovnou zobrazit, bez kvóty.
+          setTranslation({ title: q.ready.title, description: q.ready.description ?? null });
+          if (q.preferOriginal) setShowTranslation(false);
+        } else if (q.alreadyTranslated) {
           const res = await endpoints.translateTender(tenderId, locale);
-          if (!cancelled) setTranslation({ title: res.title, description: res.description });
+          if (!cancelled && !res.pending) setTranslation({ title: res.title, description: res.description });
         }
       } catch {
         /* hint není kritický */
@@ -370,6 +394,9 @@ export default function MatchDetailScreen() {
           return <Text style={styles.subtitleSub}>{parts.join(" · ")}</Text>;
         })()}
 
+        {translatePending && !translation ? (
+          <Text style={styles.translateHint}>{t("matchDetail", "translatePending")}</Text>
+        ) : null}
         {wantsTranslation && !translation && (
           <Pressable
             onPress={translateTender}

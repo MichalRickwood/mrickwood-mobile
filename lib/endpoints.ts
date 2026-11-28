@@ -39,6 +39,8 @@ export interface PublicTender {
   description?: string | null;
   /** ISO 3166-1 alpha-2 — UI skrývá překlad, když locale odpovídá jazyku země. */
   country?: string;
+  /** Název předem přeložený do jazyka uživatele (jen předplatitelům země), jinak null. */
+  titleTranslated?: string | null;
   portalType: string;
   url: string;
   status: string;
@@ -752,15 +754,22 @@ export const endpoints = {
         free: boolean;
         charged: number;
         remainingFree: number;
+        /** Překlad se teprve připravuje na serveru; zeptat se znovu za chvíli. */
+        pending?: boolean;
       };
-    }>(`/api/v2/leads/tenders/${tenderId}/translate`, { locale });
+    }>(`/api/v2/leads/tenders/${tenderId}/translate`, { locale, acceptsPending: true });
     return r.data;
   },
 
   // Kvóta překladů + zda už je tahle zakázka pro uživatele přeložená (repeat = zdarma)
   translateTenderQuota: async (tenderId: number, locale: string) => {
     const r = await api.get<{
-      data: { remainingFree: number; price: number; currency: string; alreadyTranslated: boolean };
+      data: {
+        remainingFree: number; price: number; currency: string; alreadyTranslated: boolean;
+        /** Překlad připravený předem (předplatitelům), zobrazí se rovnou. */
+        ready?: { title: string; description: string | null } | null;
+        preferOriginal?: boolean;
+      };
     }>(`/api/v2/leads/tenders/${tenderId}/translate`, { params: { locale } });
     return r.data;
   },

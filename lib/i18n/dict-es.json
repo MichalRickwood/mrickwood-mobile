@@ -433,7 +433,8 @@
     "translateFailed": "La traducción falló, por favor inténtalo de nuevo.",
     "translateInsufficientTitle": "Crédito insuficiente",
     "translateInsufficientBody": "Crédito de IA insuficiente para la traducción. Recarga en veritra.io en Ajustes.",
-    "reportInvalidDetailPlaceholder": "Describe el problema (opcional)…"
+    "reportInvalidDetailPlaceholder": "Describe el problema (opcional)…",
+    "translatePending": "La traducción se está preparando y suele estar lista en unos minutos."
   },
   "aiAnalysis": {
     "title": "Análisis de licitación con IA",
@@ -759,7 +760,10 @@
     "saveFailed": "Error al guardar.",
     "saved": "Guardado",
     "pushChannelName": "Nuevas licitaciones",
-    "pushChannelDesc": "Avisos sobre licitaciones que coinciden con tus filtros."
+    "pushChannelDesc": "Avisos sobre licitaciones que coinciden con tus filtros.",
+    "tenderTitles": "Títulos de licitaciones",
+    "tenderTitlesTranslated": "Se muestra la traducción (toque para ver el original)",
+    "tenderTitlesOriginal": "Se muestra el original (toque para ver la traducción)"
   },
   "feedback": {
     "title": "Comentarios",
