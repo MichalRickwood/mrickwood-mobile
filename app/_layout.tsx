@@ -1,3 +1,4 @@
+import { klicPodporovan } from "@/lib/ukony/klic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState, Pressable, StyleSheet, Text, View } from "react-native";
 import { Stack, usePathname, useRouter, useSegments } from "expo-router";
@@ -312,7 +313,8 @@ function MfaHlidac() {
     if (status !== "authenticated") return;
     const zkontroluj = () => {
       if (cestaRef.current === "/potvrzeni-prihlaseni" || cestaRef.current === "/potvrzeni-ukonu") return;
-      endpoints.ukony()
+      // úkony jen v sestavení s klíčem zařízení, ať starší verze nevolají server zbytečně
+      if (klicPodporovan()) endpoints.ukony()
         .then((r) => { if (r.data.length && cestaRef.current !== "/potvrzeni-prihlaseni") router.push("/potvrzeni-ukonu"); })
         .catch(() => {});
       endpoints.mfaVyzvy()
