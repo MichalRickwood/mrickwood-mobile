@@ -743,7 +743,7 @@ export const endpoints = {
         /** Překlad se teprve připravuje na serveru; zeptat se znovu za chvíli. */
         pending?: boolean;
       };
-    }>(`/api/v2/leads/tenders/${tenderId}/translate`, { locale });
+    }>(`/api/v2/leads/tenders/${tenderId}/translate`, { locale, acceptsPending: true });
     return r.data;
   },
 
