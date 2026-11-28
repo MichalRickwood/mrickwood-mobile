@@ -243,6 +243,9 @@ function routeFor(d: Record<string, unknown> | null): PushTarget | null {
     case "login-challenge":
       // 2FA: potvrzení přihlášení na webu / nového zařízení (lib/mfa.ts)
       return { pathname: "/potvrzeni-prihlaseni" };
+    case "ukon":
+      // potvrzení úkonu klíčem zařízení (podání nabídky; lib/ukony)
+      return { pathname: "/potvrzeni-ukonu" };
     case "feedback_triage": {
       const feedbackId = str("feedbackId");
       return feedbackId ? { pathname: `/(tabs)/admin/feedback/${feedbackId}` } : null;
@@ -308,7 +311,10 @@ function MfaHlidac() {
   useEffect(() => {
     if (status !== "authenticated") return;
     const zkontroluj = () => {
-      if (cestaRef.current === "/potvrzeni-prihlaseni") return;
+      if (cestaRef.current === "/potvrzeni-prihlaseni" || cestaRef.current === "/potvrzeni-ukonu") return;
+      endpoints.ukony()
+        .then((r) => { if (r.data.length && cestaRef.current !== "/potvrzeni-prihlaseni") router.push("/potvrzeni-ukonu"); })
+        .catch(() => {});
       endpoints.mfaVyzvy()
         .then((r) => { if (r.data.vyzvy.length) router.push("/potvrzeni-prihlaseni"); })
         .catch(() => {});

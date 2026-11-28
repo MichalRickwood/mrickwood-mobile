@@ -13,14 +13,16 @@ import Constants from "expo-constants";
 import { b64url, zB64url, verejnyPodpisovy, verejnySifrovaci, podepis, rozbal, zabal, type Obalka } from "./kanon";
 
 const ULOZISTE = "veritra.klic.v1";
+/** Veřejný podpisový klíč zvlášť a bez biometrie: jen k rozpoznání, zda telefon klíč má. */
+const VEREJNY = "veritra.klic.v1.verejny";
 /** První sestavení s Face ID oprávněním (app.json buildNumber / versionCode). */
 const MIN_SESTAVENI = 25;
 
 export const nahoda = (n: number) => Crypto.getRandomBytes(n);
 
 export function klicPodporovan(): boolean {
-  const b = Number(Constants.expoConfig?.ios?.buildNumber ?? Constants.expoConfig?.android?.versionCode ?? 0);
-  const nativni = Number((Constants as unknown as { nativeBuildVersion?: string }).nativeBuildVersion ?? b);
+  // Číslo sestavení čteme z nativní části (app.json ho nenese, čísluje ho EAS).
+  const nativni = Number(Constants.nativeBuildVersion ?? 0);
   return nativni >= MIN_SESTAVENI && SecureStore.canUseBiometricAuthentication();
 }
 
@@ -34,7 +36,9 @@ export async function vytvorKlic(vyzva: string): Promise<{ podpisovyKlic: string
     authenticationPrompt: vyzva,
     keychainAccessible: SecureStore.WHEN_PASSCODE_SET_THIS_DEVICE_ONLY,
   });
-  return { podpisovyKlic: verejnyPodpisovy(par.podpis), sifrovaciKlic: verejnySifrovaci(par.sifra) };
+  const podpisovyKlic = verejnyPodpisovy(par.podpis);
+  await SecureStore.setItemAsync(VEREJNY, podpisovyKlic);
+  return { podpisovyKlic, sifrovaciKlic: verejnySifrovaci(par.sifra) };
 }
 
 /** Načte klíče; systém před vydáním vyžádá biometrii s textem `vyzva`. null = klíč v zařízení není. */
@@ -45,7 +49,10 @@ async function nacti(vyzva: string): Promise<Par | null> {
   return { podpis: zB64url(p), sifra: zB64url(s) };
 }
 
+export const verejnyKlicZarizeni = () => SecureStore.getItemAsync(VEREJNY);
+
 export async function smazKlic(): Promise<void> {
+  await SecureStore.deleteItemAsync(VEREJNY);
   await SecureStore.deleteItemAsync(ULOZISTE, { requireAuthentication: true });
 }
 

@@ -361,6 +361,14 @@ export const endpoints = {
   mfaVyzvy: () => api.get<{ data: { vyzvy: { id: string; prohlizec: string | null; ip: string | null; kanal: string; createdAt: string; expiresAt: string; moznosti: number[] }[] } }>("/api/v2/account/mfa/vyzvy"),
   mfaRozhodni: (id: string, input: { akce: "schvalit" | "zamitnout"; cislo?: number }) =>
     api.post<{ data: { vysledek: "schvaleno" | "zamitnuto" | "spatne_cislo" | "neplatna" } }>(`/api/v2/account/mfa/vyzvy/${encodeURIComponent(id)}`, input),
+  // Klíč zařízení a úkony potvrzované podpisem (lib/ukony)
+  klice: () => api.get<{ data: { id: string; nazev: string; platform: string; podpisovyKlic: string; sifrovaciKlic: string; createdAt: string; lastUsedAt: string | null }[] }>("/api/v2/account/klice"),
+  klicRegistruj: (input: { nazev: string; platform: string; podpisovyKlic: string; sifrovaciKlic: string }) =>
+    api.post<{ data: { klicId: string; aktivni: boolean; ukonId?: string } }>("/api/v2/account/klice", input),
+  klicOdvolej: (id: string) => api.delete<{ data: { ok: boolean } }>(`/api/v2/account/klice/${encodeURIComponent(id)}`),
+  ukony: () => api.get<{ data: UkonKPotvrzeni[] }>("/api/v2/account/ukony"),
+  ukonRozhodni: (id: string, input: { akce: "schvalit" | "zamitnout"; podpisovyKlic?: string; podpis?: string; obalka?: { epk: string; nonce: string; sifra: string } }) =>
+    api.post<{ data: { vysledek: "schvaleno" | "zamitnuto" | "vyprselo" | "neplatny_podpis" | "neplatny" } }>(`/api/v2/account/ukony/${encodeURIComponent(id)}`, input),
   exchangeWebAuthCode: (code: string) =>
     api.post<PrihlaseniOdpoved>("/api/auth/mobile/session/exchange", { code }, { noAuth: true }),
 
@@ -1163,4 +1171,11 @@ export interface InvoiceRow {
   paidDate: string | null;
   createdAt: string;
   cycle: BillingCycle | null;
+}
+
+export interface UkonKPotvrzeni {
+  id: string; druh: string; titul: string; polozky: string[]; hash: string; nonce: string; digest: string;
+  stav: string; expiresAt: string; prijemceKlic: string | null; createdAt: string;
+  /** Heslo k portálu v obálce pro toto zařízení (jen u úkonů, které ho potřebují). */
+  heslo?: { obalka: { epk: string; nonce: string; sifra: string }; kontext: string } | null;
 }
