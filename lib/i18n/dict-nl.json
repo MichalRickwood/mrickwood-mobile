@@ -433,7 +433,8 @@
     "translateFailed": "Vertaling mislukt, probeer het opnieuw.",
     "translateInsufficientTitle": "Onvoldoende krediet",
     "translateInsufficientBody": "Onvoldoende AI-krediet voor vertaling. Laad bij via veritra.io onder Instellingen.",
-    "reportInvalidDetailPlaceholder": "Beschrijf wat er mis is (optioneel)…"
+    "reportInvalidDetailPlaceholder": "Beschrijf wat er mis is (optioneel)…",
+    "translatePending": "De vertaling wordt voorbereid en is meestal binnen enkele minuten klaar."
   },
   "aiAnalysis": {
     "title": "AI-tenderanalyse",
@@ -759,7 +760,10 @@
     "saveFailed": "Opslaan mislukt.",
     "saved": "Opgeslagen",
     "pushChannelName": "Nieuwe aanbestedingen",
-    "pushChannelDesc": "Meldingen over aanbestedingen die aan je filters voldoen."
+    "pushChannelDesc": "Meldingen over aanbestedingen die aan je filters voldoen.",
+    "tenderTitles": "Titels van aanbestedingen",
+    "tenderTitlesTranslated": "Vertaling wordt getoond (tik voor origineel)",
+    "tenderTitlesOriginal": "Origineel wordt getoond (tik voor vertaling)"
   },
   "feedback": {
     "title": "Feedback",

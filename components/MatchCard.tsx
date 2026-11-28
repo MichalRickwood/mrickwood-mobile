@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { LeadMatchRow } from "@/lib/endpoints";
 import { useTheme } from "@/lib/theme-context";
 import { useI18n, bcp47 } from "@/lib/i18n";
+import { useTenderTitlesMode } from "@/lib/tender-titles";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
 
 
@@ -22,6 +23,8 @@ export default function MatchCard({ match, onPress, onToggleStar, onExclude, mod
   const styles = useMemo(() => makeStyles(colors), [colors]);
 
   const tender = match.tender;
+  const titlesMode = useTenderTitlesMode();
+  const prelozeno = titlesMode === "translated" && tender.titleTranslated ? tender.titleTranslated : null;
   const isNew = !match.viewedAt;
   const starred = tender.starred === true;
   const deadlineLabel = t("matches", "deadline", { date: "{date}" });
@@ -32,9 +35,16 @@ export default function MatchCard({ match, onPress, onToggleStar, onExclude, mod
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
     >
       <View style={styles.titleRow}>
-        <Text style={styles.cardTitle} numberOfLines={3}>
-          {tender.title}
-        </Text>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.cardTitle} numberOfLines={3}>
+            {prelozeno ?? tender.title}
+          </Text>
+          {prelozeno ? (
+            <Text style={styles.cardOriginal} numberOfLines={1}>
+              {tender.title}
+            </Text>
+          ) : null}
+        </View>
         <View style={styles.priceTag}>
           {isNew && <View style={styles.newDot} />}
           {tender.estimatedValue ? (
@@ -116,6 +126,7 @@ const makeStyles = (colors: Colors) =>
     priceCol: { alignItems: "flex-end" },
     priceFromDocs: { fontSize: fontSize.xs, color: colors.textSubtle },
     newDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.link },
+    cardOriginal: { fontSize: fontSize.xs ?? 12, color: colors.textMuted ?? colors.text, marginTop: 2, opacity: 0.7 },
     cardTitle: { fontSize: fontSize.base, fontWeight: "600", color: colors.text, lineHeight: 22, flex: 1 },
     cardMeta: { marginTop: spacing.md },
     cardMetaText: { fontSize: fontSize.xs, color: colors.textMuted, marginBottom: spacing.xs },

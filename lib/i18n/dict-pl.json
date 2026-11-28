@@ -433,7 +433,8 @@
     "translateFailed": "Tłumaczenie nie powiodło się, spróbuj ponownie.",
     "translateInsufficientTitle": "Niewystarczający kredyt",
     "translateInsufficientBody": "Niewystarczający kredyt AI do tłumaczenia. Doładuj konto na veritra.io w Ustawieniach.",
-    "reportInvalidDetailPlaceholder": "Opisz, co jest nie tak (opcjonalnie)…"
+    "reportInvalidDetailPlaceholder": "Opisz, co jest nie tak (opcjonalnie)…",
+    "translatePending": "Tłumaczenie jest przygotowywane i zwykle jest gotowe w ciągu kilku minut."
   },
   "aiAnalysis": {
     "title": "Analiza przetargu przez AI",
@@ -759,7 +760,10 @@
     "saveFailed": "Zapisywanie nie powiodło się.",
     "saved": "Zapisano",
     "pushChannelName": "Nowe przetargi",
-    "pushChannelDesc": "Powiadomienia o przetargach pasujących do Twoich filtrów."
+    "pushChannelDesc": "Powiadomienia o przetargach pasujących do Twoich filtrów.",
+    "tenderTitles": "Nazwy zamówień",
+    "tenderTitlesTranslated": "Wyświetlane jest tłumaczenie (dotknij, aby zobaczyć oryginał)",
+    "tenderTitlesOriginal": "Wyświetlany jest oryginał (dotknij, aby zobaczyć tłumaczenie)"
   },
   "feedback": {
     "title": "Opinia",

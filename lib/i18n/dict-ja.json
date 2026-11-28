@@ -225,7 +225,8 @@
     "translateFailed": "翻訳に失敗しました。もう一度お試しください。",
     "translateInsufficientTitle": "クレジットが不足しています",
     "translateInsufficientBody": "翻訳に必要なAIクレジットが不足しています。設定画面のveritra.ioよりチャージしてください。",
-    "reportInvalidDetailPlaceholder": "問題の内容をご記入ください（任意）…"
+    "reportInvalidDetailPlaceholder": "問題の内容をご記入ください（任意）…",
+    "translatePending": "翻訳を準備中です。通常は数分で完了します。"
   },
   "aiAnalysis": {
     "title": "AI入札案件分析",
@@ -551,7 +552,10 @@
     "saveFailed": "保存に失敗しました。",
     "saved": "保存しました",
     "pushChannelName": "新着案件",
-    "pushChannelDesc": "フィルターに一致する案件の通知。"
+    "pushChannelDesc": "フィルターに一致する案件の通知。",
+    "tenderTitles": "案件名の表示",
+    "tenderTitlesTranslated": "翻訳を表示中(タップで原文に切替)",
+    "tenderTitlesOriginal": "原文を表示中(タップで翻訳に切替)"
   },
   "feedback": {
     "title": "フィードバック",

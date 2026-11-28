@@ -254,6 +254,7 @@ export interface Dict {
     translateFreeLeft: string;
     translatePriceHint: string;
     translateFailed: string;
+    translatePending: string;
     translateInsufficientTitle: string;
     translateInsufficientBody: string;
   };
@@ -459,6 +460,9 @@ export interface Dict {
   settings: {
     title: string;
     signedInAs: string;
+    tenderTitles: string;
+    tenderTitlesTranslated: string;
+    tenderTitlesOriginal: string;
     sectionAccount: string;
     sectionAccountHint: string;
     accountEmail: string;
@@ -3116,6 +3120,7 @@ const cs: Dict = {
     translateFreeLeft: "Tento měsíc zbývá {count} překladů zdarma",
     translatePriceHint: "Překlad za {price} z AI konta",
     translateFailed: "Překlad se nepodařil, zkuste to znovu.",
+    translatePending: "Překlad se připravuje, obvykle je hotový do několika minut.",
     translateInsufficientTitle: "Nedostatečný kredit",
     translateInsufficientBody: "Na překlad není dostatečný AI kredit. Dobijte si ho na veritra.io v Nastavení.",
   },
@@ -3321,6 +3326,9 @@ const cs: Dict = {
   settings: {
     title: "Nastavení",
     signedInAs: "Přihlášen jako",
+    tenderTitles: "Názvy zakázek",
+    tenderTitlesTranslated: "Zobrazuje se překlad (klepnutím přepnete na originál)",
+    tenderTitlesOriginal: "Zobrazuje se originál (klepnutím přepnete na překlad)",
     sectionAccount: "Účet",
     sectionAccountHint: "Odhlášení, export dat, smazání účtu",
     accountEmail: "Email",
@@ -4047,6 +4055,7 @@ const en: Dict = {
     translateFreeLeft: "{count} free translations left this month",
     translatePriceHint: "Translate for {price} from your AI credit",
     translateFailed: "Translation failed, please try again.",
+    translatePending: "The translation is being prepared and is usually ready within a few minutes.",
     translateInsufficientTitle: "Insufficient credit",
     translateInsufficientBody: "Not enough AI credit for translation. Top up at veritra.io in Settings.",
   },
@@ -4252,6 +4261,9 @@ const en: Dict = {
   settings: {
     title: "Settings",
     signedInAs: "Signed in as",
+    tenderTitles: "Tender titles",
+    tenderTitlesTranslated: "Showing translations (tap to switch to original)",
+    tenderTitlesOriginal: "Showing originals (tap to switch to translations)",
     sectionAccount: "Account",
     sectionAccountHint: "Sign out, data export, delete account",
     accountEmail: "Email",
@@ -4980,6 +4992,7 @@ const de: Dict = {
     translateFreeLeft: "Diesen Monat noch {count} kostenlose Übersetzungen",
     translatePriceHint: "Übersetzung für {price} vom KI-Guthaben",
     translateFailed: "Übersetzung fehlgeschlagen, bitte erneut versuchen.",
+    translatePending: "Die Übersetzung wird vorbereitet und ist meist in wenigen Minuten fertig.",
     translateInsufficientTitle: "Guthaben nicht ausreichend",
     translateInsufficientBody: "Nicht genug KI-Guthaben für die Übersetzung. Laden Sie es auf veritra.io in den Einstellungen auf.",
   },
@@ -5185,6 +5198,9 @@ const de: Dict = {
   settings: {
     title: "Einstellungen",
     signedInAs: "Angemeldet als",
+    tenderTitles: "Titel der Ausschreibungen",
+    tenderTitlesTranslated: "Übersetzung wird angezeigt (tippen für Original)",
+    tenderTitlesOriginal: "Original wird angezeigt (tippen für Übersetzung)",
     sectionAccount: "Konto",
     sectionAccountHint: "Abmelden, Datenexport, Konto löschen",
     accountEmail: "E-Mail",
@@ -5911,6 +5927,7 @@ const sk: Dict = {
     translateFreeLeft: "Tento mesiac zostáva {count} prekladov zadarmo",
     translatePriceHint: "Preklad za {price} z AI konta",
     translateFailed: "Preklad sa nepodaril, skúste to znova.",
+    translatePending: "Preklad sa pripravuje, zvyčajne je hotový do niekoľkých minút.",
     translateInsufficientTitle: "Nedostatočný kredit",
     translateInsufficientBody: "Na preklad nie je dostatočný AI kredit. Dobite si ho na veritra.io v Nastaveniach.",
   },
@@ -6116,6 +6133,9 @@ const sk: Dict = {
   settings: {
     title: "Nastavenia",
     signedInAs: "Prihlásený ako",
+    tenderTitles: "Názvy zákaziek",
+    tenderTitlesTranslated: "Zobrazuje sa preklad (ťuknutím prepnete na originál)",
+    tenderTitlesOriginal: "Zobrazuje sa originál (ťuknutím prepnete na preklad)",
     sectionAccount: "Účet",
     sectionAccountHint: "Odhlásenie, export údajov, zmazanie účtu",
     accountEmail: "E-mail",
@@ -6842,6 +6862,7 @@ const fr: Dict = {
     translateFreeLeft: "Il reste {count} traductions gratuites ce mois-ci",
     translatePriceHint: "Traduction pour {price} depuis votre crédit IA",
     translateFailed: "La traduction a échoué, veuillez réessayer.",
+    translatePending: "La traduction est en préparation et est généralement prête en quelques minutes.",
     translateInsufficientTitle: "Crédit insuffisant",
     translateInsufficientBody: "Crédit IA insuffisant pour la traduction. Rechargez-le sur veritra.io dans Paramètres.",
   },
@@ -7047,6 +7068,9 @@ const fr: Dict = {
   settings: {
     title: "Paramètres",
     signedInAs: "Connecté en tant que",
+    tenderTitles: "Titres des marchés",
+    tenderTitlesTranslated: "Traduction affichée (touchez pour l'original)",
+    tenderTitlesOriginal: "Original affiché (touchez pour la traduction)",
     sectionAccount: "Compte",
     sectionAccountHint: "Déconnexion, export des données, suppression du compte",
     accountEmail: "E-mail",
@@ -7773,6 +7797,7 @@ const it: Dict = {
     translateFreeLeft: "Questo mese restano {count} traduzioni gratuite",
     translatePriceHint: "Traduzione a {price} dal credito IA",
     translateFailed: "Traduzione non riuscita, riprova.",
+    translatePending: "La traduzione è in preparazione e di solito è pronta in pochi minuti.",
     translateInsufficientTitle: "Credito insufficiente",
     translateInsufficientBody: "Credito IA insufficiente per la traduzione. Ricaricalo su veritra.io nelle Impostazioni.",
   },
@@ -7978,6 +8003,9 @@ const it: Dict = {
   settings: {
     title: "Impostazioni",
     signedInAs: "Accesso come",
+    tenderTitles: "Titoli delle gare",
+    tenderTitlesTranslated: "Traduzione visualizzata (tocca per l'originale)",
+    tenderTitlesOriginal: "Originale visualizzato (tocca per la traduzione)",
     sectionAccount: "Account",
     sectionAccountHint: "Esci, esporta dati, elimina account",
     accountEmail: "Email",

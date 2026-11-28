@@ -13,6 +13,7 @@ import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import AppearanceSwitcher from "@/components/AppearanceSwitcher";
 import GuideModal from "@/components/GuideModal";
+import { setTenderTitlesMode, useTenderTitlesMode } from "@/lib/tender-titles";
 
 export default function SettingsIndexScreen() {
   const router = useRouter();
@@ -21,6 +22,7 @@ export default function SettingsIndexScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const [guideOpen, setGuideOpen] = useState(false);
+  const titlesMode = useTenderTitlesMode();
 
   // Ikonka sekce v zaobleném čtverečku vlevo (monochromaticky dle theme)
   const sectionIcon = (name: keyof typeof Ionicons.glyphMap) => (
@@ -72,6 +74,17 @@ export default function SettingsIndexScreen() {
             label={t("settings", "sectionSecurity")}
             hint={t("settings", "sectionSecurityHint")}
             onPress={() => router.push("/(tabs)/settings/security")}
+          />
+        </View>
+
+        {/* Názvy cizojazyčných zakázek: překlad, nebo originál (stejná volba jako na webu). */}
+        <View style={styles.group}>
+          <SectionRow
+            styles={styles}
+            icon={sectionIcon("language-outline")}
+            label={t("settings", "tenderTitles")}
+            hint={t("settings", titlesMode === "translated" ? "tenderTitlesTranslated" : "tenderTitlesOriginal")}
+            onPress={() => setTenderTitlesMode(titlesMode === "translated" ? "original" : "translated")}
           />
         </View>
 
