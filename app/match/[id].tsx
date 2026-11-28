@@ -469,7 +469,9 @@ export default function MatchDetailScreen() {
               <Text style={styles.sectionLabel}>{t("matchDetail", "descLabel")}</Text>
               <Text style={styles.descText}>{desc}</Text>
               {showTranslation && translation && (
-                <Text style={styles.translateNote}>{t("matchDetail", "translateNote")}</Text>
+                <Text style={styles.translateNote} onPress={() => WebBrowser.openBrowserAsync(tender.url)}>
+                  {t("matchDetail", "translateNote", { portal: (tender.url.match(/^https?:\/\/(?:www\.)?([^/]+)/) ?? [])[1] ?? tender.portalType ?? "" })}
+                </Text>
               )}
             </View>
           );

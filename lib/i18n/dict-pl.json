@@ -427,7 +427,7 @@
     "translateBtn": "🌐 Przetłumacz",
     "translateOriginal": "Oryginał",
     "translateTranslated": "Tłumaczenie",
-    "translateNote": "Tłumaczenie maszynowe (AI)",
+    "translateNote": "Tłumaczenie maszynowe. Źródło: {portal}. Wiążące jest wyłącznie oryginalne brzmienie u zamawiającego.",
     "translateFreeLeft": "{count} bezpłatnych tłumaczeń pozostało w tym miesiącu",
     "translatePriceHint": "Przetłumacz za {price} z Twojego kredytu AI",
     "translateFailed": "Tłumaczenie nie powiodło się, spróbuj ponownie.",

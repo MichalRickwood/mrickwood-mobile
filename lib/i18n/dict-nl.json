@@ -427,7 +427,7 @@
     "translateBtn": "🌐 Vertalen",
     "translateOriginal": "Origineel",
     "translateTranslated": "Vertaling",
-    "translateNote": "Machinevertaling (AI)",
+    "translateNote": "Machinevertaling. Bron: {portal}. Alleen de oorspronkelijke tekst van de aanbestedende dienst is bindend.",
     "translateFreeLeft": "{count} gratis vertalingen resterend deze maand",
     "translatePriceHint": "Vertalen voor {price} uit uw AI-krediet",
     "translateFailed": "Vertaling mislukt, probeer het opnieuw.",

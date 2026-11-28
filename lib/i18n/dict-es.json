@@ -427,7 +427,7 @@
     "translateBtn": "🌐 Traducir",
     "translateOriginal": "Original",
     "translateTranslated": "Traducción",
-    "translateNote": "Traducción automática (IA)",
+    "translateNote": "Traducción automática. Fuente: {portal}. Solo es vinculante el texto original del órgano de contratación.",
     "translateFreeLeft": "{count} traducciones gratuitas restantes este mes",
     "translatePriceHint": "Traducir por {price} desde tu crédito de IA",
     "translateFailed": "La traducción falló, por favor inténtalo de nuevo.",

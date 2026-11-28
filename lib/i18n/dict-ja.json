@@ -219,7 +219,7 @@
     "translateBtn": "🌐 翻訳する",
     "translateOriginal": "原文",
     "translateTranslated": "翻訳",
-    "translateNote": "機械翻訳（AI）",
+    "translateNote": "機械翻訳です。出典：{portal}。発注機関が公表した原文のみが正式なものです。",
     "translateFreeLeft": "今月の無料翻訳残数：{count}件",
     "translatePriceHint": "AIクレジット {price} で翻訳する",
     "translateFailed": "翻訳に失敗しました。もう一度お試しください。",
