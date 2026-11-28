@@ -38,7 +38,12 @@
     },
     "plugins": [
       "expo-router",
-      "expo-secure-store",
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Veritra používá Face ID k potvrzení podání nabídky a k odemčení přístupu k portálu zadavatele."
+        }
+      ],
       "expo-web-browser",
       [
         "expo-notifications",
