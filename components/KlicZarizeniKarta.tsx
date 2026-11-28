@@ -13,11 +13,10 @@ type Stav = { nacteno: boolean; verejny: string | null; serverId: string | null 
 /** Kód chyby API: server ho posílá buď v `code`, nebo v `error.code`. */
 function kodChyby(e: unknown): string | undefined {
   if (!(e instanceof ApiError)) return undefined;
-  const b = e.body as { code?: string; error?: { code?: string } | string } | null;
-  if (b && typeof b === "object") {
-    if (typeof b.code === "string") return b.code;
-    if (b.error && typeof b.error === "object" && typeof b.error.code === "string") return b.error.code;
-  }
+  // Server: { error: { code, message, details: { code: "MFA_VYZADOVANA" } } }
+  const b = e.body as { error?: { details?: { code?: string } } } | null;
+  const kod = b?.error?.details?.code;
+  if (typeof kod === "string") return kod;
   return undefined;
 }
 

@@ -45,9 +45,11 @@ export default function PotvrzeniUkonu() {
       if (digest !== u.digest) { setZprava(t("ukony", "nesedi")); return; }
       const podpisovyKlic = await verejnyKlicZarizeni();
       if (!podpisovyKlic) { setZprava(t("ukony", "bezKlice")); return; }
-      if (u.prijemceKlic && !u.heslo) { setZprava(t("ukony", "bezKlice")); return; }
-      const p = await potvrd(u.titul, digest, u.prijemceKlic && u.heslo
-        ? { obalka: u.heslo.obalka, kontext: u.heslo.kontext, prijemceKlic: u.prijemceKlic, ukonId: u.id } : undefined);
+      const heslo = u.hesla?.[podpisovyKlic] ?? null;
+      // Heslo pro toto zařízení chybí (telefon přibyl až po uložení hesla): uložit heslo na webu znovu.
+      if (u.prijemceKlic && !heslo) { setZprava(t("ukony", "bezKlice")); return; }
+      const p = await potvrd(u.titul, digest, u.prijemceKlic && heslo
+        ? { obalka: heslo.obalka, kontext: heslo.kontext, prijemceKlic: u.prijemceKlic, ukonId: u.id } : undefined);
       if (!p) { setZprava(t("ukony", "bezKlice")); return; }
       const { data } = await endpoints.ukonRozhodni(u.id, { akce: "schvalit", podpisovyKlic, podpis: p.podpis, obalka: p.obalka });
       setZprava({ schvaleno: t("ukony", "schvaleno"), zamitnuto: t("ukony", "zamitnuto"), vyprselo: t("ukony", "vyprselo"), neplatny_podpis: t("ukony", "neplatnyPodpis"), neplatny: t("ukony", "vyprselo") }[data.vysledek]);

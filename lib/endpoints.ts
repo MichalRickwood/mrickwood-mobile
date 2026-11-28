@@ -1176,6 +1176,6 @@ export interface InvoiceRow {
 export interface UkonKPotvrzeni {
   id: string; druh: string; titul: string; polozky: string[]; hash: string; nonce: string; digest: string;
   stav: string; expiresAt: string; prijemceKlic: string | null; createdAt: string;
-  /** Heslo k portálu v obálce pro toto zařízení (jen u úkonů, které ho potřebují). */
-  heslo?: { obalka: { epk: string; nonce: string; sifra: string }; kontext: string } | null;
+  /** Heslo k portálu v obálkách pro zařízení uživatele; klíč = veřejný podpisový klíč zařízení. */
+  hesla?: Record<string, { obalka: { epk: string; nonce: string; sifra: string }; kontext: string }> | null;
 }
