@@ -1139,5 +1139,29 @@
     "kodSpatne": "Kod jest błędny lub został już użyty.",
     "vyprselo": "Żądanie wygasło. Zaloguj się ponownie.",
     "zpet": "Wróć do logowania"
+  },
+  "ukony": {
+    "titulek": "Potwierdzenie czynności",
+    "zadny": "Żadna czynność nie czeka na potwierdzenie.",
+    "plati": "Ważne do {cas}",
+    "potvrdit": "Potwierdź",
+    "zamitnout": "Odrzuć",
+    "schvaleno": "Potwierdzono.",
+    "zamitnuto": "Odrzucono.",
+    "vyprselo": "Czynność jest już nieważna.",
+    "neplatnyPodpis": "Podpis się nie zgadza. Spróbuj ponownie.",
+    "bezKlice": "Na tym telefonie nie ma klucza urządzenia. Utwórz go w Ustawieniach.",
+    "nepodporovano": "Zaktualizuj aplikację do najnowszej wersji ze sklepu.",
+    "nesedi": "Treść czynności nie zgadza się z odciskiem. Nie potwierdzaj jej.",
+    "klicTitulek": "Klucz urządzenia",
+    "klicPopis": "Kluczem na tym telefonie potwierdzasz składanie ofert. Chroni go Face ID lub odcisk palca i nigdy nie opuszcza telefonu.",
+    "klicVytvorit": "Utwórz klucz",
+    "klicVyzva": "Tworzenie klucza urządzenia",
+    "klicHotovo": "Klucz został utworzony.",
+    "klicCeka": "Potwierdź nowy telefon na urządzeniu, na którym masz już klucz.",
+    "klicMfa": "Najpierw włącz uwierzytelnianie dwuskładnikowe w sieci, w Ustawieniach konta.",
+    "klicOdebrat": "Usuń klucz z tego telefonu",
+    "klicOdebratDotaz": "Bez klucza nie potwierdzisz składania ofert z tego telefonu. Na pewno go usunąć?",
+    "klicOdebran": "Klucz został usunięty."
   }
 }

@@ -1139,5 +1139,29 @@
     "kodSpatne": "De code klopt niet of is al gebruikt.",
     "vyprselo": "Het verzoek is verlopen. Meld je opnieuw aan.",
     "zpet": "Terug naar aanmelden"
+  },
+  "ukony": {
+    "titulek": "Handeling bevestigen",
+    "zadny": "Er wacht geen handeling op bevestiging.",
+    "plati": "Geldig tot {cas}",
+    "potvrdit": "Bevestigen",
+    "zamitnout": "Weigeren",
+    "schvaleno": "Bevestigd.",
+    "zamitnuto": "Geweigerd.",
+    "vyprselo": "Deze handeling is niet meer geldig.",
+    "neplatnyPodpis": "De handtekening komt niet overeen. Probeer het opnieuw.",
+    "bezKlice": "Op deze telefoon staat geen apparaatsleutel. Maak er een aan in de Instellingen.",
+    "nepodporovano": "Werk de app bij naar de nieuwste versie uit de store.",
+    "nesedi": "De inhoud van de handeling komt niet overeen met de vingerafdruk. Bevestig haar niet.",
+    "klicTitulek": "Apparaatsleutel",
+    "klicPopis": "Met de sleutel op deze telefoon bevestigt u het indienen van offertes. Hij wordt beschermd door Face ID of vingerafdruk en verlaat de telefoon nooit.",
+    "klicVytvorit": "Sleutel aanmaken",
+    "klicVyzva": "Apparaatsleutel aanmaken",
+    "klicHotovo": "De sleutel is aangemaakt.",
+    "klicCeka": "Bevestig de nieuwe telefoon op het apparaat waarop u al een sleutel heeft.",
+    "klicMfa": "Zet eerst tweestapsverificatie aan op het web, bij Accountinstellingen.",
+    "klicOdebrat": "Sleutel van deze telefoon verwijderen",
+    "klicOdebratDotaz": "Zonder sleutel kunt u vanaf deze telefoon geen offertes meer bevestigen. Weet u zeker dat u hem wilt verwijderen?",
+    "klicOdebran": "De sleutel is verwijderd."
   }
 }

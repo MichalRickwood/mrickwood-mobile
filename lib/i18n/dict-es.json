@@ -1139,5 +1139,29 @@
     "kodSpatne": "El código no es correcto o ya se ha usado.",
     "vyprselo": "La solicitud ha caducado. Inicie sesión de nuevo.",
     "zpet": "Volver al inicio de sesión"
+  },
+  "ukony": {
+    "titulek": "Confirmar la acción",
+    "zadny": "Ninguna acción espera confirmación.",
+    "plati": "Válido hasta las {cas}",
+    "potvrdit": "Confirmar",
+    "zamitnout": "Rechazar",
+    "schvaleno": "Confirmado.",
+    "zamitnuto": "Rechazado.",
+    "vyprselo": "La acción ya no es válida.",
+    "neplatnyPodpis": "La firma no coincide. Inténtelo de nuevo.",
+    "bezKlice": "Este teléfono no tiene clave de dispositivo. Créela en Ajustes.",
+    "nepodporovano": "Actualice la aplicación a la última versión de la tienda.",
+    "nesedi": "El contenido de la acción no coincide con su huella. No la confirme.",
+    "klicTitulek": "Clave del dispositivo",
+    "klicPopis": "Con la clave de este teléfono confirma el envío de ofertas. La protege Face ID o la huella dactilar y nunca sale del teléfono.",
+    "klicVytvorit": "Crear clave",
+    "klicVyzva": "Creación de la clave del dispositivo",
+    "klicHotovo": "La clave se ha creado.",
+    "klicCeka": "Confirme el nuevo teléfono en el dispositivo donde ya tiene una clave.",
+    "klicMfa": "Primero active la verificación en dos pasos en la web, en Ajustes de la cuenta.",
+    "klicOdebrat": "Quitar la clave de este teléfono",
+    "klicOdebratDotaz": "Sin la clave no podrá confirmar envíos desde este teléfono. ¿Quitarla de verdad?",
+    "klicOdebran": "La clave se ha quitado."
   }
 }

@@ -9,7 +9,7 @@
  */
 import * as SecureStore from "expo-secure-store";
 import * as Crypto from "expo-crypto";
-import Constants from "expo-constants";
+import * as Application from "expo-application";
 import { b64url, zB64url, verejnyPodpisovy, verejnySifrovaci, podepis, rozbal, zabal, type Obalka } from "./kanon";
 
 const ULOZISTE = "veritra.klic.v1";
@@ -22,7 +22,7 @@ export const nahoda = (n: number) => Crypto.getRandomBytes(n);
 
 export function klicPodporovan(): boolean {
   // Číslo sestavení čteme z nativní části (app.json ho nenese, čísluje ho EAS).
-  const nativni = Number(Constants.nativeBuildVersion ?? 0);
+  const nativni = Number(Application.nativeBuildVersion ?? 0);
   return nativni >= MIN_SESTAVENI && SecureStore.canUseBiometricAuthentication();
 }
 

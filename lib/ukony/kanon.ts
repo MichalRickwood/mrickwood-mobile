@@ -12,7 +12,20 @@ export const VERZE = "u1";
 export const OBALKA_INFO = "veritra-obalka-v1";
 
 const enc = new TextEncoder();
-const dec = new TextDecoder();
+/** UTF-8 dekódování bez TextDecoder (v Hermesu chybí). */
+function dekoduj(b: Uint8Array): string {
+  let s = "";
+  for (let i = 0; i < b.length; ) {
+    const c = b[i++];
+    let cp: number;
+    if (c < 0x80) cp = c;
+    else if (c < 0xe0) cp = ((c & 0x1f) << 6) | (b[i++] & 0x3f);
+    else if (c < 0xf0) { cp = ((c & 0x0f) << 12) | ((b[i] & 0x3f) << 6) | (b[i + 1] & 0x3f); i += 2; }
+    else { cp = ((c & 0x07) << 18) | ((b[i] & 0x3f) << 12) | ((b[i + 1] & 0x3f) << 6) | (b[i + 2] & 0x3f); i += 3; }
+    s += String.fromCodePoint(cp);
+  }
+  return s;
+}
 const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
 export function b64url(b: Uint8Array): string {
@@ -78,5 +91,5 @@ export function rozbal(o: Obalka, soukromy: Uint8Array, kontext: string): string
   const epk = zB64url(o.epk);
   const prijemce = x25519.getPublicKey(soukromy);
   const pt = gcm(klicObalky(x25519.getSharedSecret(soukromy, epk), epk, prijemce), zB64url(o.nonce), enc.encode(kontext)).decrypt(zB64url(o.sifra));
-  return dec.decode(pt);
+  return dekoduj(pt);
 }

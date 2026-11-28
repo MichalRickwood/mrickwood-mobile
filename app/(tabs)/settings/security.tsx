@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { AppScrollView } from "@/components/AppScroll";
+import { KlicZarizeniKarta } from "@/components/KlicZarizeniKarta";
 import { ApiError } from "@/lib/api";
 import { endpoints } from "@/lib/endpoints";
 import { saveToken } from "@/lib/auth-storage";
@@ -204,6 +205,8 @@ export default function SecurityScreen() {
               </Text>
             </Pressable>
           </View>
+
+          <KlicZarizeniKarta />
 
           <View style={styles.revokeBox}>
             <Text style={styles.revokeTitle}>{t("settings", "revokeAllTitle")}</Text>

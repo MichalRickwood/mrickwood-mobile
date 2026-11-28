@@ -925,6 +925,30 @@ export interface Dict {
     vyprselo: string;
     zpet: string;
   };
+  ukony: {
+    titulek: string;
+    zadny: string;
+    plati: string;
+    potvrdit: string;
+    zamitnout: string;
+    schvaleno: string;
+    zamitnuto: string;
+    vyprselo: string;
+    neplatnyPodpis: string;
+    bezKlice: string;
+    nepodporovano: string;
+    nesedi: string;
+    klicTitulek: string;
+    klicPopis: string;
+    klicVytvorit: string;
+    klicVyzva: string;
+    klicHotovo: string;
+    klicCeka: string;
+    klicMfa: string;
+    klicOdebrat: string;
+    klicOdebratDotaz: string;
+    klicOdebran: string;
+  };
   auth: {
     registerTitle: string;
     registerSubtitle: string;
@@ -3798,6 +3822,30 @@ const cs: Dict = {
     vyprselo: "Platnost vypršela. Přihlaste se znovu.",
     zpet: "Zpět na přihlášení",
   },
+  ukony: {
+    titulek: "Potvrzení úkonu",
+    zadny: "Žádný úkon nečeká na potvrzení.",
+    plati: "Platí do {cas}",
+    potvrdit: "Potvrdit",
+    zamitnout: "Zamítnout",
+    schvaleno: "Potvrzeno.",
+    zamitnuto: "Zamítnuto.",
+    vyprselo: "Úkon už neplatí.",
+    neplatnyPodpis: "Podpis nesouhlasí. Zkuste to znovu.",
+    bezKlice: "V tomto telefonu není klíč zařízení. Vytvořte ho v Nastavení.",
+    nepodporovano: "Aktualizujte aplikaci na nejnovější verzi z obchodu.",
+    nesedi: "Obsah úkonu nesouhlasí s otiskem. Nepotvrzujte ho.",
+    klicTitulek: "Klíč zařízení",
+    klicPopis: "Klíčem v tomto telefonu potvrzujete podání nabídek. Chrání ho Face ID nebo otisk prstu a telefon neopouští.",
+    klicVytvorit: "Vytvořit klíč",
+    klicVyzva: "Vytvoření klíče zařízení",
+    klicHotovo: "Klíč je vytvořený.",
+    klicCeka: "Potvrďte nový telefon na zařízení, kde už klíč máte.",
+    klicMfa: "Nejdřív zapněte dvoufázové ověření na webu v Nastavení účtu.",
+    klicOdebrat: "Odebrat klíč z tohoto telefonu",
+    klicOdebratDotaz: "Bez klíče nepůjde z tohoto telefonu potvrzovat podání. Opravdu ho odebrat?",
+    klicOdebran: "Klíč byl odebrán.",
+  },
   auth: {
     registerTitle: "Vytvořit účet",
     registerSubtitle: "Začněte sledovat veřejné zakázky",
@@ -4741,6 +4789,30 @@ const en: Dict = {
     kodSpatne: "The code is wrong or has already been used.",
     vyprselo: "The request expired. Sign in again.",
     zpet: "Back to sign-in",
+  },
+  ukony: {
+    titulek: "Confirm action",
+    zadny: "No action is waiting for confirmation.",
+    plati: "Valid until {cas}",
+    potvrdit: "Confirm",
+    zamitnout: "Reject",
+    schvaleno: "Confirmed.",
+    zamitnuto: "Rejected.",
+    vyprselo: "This action is no longer valid.",
+    neplatnyPodpis: "The signature does not match. Please try again.",
+    bezKlice: "This phone has no device key. Create one in Settings.",
+    nepodporovano: "Please update the app to the latest version from the store.",
+    nesedi: "The content of the action does not match its fingerprint. Do not confirm it.",
+    klicTitulek: "Device key",
+    klicPopis: "With the key on this phone you confirm bid submissions. It is protected by Face ID or fingerprint and never leaves the phone.",
+    klicVytvorit: "Create key",
+    klicVyzva: "Creating the device key",
+    klicHotovo: "The key has been created.",
+    klicCeka: "Confirm the new phone on the device where you already have a key.",
+    klicMfa: "First turn on two-factor authentication on the web in Account Settings.",
+    klicOdebrat: "Remove the key from this phone",
+    klicOdebratDotaz: "Without the key you will not be able to confirm submissions from this phone. Remove it?",
+    klicOdebran: "The key has been removed.",
   },
   auth: {
     registerTitle: "Create account",
@@ -5688,6 +5760,30 @@ const de: Dict = {
     vyprselo: "Abgelaufen. Melden Sie sich erneut an.",
     zpet: "Zurück zur Anmeldung",
   },
+  ukony: {
+    titulek: "Aktion bestätigen",
+    zadny: "Keine Aktion wartet auf Bestätigung.",
+    plati: "Gültig bis {cas}",
+    potvrdit: "Bestätigen",
+    zamitnout: "Ablehnen",
+    schvaleno: "Bestätigt.",
+    zamitnuto: "Abgelehnt.",
+    vyprselo: "Die Aktion ist nicht mehr gültig.",
+    neplatnyPodpis: "Die Signatur stimmt nicht überein. Bitte versuchen Sie es erneut.",
+    bezKlice: "Auf diesem Telefon gibt es keinen Geräteschlüssel. Erstellen Sie ihn in den Einstellungen.",
+    nepodporovano: "Bitte aktualisieren Sie die App auf die neueste Version aus dem Store.",
+    nesedi: "Der Inhalt der Aktion stimmt nicht mit dem Fingerabdruck überein. Bestätigen Sie ihn nicht.",
+    klicTitulek: "Geräteschlüssel",
+    klicPopis: "Mit dem Schlüssel auf diesem Telefon bestätigen Sie die Abgabe von Angeboten. Er ist durch Face ID oder Fingerabdruck geschützt und verlässt das Telefon nie.",
+    klicVytvorit: "Schlüssel erstellen",
+    klicVyzva: "Geräteschlüssel erstellen",
+    klicHotovo: "Der Schlüssel wurde erstellt.",
+    klicCeka: "Bestätigen Sie das neue Telefon auf dem Gerät, auf dem Sie bereits einen Schlüssel haben.",
+    klicMfa: "Aktivieren Sie zuerst die Zwei-Faktor-Authentifizierung im Web unter Kontoeinstellungen.",
+    klicOdebrat: "Schlüssel von diesem Telefon entfernen",
+    klicOdebratDotaz: "Ohne Schlüssel können Sie von diesem Telefon keine Abgaben bestätigen. Wirklich entfernen?",
+    klicOdebran: "Der Schlüssel wurde entfernt.",
+  },
   auth: {
     registerTitle: "Konto erstellen",
     registerSubtitle: "Beginne, öffentliche Ausschreibungen zu überwachen",
@@ -6631,6 +6727,30 @@ const sk: Dict = {
     kodSpatne: "Kód nesedí alebo už bol použitý.",
     vyprselo: "Platnosť vypršala. Prihláste sa znova.",
     zpet: "Späť na prihlásenie",
+  },
+  ukony: {
+    titulek: "Potvrdenie úkonu",
+    zadny: "Žiadny úkon nečaká na potvrdenie.",
+    plati: "Platí do {cas}",
+    potvrdit: "Potvrdiť",
+    zamitnout: "Zamietnuť",
+    schvaleno: "Potvrdené.",
+    zamitnuto: "Zamietnuté.",
+    vyprselo: "Úkon už neplatí.",
+    neplatnyPodpis: "Podpis nesúhlasí. Skúste to znova.",
+    bezKlice: "V tomto telefóne nie je kľúč zariadenia. Vytvorte ho v Nastaveniach.",
+    nepodporovano: "Aktualizujte aplikáciu na najnovšiu verziu z obchodu.",
+    nesedi: "Obsah úkonu nesúhlasí s odtlačkom. Nepotvrdzujte ho.",
+    klicTitulek: "Kľúč zariadenia",
+    klicPopis: "Kľúčom v tomto telefóne potvrdzujete podanie ponúk. Chráni ho Face ID alebo odtlačok prsta a telefón neopúšťa.",
+    klicVytvorit: "Vytvoriť kľúč",
+    klicVyzva: "Vytvorenie kľúča zariadenia",
+    klicHotovo: "Kľúč je vytvorený.",
+    klicCeka: "Potvrďte nový telefón na zariadení, kde už kľúč máte.",
+    klicMfa: "Najprv zapnite dvojfázové overenie na webe v Nastaveniach účtu.",
+    klicOdebrat: "Odobrať kľúč z tohto telefónu",
+    klicOdebratDotaz: "Bez kľúča nepôjde z tohto telefónu potvrdzovať podania. Naozaj ho odobrať?",
+    klicOdebran: "Kľúč bol odobraný.",
   },
   auth: {
     registerTitle: "Vytvoriť účet",
@@ -7576,6 +7696,30 @@ const fr: Dict = {
     vyprselo: "La demande a expiré. Reconnectez-vous.",
     zpet: "Retour à la connexion",
   },
+  ukony: {
+    titulek: "Confirmation de l’action",
+    zadny: "Aucune action n’attend de confirmation.",
+    plati: "Valable jusqu’à {cas}",
+    potvrdit: "Confirmer",
+    zamitnout: "Refuser",
+    schvaleno: "Confirmé.",
+    zamitnuto: "Refusé.",
+    vyprselo: "Cette action n’est plus valable.",
+    neplatnyPodpis: "La signature ne correspond pas. Veuillez réessayer.",
+    bezKlice: "Ce téléphone n’a pas de clé d’appareil. Créez-la dans les Réglages.",
+    nepodporovano: "Veuillez mettre à jour l’application vers la dernière version du store.",
+    nesedi: "Le contenu de l’action ne correspond pas à son empreinte. Ne la confirmez pas.",
+    klicTitulek: "Clé d’appareil",
+    klicPopis: "Avec la clé de ce téléphone, vous confirmez le dépôt des offres. Elle est protégée par Face ID ou l’empreinte digitale et ne quitte jamais le téléphone.",
+    klicVytvorit: "Créer la clé",
+    klicVyzva: "Création de la clé d’appareil",
+    klicHotovo: "La clé a été créée.",
+    klicCeka: "Confirmez le nouveau téléphone sur l’appareil où vous avez déjà une clé.",
+    klicMfa: "Activez d’abord l’authentification à deux facteurs sur le web, dans les Paramètres du compte.",
+    klicOdebrat: "Retirer la clé de ce téléphone",
+    klicOdebratDotaz: "Sans clé, vous ne pourrez plus confirmer de dépôts depuis ce téléphone. Voulez-vous vraiment la retirer ?",
+    klicOdebran: "La clé a été retirée.",
+  },
   auth: {
     registerTitle: "Créer un compte",
     registerSubtitle: "Commencez à surveiller les marchés publics",
@@ -8519,6 +8663,30 @@ const it: Dict = {
     kodSpatne: "Il codice è errato o è già stato usato.",
     vyprselo: "La richiesta è scaduta. Accedi di nuovo.",
     zpet: "Torna all'accesso",
+  },
+  ukony: {
+    titulek: "Conferma dell’azione",
+    zadny: "Nessuna azione è in attesa di conferma.",
+    plati: "Valida fino alle {cas}",
+    potvrdit: "Conferma",
+    zamitnout: "Rifiuta",
+    schvaleno: "Confermato.",
+    zamitnuto: "Rifiutato.",
+    vyprselo: "L’azione non è più valida.",
+    neplatnyPodpis: "La firma non corrisponde. Riprovi.",
+    bezKlice: "Su questo telefono non c’è una chiave del dispositivo. La crei nelle Impostazioni.",
+    nepodporovano: "Aggiorni l’app all’ultima versione dello store.",
+    nesedi: "Il contenuto dell’azione non corrisponde all’impronta. Non la confermi.",
+    klicTitulek: "Chiave del dispositivo",
+    klicPopis: "Con la chiave di questo telefono conferma la presentazione delle offerte. È protetta da Face ID o dall’impronta digitale e non lascia mai il telefono.",
+    klicVytvorit: "Crea chiave",
+    klicVyzva: "Creazione della chiave del dispositivo",
+    klicHotovo: "La chiave è stata creata.",
+    klicCeka: "Confermi il nuovo telefono sul dispositivo in cui ha già una chiave.",
+    klicMfa: "Attivi prima l’autenticazione a due fattori sul web, nelle Impostazioni dell’account.",
+    klicOdebrat: "Rimuovi la chiave da questo telefono",
+    klicOdebratDotaz: "Senza la chiave non potrà confermare le presentazioni da questo telefono. Rimuoverla davvero?",
+    klicOdebran: "La chiave è stata rimossa.",
   },
   auth: {
     registerTitle: "Crea un account",
