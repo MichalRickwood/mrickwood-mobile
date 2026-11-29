@@ -21,6 +21,7 @@ import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
 import CompanyLookupField from "@/components/CompanyLookupField";
 import CountryPicker from "@/components/CountryPicker";
 import CountriesManager from "@/components/CountriesManager";
+import { chybaPlatby, zalohovaFakturaNaZeme, zaplatitZemeKartou, zpravaPlatby, type PlatbaVysledek } from "@/lib/platba-zemi";
 import { downloadInvoicePdf } from "@/lib/invoice-pdf";
 import { useRouter } from "expo-router";
 
@@ -343,6 +344,42 @@ function BillingLegacy() {
         },
       ],
     );
+  }
+
+  // Pozastavená / zrušená země: Zaplatit → Kartou / Zálohovou fakturou (stejná logika jako web).
+  function payService(svc: BillingServiceRow) {
+    const scope = svc.scope;
+    if (!scope) return;
+    const scopes = [scope];
+    async function run(zpusob: "karta" | "faktura") {
+      setServiceBusy(svc.service);
+      setError(null);
+      try {
+        let v: PlatbaVysledek;
+        if (zpusob === "faktura") {
+          await zalohovaFakturaNaZeme(scopes);
+          v = "faktura";
+        } else {
+          v = await zaplatitZemeKartou(scopes, t);
+        }
+        if (v === "zruseno") return;
+        await refresh();
+        void qc.invalidateQueries({ queryKey: ["account-subscriptions"] });
+        void qc.invalidateQueries({ queryKey: ["service", "leads"] });
+        void qc.invalidateQueries({ queryKey: ["matches"] });
+        const msg = zpravaPlatby(v, t);
+        if (msg) Alert.alert(msg);
+      } catch (e) {
+        setError(chybaPlatby(e, t("onboardingCountries", "payFailed")));
+      } finally {
+        setServiceBusy(null);
+      }
+    }
+    Alert.alert(t("onboardingCountries", "payChoiceTitle"), scope, [
+      { text: t("onboardingCountries", "payCardShort"), onPress: () => void run("karta") },
+      { text: t("onboardingCountries", "payInvoice"), onPress: () => void run("faktura") },
+      { text: t("onboardingCountries", "payCancel"), style: "cancel" },
+    ]);
   }
 
   async function toggleService(svc: BillingServiceRow) {
@@ -703,6 +740,7 @@ function BillingLegacy() {
                   busy={serviceBusy === svc.service}
                   onToggle={() => void toggleService(svc)}
                   onDeactivate={() => void deactivateService(svc)}
+                  onPay={() => payService(svc)}
                 />
               ))
             )}
@@ -898,6 +936,7 @@ function ServiceRow({
   busy,
   onToggle,
   onDeactivate,
+  onPay,
 }: {
   styles: ReturnType<typeof makeStyles>;
   service: BillingServiceRow;
@@ -908,7 +947,10 @@ function ServiceRow({
   busy: boolean;
   onToggle: () => void;
   onDeactivate: () => void;
+  onPay: () => void;
 }) {
+  const canPay =
+    service.service === "LEADS" && !!service.scope && (service.state === "SUSPENDED" || service.state === "CANCELED");
   const canDeactivate = service.service === "LEADS" && service.state !== "CANCELED";
   const effCycle: BillingCycle = cycle ?? "MONTHLY";
   const priceVal =
@@ -977,6 +1019,15 @@ function ServiceRow({
         )}
       </View>
       <View style={{ flexDirection: "row", gap: spacing.xs }}>
+        {canPay && (
+          <Pressable
+            onPress={onPay}
+            disabled={busy}
+            style={({ pressed }) => [styles.primaryBtn, pressed && styles.btnPressed, busy && styles.btnDisabled]}
+          >
+            <Text style={styles.primaryBtnText}>{t("onboardingCountries", "pay")}</Text>
+          </Pressable>
+        )}
         {service.tier === "PAID" && service.state === "ACTIVE" && (
           <Pressable
             onPress={onToggle}

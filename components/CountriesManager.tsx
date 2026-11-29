@@ -33,11 +33,12 @@ import {
 import { isIapAvailable, getCountryProducts, purchaseProduct, restorePurchases, type CountryProducts } from "@/lib/iap";
 import type { PurchasesStoreProduct } from "react-native-purchases";
 import PurchaseModal from "@/components/PurchaseModal";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import * as Localization from "expo-localization";
 import { endpoints } from "@/lib/endpoints";
 import { markGuidePending } from "@/lib/guide";
+import { chybaPlatby, zalohovaFakturaNaZeme, zaplatitZemeKartou, zpravaPlatby, type PlatbaVysledek } from "@/lib/platba-zemi";
 import { useI18n, bcp47 } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme-context";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
@@ -88,6 +89,7 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const qc = useQueryClient();
   const dateLocale = bcp47(locale);
 
@@ -142,6 +144,21 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
     () => subRows.filter((s) => s.service !== "LEADS" && s.state !== "CANCELED"),
     [subRows],
   );
+
+  // Režim přidání zemí (Android a iOS bez IAP): účet už LEADS měl (jakýkoli stav) a žádná
+  // zkušební doba mu neběží → zkušební doba je jednou, nové země se platí (karta / záloha).
+  // Stejná logika jako web a matches.tsx (leadsInactive). iOS s IAP se nemění.
+  const iosIap = Platform.OS === "ios" && isIapAvailable();
+  const pridaniZemi = useMemo(() => {
+    if (iosIap) return false;
+    const rows = subRows.filter((s) => s.service === "LEADS");
+    if (rows.length === 0) return false;
+    const now = Date.now();
+    const trialBezi = rows.some(
+      (s) => s.state === "TRIAL" && !!s.trialEndsAt && new Date(s.trialEndsAt).getTime() > now,
+    );
+    return !trialBezi;
+  }, [iosIap, subRows]);
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [activating, setActivating] = useState(false);
@@ -282,6 +299,45 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : t("onboardingCountries", "activateFailed"));
+    } finally {
+      setActivating(false);
+    }
+  }
+
+  // Po úspěšné platbě stejné invalidace jako po aktivaci zkušební doby.
+  async function invalidateAfterPay() {
+    await Promise.all([
+      qc.invalidateQueries({ queryKey: ["account-subscriptions"] }),
+      qc.invalidateQueries({ queryKey: ["billing"] }),
+      qc.invalidateQueries({ queryKey: ["service", "leads"] }),
+      qc.invalidateQueries({ queryKey: ["matches"] }),
+      qc.invalidateQueries({ queryKey: ["filters"] }),
+      qc.invalidateQueries({ queryKey: ["profile-v2"] }),
+    ]);
+  }
+
+  async function zaplatitZeme(zpusob: "karta" | "faktura") {
+    if (newSelections.length === 0) return;
+    setActivating(true);
+    setError(null);
+    setNotice(null);
+    try {
+      let v: PlatbaVysledek;
+      if (zpusob === "faktura") {
+        await zalohovaFakturaNaZeme(newSelections);
+        v = "faktura";
+      } else {
+        v = await zaplatitZemeKartou(newSelections, t);
+      }
+      if (v === "zruseno") return;
+      await invalidateAfterPay();
+      if (v === "zaplaceno" && mode === "onboarding") {
+        router.replace("/(tabs)/matches");
+        return;
+      }
+      setNotice(zpravaPlatby(v, t));
+    } catch (e) {
+      setError(chybaPlatby(e, t("onboardingCountries", "payFailed")));
     } finally {
       setActivating(false);
     }
@@ -473,7 +529,8 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
   // aktivace. Jinak headerRight = undefined → žádné prázdné tlačítko.
   // iOS Nastavení (IAP): žádný batch free-trial button — placené jen per-country
   // přes IAP "Předplatit". Batch trial zůstává onboardingu (první průchod) / Androidu.
-  const showSave = !iapEnabled && (newSelections.length > 0 || activating);
+  const showSave = !iapEnabled && !pridaniZemi && (newSelections.length > 0 || activating);
+  const showPay = pridaniZemi && newSelections.length > 0;
   const headerSave = () => (
     <Pressable
       onPress={activate}
@@ -720,6 +777,28 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
           </View>
         }
       />
+      {showPay && (
+        <View style={[styles.payBar, { paddingBottom: spacing.md + insets.bottom }]}>
+          <Pressable
+            onPress={() => void zaplatitZeme("karta")}
+            disabled={activating}
+            style={({ pressed }) => [styles.payPrimaryBtn, (pressed || activating) && { opacity: 0.6 }]}
+          >
+            {activating ? (
+              <ActivityIndicator color={colors.accentForeground} size="small" />
+            ) : (
+              <Text style={styles.payPrimaryText}>{t("onboardingCountries", "payCard")}</Text>
+            )}
+          </Pressable>
+          <Pressable
+            onPress={() => void zaplatitZeme("faktura")}
+            disabled={activating}
+            style={({ pressed }) => [styles.paySecondaryBtn, (pressed || activating) && { opacity: 0.6 }]}
+          >
+            <Text style={styles.paySecondaryText}>{t("onboardingCountries", "payInvoice")}</Text>
+          </Pressable>
+        </View>
+      )}
       <PurchaseModal
         visible={!!purchaseModal}
         countryLabel={purchaseModal ? countryLabel(purchaseModal.code) : ""}
@@ -838,6 +917,11 @@ function makeStyles(c: Colors) {
     requestHelper: { fontSize: fontSize.xs, color: c.textMuted, marginBottom: spacing.sm },
     requestInput: { backgroundColor: c.bg, borderWidth: 1, borderColor: c.border, borderRadius: radius.sm, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, fontSize: fontSize.sm, color: c.text, marginBottom: spacing.sm },
     requestActions: { flexDirection: "row", justifyContent: "flex-end", gap: spacing.sm },
+    payBar: { flexDirection: "row", gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.md, borderTopWidth: 1, borderTopColor: c.border, backgroundColor: c.bg },
+    payPrimaryBtn: { flex: 1, backgroundColor: c.accent, borderRadius: radius.md, paddingVertical: spacing.sm + 2, alignItems: "center", justifyContent: "center" },
+    payPrimaryText: { color: c.accentForeground, fontSize: fontSize.sm, fontWeight: "600" },
+    paySecondaryBtn: { flex: 1, backgroundColor: c.bg, borderWidth: 1, borderColor: c.border, borderRadius: radius.md, paddingVertical: spacing.sm + 2, alignItems: "center", justifyContent: "center" },
+    paySecondaryText: { color: c.text, fontSize: fontSize.sm, fontWeight: "600" },
     requestCancelBtn: { paddingVertical: spacing.xs, paddingHorizontal: spacing.sm },
     requestCancelText: { fontSize: fontSize.sm, color: c.textMuted },
     requestSubmitBtn: { backgroundColor: c.accent, paddingVertical: spacing.xs, paddingHorizontal: spacing.md, borderRadius: radius.sm },
