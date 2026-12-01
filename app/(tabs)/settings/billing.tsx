@@ -466,7 +466,11 @@ function BillingLegacy() {
   }
 
   const primaryService = data.services.find((s) => s.service === "LEADS") ?? data.services[0] ?? null;
-  const mode = data.billingMode;
+  // JP → JPY, US → USD: měna vyhrazená zemi, jen platba kartou a bez přepnutí na CZK/EUR
+  // (server ji odvozuje ze země odběratele a převod pro ni odmítne; stejně jako web BillingSetup).
+  const menaSluzeb = primaryService?.priceCurrency ?? data.invoiceCurrency ?? null;
+  const vyhrazenaMena = menaSluzeb === "JPY" || menaSluzeb === "USD";
+  const mode = vyhrazenaMena ? "CARD" : data.billingMode;
   const cycle = data.billingCycle;
   const showCard = mode === "CARD";
   const showProforma = mode === "INVOICE";
@@ -582,7 +586,7 @@ function BillingLegacy() {
                   onPress={() => void setCycle("YEARLY")}
                 />
               </View>
-              <View style={[styles.segments, { marginLeft: "auto" }]}>
+              {!vyhrazenaMena && <View style={[styles.segments, { marginLeft: "auto" }]}>
                 <Segment
                   styles={styles}
                   label="CZK"
@@ -597,7 +601,7 @@ function BillingLegacy() {
                   disabled={busy === "currency"}
                   onPress={() => void setCurrency("EUR")}
                 />
-              </View>
+              </View>}
             </View>
             {/* Generate/Regenerate proforma řeší kontextová CTA vedle mode pillu níže. */}
           </Section>
@@ -613,13 +617,13 @@ function BillingLegacy() {
                   disabled={busy === "mode"}
                   onPress={() => void setMode("CARD")}
                 />
-                <Segment
+                {!vyhrazenaMena && <Segment
                   styles={styles}
                   label={t("settings", "billingModeInvoice")}
                   active={mode === "INVOICE"}
                   disabled={busy === "mode"}
                   onPress={() => void setMode("INVOICE")}
-                />
+                />}
               </View>
               {mode === "CARD" && !data.card && (
                 <Pressable
@@ -924,7 +928,7 @@ function ServiceRow({
         maximumFractionDigits: 0,
       }).format(amount);
     } catch {
-      return `${amount} ${currency === "EUR" ? "€" : "Kč"}`;
+      return `${amount} ${currency === "EUR" ? "€" : currency === "CZK" ? "Kč" : currency}`;
     }
   }
   const priceText =
@@ -1072,7 +1076,7 @@ function InvoiceLine({
                 maximumFractionDigits: 0,
               }).format(invoice.totalAmount);
             } catch {
-              return `${invoice.totalAmount} ${cur === "EUR" ? "€" : "Kč"}`;
+              return `${invoice.totalAmount} ${cur === "EUR" ? "€" : cur === "CZK" ? "Kč" : cur}`;
             }
           })()}
         </Text>
