@@ -797,7 +797,9 @@
     "docPreviewErrorTitle": "Nie udało się wyświetlić",
     "docPreviewOpenOriginal": "Otwórz oryginalny plik",
     "docPreviewPreparing": "Pobieranie dokumentu… Większe załączniki mogą chwilę zająć.",
-    "docPreviewTimeout": "Nie udało się przygotować dokumentu. Spróbuj ponownie za chwilę."
+    "docPreviewTimeout": "Nie udało się przygotować dokumentu. Spróbuj ponownie za chwilę.",
+    "docZipLoading": "Rozpakowuję archiwum…",
+    "docZipEmpty": "Archiwum nie zawiera żadnych plików."
   },
   "filters": {
     "chipRegion": "Region",

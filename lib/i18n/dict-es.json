@@ -797,7 +797,9 @@
     "docPreviewErrorTitle": "Error al mostrar",
     "docPreviewOpenOriginal": "Abrir el archivo original",
     "docPreviewPreparing": "Descargando documento… Los archivos más grandes pueden tardar un momento.",
-    "docPreviewTimeout": "No se pudo preparar el documento. Por favor, inténtelo de nuevo en breve."
+    "docPreviewTimeout": "No se pudo preparar el documento. Por favor, inténtelo de nuevo en breve.",
+    "docZipLoading": "Descomprimiendo el archivo…",
+    "docZipEmpty": "El archivo comprimido no contiene ficheros."
   },
   "filters": {
     "chipRegion": "Región",

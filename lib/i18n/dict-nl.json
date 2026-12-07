@@ -797,7 +797,9 @@
     "docPreviewErrorTitle": "Weergave mislukt",
     "docPreviewOpenOriginal": "Origineel bestand openen",
     "docPreviewPreparing": "Document wordt gedownload… Grotere bijlagen kunnen even duren.",
-    "docPreviewTimeout": "Het document kon niet worden voorbereid. Probeer het over enkele ogenblikken opnieuw."
+    "docPreviewTimeout": "Het document kon niet worden voorbereid. Probeer het over enkele ogenblikken opnieuw.",
+    "docZipLoading": "Archief uitpakken…",
+    "docZipEmpty": "Het archief bevat geen bestanden."
   },
   "filters": {
     "chipRegion": "Regio",

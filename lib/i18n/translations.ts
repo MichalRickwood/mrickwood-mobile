@@ -688,6 +688,8 @@ export interface Dict {
     docPreviewOpenOriginal: string;
     docPreviewPreparing: string;
     docPreviewTimeout: string;
+    docZipLoading: string;
+    docZipEmpty: string;
   };
   filters: {
     chipRegion: string;
@@ -3554,6 +3556,8 @@ const cs: Dict = {
     docPreviewOpenOriginal: "Otevřít původní soubor",
     docPreviewPreparing: "Stahování dokumentu… U větších příloh to může chvíli trvat.",
     docPreviewTimeout: "Dokument se nepodařilo připravit. Zkuste to prosím za chvíli.",
+    docZipLoading: "Rozbaluji archiv…",
+    docZipEmpty: "Archiv neobsahuje žádné soubory.",
   },
   filters: {
     chipRegion: "Region",
@@ -4489,6 +4493,8 @@ const en: Dict = {
     docPreviewOpenOriginal: "Open original file",
     docPreviewPreparing: "Downloading document… Larger attachments may take a moment.",
     docPreviewTimeout: "The document could not be prepared. Please try again shortly.",
+    docZipLoading: "Unpacking archive…",
+    docZipEmpty: "The archive contains no files.",
   },
   filters: {
     chipRegion: "Region",
@@ -5426,6 +5432,8 @@ const de: Dict = {
     docPreviewOpenOriginal: "Originaldatei öffnen",
     docPreviewPreparing: "Dokument wird heruntergeladen… Größere Anhänge können einen Moment dauern.",
     docPreviewTimeout: "Das Dokument konnte nicht vorbereitet werden. Bitte versuchen Sie es gleich erneut.",
+    docZipLoading: "Archiv wird entpackt…",
+    docZipEmpty: "Das Archiv enthält keine Dateien.",
   },
   filters: {
     chipRegion: "Region",
@@ -6361,6 +6369,8 @@ const sk: Dict = {
     docPreviewOpenOriginal: "Otvoriť pôvodný súbor",
     docPreviewPreparing: "Sťahovanie dokumentu… Pri väčších prílohách to môže chvíľu trvať.",
     docPreviewTimeout: "Dokument sa nepodarilo pripraviť. Skúste to prosím o chvíľu.",
+    docZipLoading: "Rozbaľujem archív…",
+    docZipEmpty: "Archív neobsahuje žiadne súbory.",
   },
   filters: {
     chipRegion: "Región",
@@ -7296,6 +7306,8 @@ const fr: Dict = {
     docPreviewOpenOriginal: "Ouvrir le fichier original",
     docPreviewPreparing: "Téléchargement du document… Les pièces jointes volumineuses peuvent prendre un moment.",
     docPreviewTimeout: "Le document n'a pas pu être préparé. Veuillez réessayer dans un instant.",
+    docZipLoading: "Décompression de l'archive…",
+    docZipEmpty: "L'archive ne contient aucun fichier.",
   },
   filters: {
     chipRegion: "Région",
@@ -8231,6 +8243,8 @@ const it: Dict = {
     docPreviewOpenOriginal: "Apri il file originale",
     docPreviewPreparing: "Download del documento… Gli allegati più grandi possono richiedere qualche istante.",
     docPreviewTimeout: "Impossibile preparare il documento. Riprova tra poco.",
+    docZipLoading: "Estraggo l'archivio…",
+    docZipEmpty: "L'archivio non contiene file.",
   },
   filters: {
     chipRegion: "Regione",
