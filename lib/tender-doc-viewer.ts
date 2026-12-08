@@ -1,6 +1,8 @@
 import * as WebBrowser from "expo-web-browser";
 import type { Router } from "expo-router";
 import type { TenderDocument } from "./endpoints";
+import { API_BASE_URL } from "./config";
+import { getToken } from "./auth-storage";
 
 /**
  * Klasifikace tender attachmentu pro výběr in-app vieweru. Postupně rozšiřujeme:
@@ -79,6 +81,11 @@ export async function openTenderDocument(
   // TED oznámení existují ve všech jazycích EU → přepiš URL na locale uživatele
   // (fallback en). Non-TED URL vrací beze změny.
   const url = localizeTedUrl(doc.url, locale ?? "en");
+  // ZIP: server ho stáhne a appka ukáže seznam souborů uvnitř (Václav 1. 12. 2026).
+  if (ext === "zip") {
+    router.push({ pathname: "/doc-zip", params: { url, name: doc.name } });
+    return;
+  }
   if (kind === "image") {
     router.push({
       pathname: "/doc-image",
@@ -142,3 +149,45 @@ function officeViewerUrl(url: string): string {
   return `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(url)}`;
 }
 
+
+/** Soubor uvnitř ZIP přílohy (`entry` = cesta indexů „3" nebo „3/1" pro vnořený ZIP).
+ *  Server položku rozbalí v paměti a vrátí náhled/soubor přes podepsanou URL. */
+export type ZipEntryRef = { url: string; entry: string; name: string; ext: string | null };
+
+/** Podepsaná URL položky ZIPu (kind pdf/raw). Při chybě vyhodí Error se zprávou serveru. */
+async function signedZipEntryUrl(ref: ZipEntryRef, kind: "pdf" | "raw"): Promise<string> {
+  const token = await getToken();
+  const res = await fetch(
+    `${API_BASE_URL}/api/v2/leads/documents/preview?url=${encodeURIComponent(ref.url)}&entry=${encodeURIComponent(ref.entry)}&kind=${kind}&redirect=json`,
+    { headers: token ? { Authorization: `Bearer ${token}` } : {} },
+  );
+  const j = (await res.json().catch(() => null)) as { url?: string } | null;
+  if (!res.ok || !j?.url) throw new Error(`HTTP ${res.status}`);
+  return j.url;
+}
+
+/** Otevře soubor z ZIPu stejnými náhledy jako běžnou přílohu. */
+export async function openZipEntry(ref: ZipEntryRef, router: Router): Promise<void> {
+  const ext = ref.ext ?? "";
+  const name = ref.name.split("/").pop() ?? ref.name;
+  if (ext === "zip") {
+    router.push({ pathname: "/doc-zip", params: { url: ref.url, entry: ref.entry, name } });
+    return;
+  }
+  if (ext === "docx" || ext === "xlsx" || ext === "xls" || ext === "xlsm") {
+    router.push({ pathname: "/doc-html", params: { url: ref.url, entry: ref.entry, name, kind: ext } });
+    return;
+  }
+  if (IMAGE_EXTS.includes(ext)) {
+    const signed = await signedZipEntryUrl(ref, "raw");
+    router.push({ pathname: "/doc-image", params: { url: signed, name } });
+    return;
+  }
+  if (ext === "pdf") {
+    await WebBrowser.openBrowserAsync(await signedZipEntryUrl(ref, "pdf"));
+    return;
+  }
+  const signed = await signedZipEntryUrl(ref, "raw");
+  // Starší Office formáty přes Microsoft viewer (podepsaná URL je veřejná 10 min).
+  await WebBrowser.openBrowserAsync(OFFICE_VIEWER_EXTS.includes(ext) ? officeViewerUrl(signed) : signed);
+}

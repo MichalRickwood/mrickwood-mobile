@@ -20,10 +20,12 @@ import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
  *  konvertuje + cachuje na Spaces a vrací 302 na signed URL. WebView pošle
  *  Bearer jen pro initial GET; redirect na Spaces už auth nemá ani nepotřebuje. */
 export default function DocHtmlScreen() {
-  const { url, name, kind } = useLocalSearchParams<{
+  const { url, name, kind, entry } = useLocalSearchParams<{
     url: string;
     name?: string;
     kind?: string;
+    /** Soubor uvnitř ZIP přílohy (cesta indexů), viz openZipEntry. */
+    entry?: string;
   }>();
   const router = useRouter();
   const { colors } = useTheme();
@@ -49,7 +51,7 @@ export default function DocHtmlScreen() {
   useEffect(() => {
     if (!token || !url) return;
     let cancelled = false;
-    const previewUrl = `${API_BASE_URL}/api/v2/leads/documents/preview?url=${encodeURIComponent(url)}&kind=${encodeURIComponent(kind ?? "docx")}&redirect=json`;
+    const previewUrl = `${API_BASE_URL}/api/v2/leads/documents/preview?url=${encodeURIComponent(url)}&kind=${encodeURIComponent(kind ?? "docx")}&redirect=json${entry ? `&entry=${encodeURIComponent(entry)}` : ""}`;
     (async () => {
       try {
         const res = await fetch(previewUrl, { headers: { Authorization: `Bearer ${token}` } });
@@ -64,7 +66,7 @@ export default function DocHtmlScreen() {
     return () => {
       cancelled = true;
     };
-  }, [token, url, kind, t]);
+  }, [token, url, kind, entry, t]);
 
   if (!url) {
     return (

@@ -532,20 +532,6 @@ export const endpoints = {
     return { ok: true as const };
   },
 
-  // Důvod palce dolů (nepovinný, posílá se dodatečně k už vyřazené zakázce).
-  setExcludeReason: async (
-    tenderId: number,
-    reason: "WRONG_INDUSTRY" | "WRONG_REGION" | "WRONG_SIZE" | "NOT_INTERESTED",
-    filterId?: string | null,
-  ) => {
-    await api.post(`/api/v2/leads/matches/live-${tenderId}/exclude`, {
-      excluded: true,
-      reason,
-      ...(filterId ? { filterId } : {}),
-    });
-    return { ok: true as const };
-  },
-
   // Filtry usera — v2 envelope { data } → adaptér na { filters }.
   myFilters: async () => {
     const r = await api.get<{ data: V2Filter[] }>("/api/v2/leads/filters");
@@ -1143,14 +1129,14 @@ export interface BillingServiceRow {
   priceYearlyOriginal?: number | null;
   /** 0..1 — kolik volume slevy. 0 pro single-country a non-LEADS. */
   discountPct?: number;
-  /** Měna ve které jsou priceMonthly/Yearly ('CZK' | 'EUR'). */
-  priceCurrency?: "CZK" | "EUR";
+  /** Měna ve které jsou priceMonthly/Yearly (JPY a USD jen pro firmy z JP a US). */
+  priceCurrency?: "CZK" | "EUR" | "JPY" | "USD";
 }
 
 export interface BillingFullState {
   billingMode: BillingMode | null;
   billingCycle: BillingCycle | null;
-  invoiceCurrency: "CZK" | "EUR" | null;
+  invoiceCurrency: "CZK" | "EUR" | "JPY" | "USD" | null;
   billingProfile: BillingProfileShape;
   card: BillingCardInfo | null;
   invoice: BillingInvoiceLite | null;
@@ -1172,8 +1158,8 @@ export interface InvoiceRow {
   kind: InvoiceKind;
   status: string;
   totalAmount: number;
-  /** Měna faktury ('CZK' | 'EUR'). Default 'CZK' pro back-compat. */
-  currency?: "CZK" | "EUR";
+  /** Měna faktury. Default 'CZK' pro back-compat. */
+  currency?: "CZK" | "EUR" | "JPY" | "USD";
   hasPdf: boolean;
   paidDate: string | null;
   createdAt: string;

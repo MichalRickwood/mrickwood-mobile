@@ -589,7 +589,9 @@
     "docPreviewErrorTitle": "表示に失敗しました",
     "docPreviewOpenOriginal": "元のファイルを開く",
     "docPreviewPreparing": "ドキュメントをダウンロード中… 大きな添付ファイルは時間がかかる場合があります。",
-    "docPreviewTimeout": "ドキュメントを準備できませんでした。しばらくしてからもう一度お試しください。"
+    "docPreviewTimeout": "ドキュメントを準備できませんでした。しばらくしてからもう一度お試しください。",
+    "docZipLoading": "アーカイブを展開しています…",
+    "docZipEmpty": "アーカイブにファイルがありません。"
   },
   "filters": {
     "chipRegion": "地域",

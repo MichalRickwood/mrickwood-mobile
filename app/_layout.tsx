@@ -13,7 +13,6 @@ import { ApiError } from "@/lib/api";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { ThemeProvider, useTheme } from "@/lib/theme-context";
 import { endpoints } from "@/lib/endpoints";
-import ExcludeReasonBar from "@/components/ExcludeReasonBar";
 import { trackScreen, reportClientError } from "@/lib/tracker";
 import { nahlasChybyUpdatu } from "@/lib/updates-health";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
@@ -243,6 +242,14 @@ function routeFor(d: Record<string, unknown> | null): PushTarget | null {
     case "login-challenge":
       // 2FA: potvrzení přihlášení na webu / nového zařízení (lib/mfa.ts)
       return { pathname: "/potvrzeni-prihlaseni" };
+    case "watched-changes": {
+      // Změna u sledované zakázky (cron watched-changes). Do 29. 11. 2026 typ chyběl a klepnutí
+      // na oznámení neotevřelo nic. Jedna zakázka → její detail, víc → Sledované.
+      const tenderId = str("tenderId");
+      const count = Number(str("count") ?? "1");
+      if (tenderId && !(count > 1)) return { pathname: "/match/[id]", params: { id: `live-${tenderId}` } };
+      return { pathname: "/(tabs)/starred" };
+    }
     case "feedback_triage": {
       const feedbackId = str("feedbackId");
       return feedbackId ? { pathname: `/(tabs)/admin/feedback/${feedbackId}` } : null;
@@ -341,7 +348,6 @@ export default function RootLayout() {
               <NotificationTapHandler />
               <MfaHlidac />
               <RouterGuard />
-              <ExcludeReasonBar />
             </AuthProvider>
           </PersistQueryClientProvider>
         </ThemeProvider>
