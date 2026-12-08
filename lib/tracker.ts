@@ -4,7 +4,7 @@
  *
  * - fire-and-forget: chyba/offline eventy zahodí, tracking nesmí rušit UX
  * - flush: každých 15 s, při 10+ eventech a při přechodu appky do pozadí
- * - bez tokenu (anonymous) se eventy zahazují — server anon z mobilu nebere
+ * - bez tokenu (anonymous) se eventy zahazují — server anon z mobilu nebere; výjimka: client.error
  */
 import { AppState } from "react-native";
 import { API_BASE_URL } from "./config";
@@ -38,7 +38,17 @@ async function flush(): Promise<void> {
   if (queue.length === 0) return;
   const token = await getToken().catch(() => null);
   if (!token) {
+    // Bez přihlášení se běžné eventy zahazují; chyby aplikace (pád na přihlášení, registraci) se pošlou
+    // anonymně na veřejný /api/track – ten bere bez identity jen system/client.error.
+    const chyby = queue.filter((e) => e.type === "client.error").slice(0, 5);
     queue = [];
+    for (const e of chyby) {
+      void fetch(`${API_BASE_URL}/api/track`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...e, category: "system" }),
+      }).catch(() => {});
+    }
     return;
   }
   const events = queue.splice(0, MAX_BATCH);
@@ -112,4 +122,29 @@ export function trackScreen(pathname: string): void {
   const segments = pathname.split("/").filter(Boolean);
   const idSeg = segments.find((s) => /^\d+$/.test(s) || /^[a-z0-9]{20,}$/i.test(s));
   track({ category: "navigation", type: "screen_view", path: pathname, target: idSeg });
+}
+
+type GlobalniChyby = { getGlobalHandler?: () => (e: unknown, fatal?: boolean) => void; setGlobalHandler?: (h: (e: unknown, fatal?: boolean) => void) => void };
+let globalniNasazeno = false;
+
+/**
+ * Neodchycené chyby JS (pád obrazovky, odmítnutá promise bez catch) → client.error. Dosud se hlásila jen místa,
+ * kde je reportClientError ručně; o ostatních pádech jsme nevěděli. Původní handler (červená obrazovka v dev,
+ * ukončení aplikace v produkci) se volá dál.
+ */
+export function zachytavejGlobalniChyby(): void {
+  if (globalniNasazeno) return;
+  globalniNasazeno = true;
+  const EU = (globalThis as unknown as { ErrorUtils?: GlobalniChyby }).ErrorUtils;
+  if (!EU?.setGlobalHandler) return;
+  const puvodni = EU.getGlobalHandler?.();
+  EU.setGlobalHandler((e, fatal) => {
+    try {
+      const stack = e instanceof Error ? (e.stack ?? "").split("\n").slice(0, 5).join("\n").slice(0, 400) : "";
+      reportClientError(fatal ? "global.fatal" : "global.js_error", e, { fatal: !!fatal, stack, screen: lastScreen });
+    } catch {
+      // hlášení chyby nesmí vyrobit další chybu
+    }
+    puvodni?.(e, fatal);
+  });
 }

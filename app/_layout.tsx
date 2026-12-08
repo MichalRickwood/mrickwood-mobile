@@ -13,9 +13,12 @@ import { ApiError } from "@/lib/api";
 import { I18nProvider, useI18n } from "@/lib/i18n";
 import { ThemeProvider, useTheme } from "@/lib/theme-context";
 import { endpoints } from "@/lib/endpoints";
-import { trackScreen, reportClientError } from "@/lib/tracker";
+import { trackScreen, reportClientError, zachytavejGlobalniChyby } from "@/lib/tracker";
 import { nahlasChybyUpdatu } from "@/lib/updates-health";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
+
+// Neodchycené chyby JS hlásit hned od startu (ještě před prvním renderem).
+zachytavejGlobalniChyby();
 
 const queryClient = new QueryClient({
   defaultOptions: {
