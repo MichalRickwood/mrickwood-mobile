@@ -351,6 +351,12 @@ export interface AiShareCreateResult {
   profileIncluded: boolean;
 }
 
+export type PridatZemeOdpoved =
+  | { stav: "potvrdit"; castka: string }
+  | { stav: "zaplaceno"; zeme: string[] }
+  | { stav: "checkout"; url: string }
+  | { stav: "faktura" };
+
 export const endpoints = {
   // Auth — výměna jednorázového kódu z veritra.io redirectu za mobilní
   // session (JWT + user). Přihlášení/registrace probíhá na webu, appka jen
@@ -838,7 +844,7 @@ export const endpoints = {
   },
 
   // Proforma faktura (pro INVOICE režim) — v2
-  createProforma: async (cycle: BillingCycle) => {
+  createProforma: async (cycle: BillingCycle, scopes?: string[]) => {
     const r = await api.post<{
       data: {
         invoiceId: string;
@@ -847,8 +853,17 @@ export const endpoints = {
         dueDate: string;
         cycle: BillingCycle;
       };
-    }>("/api/v2/account/billing/proforma", { cycle });
+    }>("/api/v2/account/billing/proforma", scopes && scopes.length > 0 ? { cycle, scopes } : { cycle });
     return { ok: true as const, ...r.data };
+  },
+  // Přidání / zaplacení zemí po zkušební době (stejný endpoint jako web).
+  // nahled=true: u běžícího předplatného kartou vrátí částku doplatku k potvrzení.
+  pridatZeme: async (scopes: string[], nahled?: boolean) => {
+    const r = await api.post<{ data: PridatZemeOdpoved }>(
+      "/api/v2/account/billing/zeme",
+      nahled ? { scopes, nahled: true } : { scopes },
+    );
+    return r.data;
   },
   deleteProforma: async () => {
     await api.delete("/api/v2/account/billing/proforma");
