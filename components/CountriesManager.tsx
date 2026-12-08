@@ -145,12 +145,13 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
     [subRows],
   );
 
-  // Režim přidání zemí (Android a iOS bez IAP): účet už LEADS měl (jakýkoli stav) a žádná
+  // Režim přidání zemí (jen Android): účet už LEADS měl (jakýkoli stav) a žádná
   // zkušební doba mu neběží → zkušební doba je jednou, nové země se platí (karta / záloha).
-  // Stejná logika jako web a matches.tsx (leadsInactive). iOS s IAP se nemění.
-  const iosIap = Platform.OS === "ios" && isIapAvailable();
+  // Stejná logika jako web a matches.tsx (leadsInactive). iOS nikdy: Apple 3.1.1 – v appce
+  // žádná platba kartou ani odkaz na nákup (tarif řeší TariffIOS / IAP).
+  const jeIos = Platform.OS === "ios";
   const pridaniZemi = useMemo(() => {
-    if (iosIap) return false;
+    if (jeIos) return false;
     const rows = subRows.filter((s) => s.service === "LEADS");
     if (rows.length === 0) return false;
     const now = Date.now();
@@ -158,7 +159,7 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
       (s) => s.state === "TRIAL" && !!s.trialEndsAt && new Date(s.trialEndsAt).getTime() > now,
     );
     return !trialBezi;
-  }, [iosIap, subRows]);
+  }, [jeIos, subRows]);
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [activating, setActivating] = useState(false);
@@ -790,13 +791,13 @@ export default function CountriesManager({ mode }: { mode: "onboarding" | "setti
               <Text style={styles.payPrimaryText}>{t("onboardingCountries", "payCard")}</Text>
             )}
           </Pressable>
-          <Pressable
+          {!newSelections.some((c) => c === "US" || c === "JP") && <Pressable
             onPress={() => void zaplatitZeme("faktura")}
             disabled={activating}
             style={({ pressed }) => [styles.paySecondaryBtn, (pressed || activating) && { opacity: 0.6 }]}
           >
             <Text style={styles.paySecondaryText}>{t("onboardingCountries", "payInvoice")}</Text>
-          </Pressable>
+          </Pressable>}
         </View>
       )}
       <PurchaseModal

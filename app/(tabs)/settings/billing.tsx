@@ -375,10 +375,12 @@ function BillingLegacy() {
         setServiceBusy(null);
       }
     }
+    // Měna vyhrazená zemi (USD/JPY): jen kartou, převod server odmítne.
+    const jenKarta = vyhrazenaMena || svc.priceCurrency === "USD" || svc.priceCurrency === "JPY";
     Alert.alert(t("onboardingCountries", "payChoiceTitle"), scope, [
       { text: t("onboardingCountries", "payCardShort"), onPress: () => void run("karta") },
-      { text: t("onboardingCountries", "payInvoice"), onPress: () => void run("faktura") },
-      { text: t("onboardingCountries", "payCancel"), style: "cancel" },
+      ...(jenKarta ? [] : [{ text: t("onboardingCountries", "payInvoice"), onPress: () => void run("faktura") }]),
+      { text: t("onboardingCountries", "payCancel"), style: "cancel" as const },
     ]);
   }
 
