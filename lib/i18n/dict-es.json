@@ -385,7 +385,10 @@
     "errorTitle": "No se pudo cargar",
     "errorBody": "Intente deslizar para actualizar.",
     "filterFormStrict": "Modo estricto",
-    "filterFormStrictHelp": "Menos ruido: el sector solo se toma de códigos publicados por la entidad y las palabras clave lo acotan. Menos licitaciones."
+    "filterFormStrictHelp": "Menos ruido: el sector solo se toma de códigos publicados por la entidad y las palabras clave lo acotan. Menos licitaciones.",
+    "noFilterTitle": "Aún no tienes ningún filtro",
+    "noFilterBody": "Sin un filtro no recibirás avisos de nuevas licitaciones. Elige los sectores y las regiones que te interesan.",
+    "noFilterCta": "Configurar un filtro"
   },
   "matchDetail": {
     "headerLabel": "Licitación",

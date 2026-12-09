@@ -203,6 +203,9 @@ export interface Dict {
     emptyTitle: string;
     newBatchBanner: string;
     newBatchShowAll: string;
+    noFilterTitle: string;
+    noFilterBody: string;
+    noFilterCta: string;
     emptyBody: string;
     loadingTitle: string;
     loadingBody: string;
@@ -3081,6 +3084,9 @@ const cs: Dict = {
     emptyTitle: "Žádné nové zakázky",
     newBatchBanner: "Jen nové zakázky ({count})",
     newBatchShowAll: "Zobrazit vše",
+    noFilterTitle: "Zatím nemáte filtr",
+    noFilterBody: "Bez filtru vám nebudou chodit upozornění na nové zakázky. Vyberte obory a regiony, které vás zajímají.",
+    noFilterCta: "Nastavit filtr",
     emptyBody:
       "Jakmile se objeví nová zakázka odpovídající vašim filtrům, uvidíte ji tady.",
     loadingTitle: "Prohledávám zakázky…",
@@ -4030,6 +4036,9 @@ const en: Dict = {
     emptyTitle: "No new tenders",
     newBatchBanner: "New tenders only ({count})",
     newBatchShowAll: "Show all",
+    noFilterTitle: "You don't have a filter yet",
+    noFilterBody: "Without a filter you won't get alerts about new tenders. Choose the fields and regions you're interested in.",
+    noFilterCta: "Set up a filter",
     emptyBody: "When a new tender matches your filters, you'll see it here.",
     loadingTitle: "Searching tenders…",
     loadingBody: "Picking the best matches for your criteria.",
@@ -4978,6 +4987,9 @@ const de: Dict = {
     emptyTitle: "Keine neuen Ausschreibungen",
     newBatchBanner: "Nur neue Ausschreibungen ({count})",
     newBatchShowAll: "Alle anzeigen",
+    noFilterTitle: "Sie haben noch keinen Filter",
+    noFilterBody: "Ohne Filter erhalten Sie keine Benachrichtigungen über neue Ausschreibungen. Wählen Sie die Branchen und Regionen, die Sie interessieren.",
+    noFilterCta: "Filter einrichten",
     emptyBody:
       "Sobald eine neue Ausschreibung Ihren Filtern entspricht, erscheint sie hier.",
     loadingTitle: "Suche Ausschreibungen…",
@@ -5928,6 +5940,9 @@ const sk: Dict = {
     emptyTitle: "Žiadne nové zákazky",
     newBatchBanner: "Len nové zákazky ({count})",
     newBatchShowAll: "Zobraziť všetky",
+    noFilterTitle: "Zatiaľ nemáte filter",
+    noFilterBody: "Bez filtra vám nebudú chodiť upozornenia na nové zákazky. Vyberte odbory a regióny, ktoré vás zaujímajú.",
+    noFilterCta: "Nastaviť filter",
     emptyBody: "Keď sa nová zákazka zhoduje s vašimi filtrami, uvidíte ju tu.",
     loadingTitle: "Vyhľadávam zákazky…",
     loadingBody: "Vyberám najlepšie zhody pre vaše kritériá.",
@@ -6876,6 +6891,9 @@ const fr: Dict = {
     emptyTitle: "Aucun nouvel appel d'offres",
     newBatchBanner: "Nouveaux marchés uniquement ({count})",
     newBatchShowAll: "Tout afficher",
+    noFilterTitle: "Vous n'avez pas encore de filtre",
+    noFilterBody: "Sans filtre, vous ne recevrez pas d'alertes sur les nouveaux marchés. Choisissez les secteurs et les régions qui vous intéressent.",
+    noFilterCta: "Créer un filtre",
     emptyBody: "Lorsqu'un nouvel appel d'offres correspondra à vos filtres, il apparaîtra ici.",
     loadingTitle: "Recherche d'appels d'offres…",
     loadingBody: "Sélection des meilleures correspondances pour vos critères.",
@@ -7824,6 +7842,9 @@ const it: Dict = {
     emptyTitle: "Nessuna nuova gara",
     newBatchBanner: "Solo nuove gare ({count})",
     newBatchShowAll: "Mostra tutte",
+    noFilterTitle: "Non hai ancora un filtro",
+    noFilterBody: "Senza un filtro non riceverai avvisi sulle nuove gare. Scegli i settori e le regioni che ti interessano.",
+    noFilterCta: "Imposta un filtro",
     emptyBody: "Quando una nuova gara corrisponderà ai tuoi filtri, la vedrai qui.",
     loadingTitle: "Ricerca gare in corso…",
     loadingBody: "Stiamo selezionando le migliori corrispondenze per i tuoi criteri.",

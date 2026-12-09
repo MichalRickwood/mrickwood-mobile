@@ -363,6 +363,19 @@ export default function MatchesScreen() {
               </Text>
               <Text style={styles.newBatchAction}>{t("matches", "newBatchShowAll")}</Text>
             </Pressable>
+          ) : filtersQuery.isSuccess && filters.length === 0 ? (
+            // Bez filtru nechodí upozornění ani přehled (onboarding appky nemá krok
+            // oborů; bez IČO a firemní domény se filtr sám nezaloží — hlídač 9. 12. 2026).
+            <View style={styles.noFilterBanner}>
+              <Text style={styles.noFilterTitle}>{t("matches", "noFilterTitle")}</Text>
+              <Text style={styles.noFilterBody}>{t("matches", "noFilterBody")}</Text>
+              <Pressable
+                onPress={() => router.push("/filter/new")}
+                style={({ pressed }) => [styles.noFilterCta, pressed && { opacity: 0.7 }]}
+              >
+                <Text style={styles.noFilterCtaText}>{t("matches", "noFilterCta")}</Text>
+              </Pressable>
+            </View>
           ) : null
         }
         renderItem={({ item }) => (
@@ -760,6 +773,26 @@ const makeStyles = (colors: Colors) =>
       marginBottom: spacing.md,
     },
     newBatchText: { flex: 1, color: colors.accentForeground, fontSize: fontSize.sm, fontWeight: "600" },
+    noFilterBanner: {
+      backgroundColor: colors.card,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.md,
+      padding: spacing.md,
+      marginBottom: spacing.md,
+      gap: spacing.xs,
+    },
+    noFilterTitle: { color: colors.text, fontSize: fontSize.base, fontWeight: "700" },
+    noFilterBody: { color: colors.textSubtle, fontSize: fontSize.sm, lineHeight: 20 },
+    noFilterCta: {
+      alignSelf: "flex-start",
+      marginTop: spacing.sm,
+      backgroundColor: colors.accent,
+      borderRadius: radius.md,
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.sm,
+    },
+    noFilterCtaText: { color: colors.accentForeground, fontSize: fontSize.sm, fontWeight: "700" },
     newBatchAction: { color: colors.accentForeground, fontSize: fontSize.sm, fontWeight: "700", textDecorationLine: "underline" },
     header: { paddingHorizontal: spacing.xl, paddingTop: spacing.lg, paddingBottom: spacing.md },
     // Title + filter picker na jednom řádku; když se nevejdou (např. DE

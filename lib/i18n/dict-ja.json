@@ -177,7 +177,10 @@
     "errorTitle": "読み込めませんでした",
     "errorBody": "引っ張って更新をお試しください。",
     "filterFormStrict": "厳密モード",
-    "filterFormStrictHelp": "ノイズを減らします。業種は発注者が公開したコードのみから判定し、キーワードで絞り込みます。案件数は減ります。"
+    "filterFormStrictHelp": "ノイズを減らします。業種は発注者が公開したコードのみから判定し、キーワードで絞り込みます。案件数は減ります。",
+    "noFilterTitle": "フィルターがまだありません",
+    "noFilterBody": "フィルターがないと新しい入札の通知が届きません。関心のある分野と地域を選択してください。",
+    "noFilterCta": "フィルターを設定"
   },
   "matchDetail": {
     "headerLabel": "入札案件",

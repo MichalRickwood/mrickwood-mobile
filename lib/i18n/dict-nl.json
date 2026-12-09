@@ -385,7 +385,10 @@
     "errorTitle": "Kan niet laden",
     "errorBody": "Probeer naar beneden te trekken om te vernieuwen.",
     "filterFormStrict": "Strikte modus",
-    "filterFormStrictHelp": "Minder ruis: de sector komt alleen uit door de aanbesteder gepubliceerde codes en trefwoorden verfijnen. Minder aanbestedingen."
+    "filterFormStrictHelp": "Minder ruis: de sector komt alleen uit door de aanbesteder gepubliceerde codes en trefwoorden verfijnen. Minder aanbestedingen.",
+    "noFilterTitle": "Je hebt nog geen filter",
+    "noFilterBody": "Zonder filter ontvang je geen meldingen over nieuwe aanbestedingen. Kies de sectoren en regio's die je interesseren.",
+    "noFilterCta": "Filter instellen"
   },
   "matchDetail": {
     "headerLabel": "Aanbesteding",
