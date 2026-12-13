@@ -110,8 +110,14 @@ export async function openTenderDocument(
     await WebBrowser.openBrowserAsync(officeViewerUrl(url));
     return;
   }
-  // PDF i ostatní typy přes SFSafariViewController přímo z portálu.
-  await WebBrowser.openBrowserAsync(url);
+  // PDF a ostatní typy přes náš server (Michal 13. 12. 2026): portály posílají soubory jako
+  // attachment / octet-stream (NEN, E-ZAK, VU, TED…), takže SFSafariViewController je nevykreslí
+  // a ukáže jen ikonu „Open in Preview“. Server soubor stáhne, uloží do Spaces se správným
+  // Content-Type a appka ho zobrazí ve WebView; když server soubor nestáhne, doc-html nabídne originál.
+  router.push({
+    pathname: "/doc-html",
+    params: { url, name: doc.name, kind: ext === "pdf" || kind === "pdf" ? "pdf" : "raw" },
+  });
 }
 
 const TED_LANGS = new Set([
@@ -184,7 +190,7 @@ export async function openZipEntry(ref: ZipEntryRef, router: Router): Promise<vo
     return;
   }
   if (ext === "pdf") {
-    await WebBrowser.openBrowserAsync(await signedZipEntryUrl(ref, "pdf"));
+    router.push({ pathname: "/doc-html", params: { url: ref.url, entry: ref.entry, name, kind: "pdf" } });
     return;
   }
   const signed = await signedZipEntryUrl(ref, "raw");

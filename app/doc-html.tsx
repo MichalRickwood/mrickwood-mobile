@@ -16,7 +16,7 @@ import { API_BASE_URL } from "@/lib/config";
 import { getToken } from "@/lib/auth-storage";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
 
-/** HTML preview pro Office dokumenty (DOCX zatím). Endpoint server-side
+/** Náhled dokumentu ve WebView: Office (DOCX/XLSX → HTML), PDF a ostatní soubory (kind=pdf|raw) přes náš server. Endpoint server-side
  *  konvertuje + cachuje na Spaces a vrací 302 na signed URL. WebView pošle
  *  Bearer jen pro initial GET; redirect na Spaces už auth nemá ani nepotřebuje. */
 export default function DocHtmlScreen() {
