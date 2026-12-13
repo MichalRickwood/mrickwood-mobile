@@ -357,6 +357,19 @@ export type PridatZemeOdpoved =
   | { stav: "checkout"; url: string }
   | { stav: "faktura" };
 
+export interface WatchedChangeItem {
+  key: string;
+  ids: string[];
+  tenderId: number;
+  matchId: string;
+  title: string;
+  kinds: ("deadline" | "closed" | "documents" | "vanished" | "value" | "title" | "result")[];
+  text: string;
+  detectedAt: string;
+  unread: boolean;
+  available: boolean;
+}
+
 export const endpoints = {
   // Auth — výměna jednorázového kódu z veritra.io redirectu za mobilní
   // session (JWT + user). Přihlášení/registrace probíhá na webu, appka jen
@@ -464,6 +477,19 @@ export const endpoints = {
 
   // Aktuální user (verifikace JWT na startu)
   me: () => api.get<{ user: MobileLoginResponse["user"] }>("/api/auth/mobile/me"),
+
+  // Změny sledovaných zakázek (záložka Sledované › Změny). Položka = zakázka a den,
+  // `text` je hotová věta v jazyce uživatele (stejná jako v pushi). Stránkuje se po dnech.
+  watchedChanges: async (params?: { cursor?: string; days?: number }) => {
+    const r = await api.get<{
+      data: WatchedChangeItem[];
+      pagination: { nextCursor: string | null };
+      unreadCount: number;
+    }>("/api/v2/leads/watched-changes", { params: { cursor: params?.cursor, days: params?.days } });
+    return { items: r.data, nextCursor: r.pagination.nextCursor, unreadCount: r.unreadCount };
+  },
+  markWatchedChangesRead: (input: { ids: string[] } | { all: true }) =>
+    api.post<{ data: { unreadCount: number } }>("/api/v2/leads/watched-changes/read", input),
 
   // Lead matches — v2 envelope { data, pagination }. Wrapper sjednocuje na původní
   // tvar (matches, nextCursor, totalCount) ať se UI nemusí měnit.

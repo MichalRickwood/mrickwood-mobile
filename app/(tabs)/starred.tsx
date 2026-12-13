@@ -1,11 +1,12 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { useFocusEffect } from "expo-router";
+import { useFocusEffect, useLocalSearchParams } from "expo-router";
 import { ActivityIndicator, Pressable, RefreshControl, StyleSheet, Text, View, type FlatList } from "react-native";
 import { useScrollToTop } from "@react-navigation/native";
 import { AppFlatList } from "@/components/AppScroll";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import WatchedChangesList, { WATCHED_CHANGES_UNREAD_KEY } from "@/components/WatchedChangesList";
 import { endpoints } from "@/lib/endpoints";
 import { ApiError } from "@/lib/api";
 import MatchCard from "@/components/MatchCard";
@@ -16,24 +17,39 @@ import { useI18n } from "@/lib/i18n";
 import SortPickerModal, { type SortKey } from "@/components/SortPickerModal";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
 
-type ListView = "starred" | "excluded";
+type ListView = "starred" | "changes" | "excluded";
 
-/** Sledované / Odstraněné — list zakázek z UserTenderPreference, switch nahoře. */
+/** Sledované / Změny / Odstraněné — zakázky z UserTenderPreference a změny u sledovaných, switch nahoře. */
 export default function StarredScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { t } = useI18n();
   const styles = useMemo(() => makeStyles(colors), [colors]);
-  const [view, setView] = useState<ListView>("starred");
+  const params = useLocalSearchParams<{ view?: string }>();
+  const [view, setView] = useState<ListView>(params.view === "changes" ? "changes" : "starred");
+  // Push „změny u sledovaných" otevírá tab s ?view=changes i když je tab už načtený.
+  const pozadovanyView = params.view;
+  const [posledniParam, setPosledniParam] = useState(pozadovanyView);
+  if (pozadovanyView !== posledniParam) {
+    setPosledniParam(pozadovanyView);
+    if (pozadovanyView === "changes") setView("changes");
+  }
+  // Počet nepřečtených změn → odznak v přepínači.
+  const unreadQ = useQuery({
+    queryKey: WATCHED_CHANGES_UNREAD_KEY,
+    queryFn: async () => (await endpoints.watchedChanges({ days: 1 })).unreadCount,
+  });
+  const unread = unreadQ.data ?? 0;
   const [sort, setSort] = useState<SortKey>("newest");
   const [sortPickerOpen, setSortPickerOpen] = useState(false);
 
   const q = useInfiniteQuery({
     queryKey: ["matches", view, sort],
+    enabled: view !== "changes",
     initialPageParam: null as string | null,
     queryFn: ({ pageParam }) =>
       endpoints.myMatches({
-        view,
+        view: view === "changes" ? "starred" : view,
         ...(sort !== "newest" ? { sort } : {}),
         ...(pageParam ? { cursor: pageParam } : {}),
       }),
@@ -48,9 +64,14 @@ export default function StarredScreen() {
   // by se efekt re-firoval na každém renderu kvůli unstable react-query objektu.
   const refetchRef = useRef(q.refetch);
   refetchRef.current = q.refetch;
+  const unreadRefetchRef = useRef(unreadQ.refetch);
+  unreadRefetchRef.current = unreadQ.refetch;
+  const viewRef = useRef(view);
+  viewRef.current = view;
   useFocusEffect(
     useCallback(() => {
-      void refetchRef.current();
+      if (viewRef.current !== "changes") void refetchRef.current();
+      void unreadRefetchRef.current();
     }, []),
   );
 
@@ -61,7 +82,7 @@ export default function StarredScreen() {
   useScrollToTop(listRef);
   const totalCount = q.data?.pages[0]?.totalCount ?? matches.length;
   const empty = !q.isLoading && matches.length === 0;
-  const paymentRequired = q.error instanceof ApiError && q.error.status === 402;
+  const paymentRequired = view !== "changes" && q.error instanceof ApiError && q.error.status === 402;
 
   // Kolečko jen při ručním stažení; obnovení na pozadí (focus tabu) by seznam odrolovalo nahoru (viz matches.tsx).
   const [rucniObnova, setRucniObnova] = useState(false);
@@ -81,6 +102,9 @@ export default function StarredScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, styles.reverse]} edges={["top"]}>
+      {view === "changes" ? (
+        <WatchedChangesList key="changes" />
+      ) : (
       <AppFlatList
         ref={listRef}
         data={matches}
@@ -142,6 +166,7 @@ export default function StarredScreen() {
           ) : null
         }
       />
+      )}
       <SortPickerModal
         visible={sortPickerOpen}
         value={sort}
@@ -151,8 +176,13 @@ export default function StarredScreen() {
       <View style={styles.header}>
         <View style={styles.titleRow}>
           <Text style={styles.title}>
-            {view === "starred" ? t("matches", "starredTab") : t("matches", "excludedTab")}
+            {view === "starred"
+              ? t("matches", "starredTab")
+              : view === "changes"
+                ? t("matches", "changesTab")
+                : t("matches", "excludedTab")}
           </Text>
+          {view !== "changes" && (
           <Pressable
             onPress={() => setSortPickerOpen(true)}
             hitSlop={6}
@@ -164,32 +194,34 @@ export default function StarredScreen() {
           >
             <Text style={[styles.sortIcon, sort !== "newest" && styles.sortIconActive]}>⇅</Text>
           </Pressable>
+          )}
         </View>
         <View style={styles.segWrap}>
-          <Pressable
-            onPress={() => setView("starred")}
-            style={({ pressed }) => [
-              styles.segBtn,
-              view === "starred" && styles.segBtnActive,
-              pressed && { opacity: 0.7 },
-            ]}
-          >
-            <Text style={[styles.segText, view === "starred" && styles.segTextActive]}>
-              {t("matches", "viewSwitchStarred")}
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={() => setView("excluded")}
-            style={({ pressed }) => [
-              styles.segBtn,
-              view === "excluded" && styles.segBtnActive,
-              pressed && { opacity: 0.7 },
-            ]}
-          >
-            <Text style={[styles.segText, view === "excluded" && styles.segTextActive]}>
-              {t("matches", "viewSwitchExcluded")}
-            </Text>
-          </Pressable>
+          {(["starred", "changes", "excluded"] as const).map((v) => (
+            <Pressable
+              key={v}
+              onPress={() => setView(v)}
+              style={({ pressed }) => [
+                styles.segBtn,
+                view === v && styles.segBtnActive,
+                pressed && { opacity: 0.7 },
+              ]}
+            >
+              <Text
+                style={[styles.segText, view === v && styles.segTextActive]}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.8}
+              >
+                {t("matches", v === "starred" ? "viewSwitchStarred" : v === "changes" ? "viewSwitchChanges" : "viewSwitchExcluded")}
+              </Text>
+              {v === "changes" && unread > 0 && (
+                <View style={styles.badge}>
+                  <Text style={styles.badgeText}>{unread > 99 ? "99+" : unread}</Text>
+                </View>
+              )}
+            </Pressable>
+          ))}
         </View>
       </View>
     </SafeAreaView>
@@ -231,6 +263,8 @@ const makeStyles = (colors: Colors) =>
     },
     segBtn: {
       flex: 1,
+      flexDirection: "row",
+      gap: 4,
       paddingHorizontal: spacing.sm,
       borderRadius: radius.full,
       alignItems: "center",
@@ -238,6 +272,16 @@ const makeStyles = (colors: Colors) =>
     },
     segBtnActive: { backgroundColor: colors.accent },
     segText: { fontSize: 13, color: colors.textSubtle, fontWeight: "500" },
+    badge: {
+      minWidth: 16,
+      height: 16,
+      paddingHorizontal: 4,
+      borderRadius: radius.full,
+      backgroundColor: colors.warning,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    badgeText: { fontSize: 10, fontWeight: "700", color: "#FFFFFF" },
     segTextActive: { color: colors.accentForeground, fontWeight: "600" },
     list: { padding: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.xl, flexGrow: 1 },
     footerLoader: { paddingVertical: spacing.lg, alignItems: "center" },

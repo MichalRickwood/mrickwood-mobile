@@ -148,6 +148,13 @@ export interface Dict {
     noCountriesBody: string;
     viewSwitchStarred: string;
     viewSwitchExcluded: string;
+    viewSwitchChanges: string;
+    changesTab: string;
+    changesEmptyTitle: string;
+    changesEmptyBody: string;
+    changesToday: string;
+    changesYesterday: string;
+    changesUnavailable: string;
     counterAll: string;
     counterFilter: string;
     filterAll: string;
@@ -3029,6 +3036,13 @@ const cs: Dict = {
     noCountriesBody: "V nastavení vyberte země, ze kterých chcete sledovat zakázky.",
     viewSwitchStarred: "☆ Sledované",
     viewSwitchExcluded: "👎 Odstraněné",
+    viewSwitchChanges: "🔔 Změny",
+    changesTab: "Změny",
+    changesEmptyTitle: "Zatím žádné změny",
+    changesEmptyBody: "Tady uvidíš, co se změnilo u sledovaných zakázek – posun lhůty, nové dokumenty, zrušení nebo výsledek.",
+    changesToday: "Dnes",
+    changesYesterday: "Včera",
+    changesUnavailable: "Zakázka už není v nabídce.",
     counterAll: "Všechny matche · {count}",
     counterFilter: "{filter} · {count}",
     filterAll: "Všechny zakázky",
@@ -3981,6 +3995,13 @@ const en: Dict = {
     noCountriesBody: "Choose the countries to track in settings.",
     viewSwitchStarred: "☆ Starred",
     viewSwitchExcluded: "👎 Excluded",
+    viewSwitchChanges: "🔔 Changes",
+    changesTab: "Changes",
+    changesEmptyTitle: "No changes yet",
+    changesEmptyBody: "This is where you'll see what changed in your watched tenders – deadline moves, new documents, cancellations or results.",
+    changesToday: "Today",
+    changesYesterday: "Yesterday",
+    changesUnavailable: "This tender is no longer listed.",
     counterAll: "All matches · {count}",
     counterFilter: "{filter} · {count}",
     filterAll: "All tenders",
@@ -4932,6 +4953,13 @@ const de: Dict = {
     noCountriesBody: "Wählen Sie in den Einstellungen die Länder, die Sie verfolgen möchten.",
     viewSwitchStarred: "☆ Favoriten",
     viewSwitchExcluded: "👎 Ausgeblendet",
+    viewSwitchChanges: "🔔 Änderungen",
+    changesTab: "Änderungen",
+    changesEmptyTitle: "Noch keine Änderungen",
+    changesEmptyBody: "Hier siehst du, was sich bei deinen Favoriten geändert hat – Fristverschiebungen, neue Unterlagen, Aufhebungen oder Ergebnisse.",
+    changesToday: "Heute",
+    changesYesterday: "Gestern",
+    changesUnavailable: "Die Ausschreibung ist nicht mehr gelistet.",
     counterAll: "Alle Treffer · {count}",
     counterFilter: "{filter} · {count}",
     filterAll: "Alle Ausschreibungen",
@@ -5885,6 +5913,13 @@ const sk: Dict = {
     noCountriesBody: "V nastaveniach vyberte krajiny, ktoré chcete sledovať.",
     viewSwitchStarred: "☆ Označené",
     viewSwitchExcluded: "👎 Vylúčené",
+    viewSwitchChanges: "🔔 Zmeny",
+    changesTab: "Zmeny",
+    changesEmptyTitle: "Zatiaľ žiadne zmeny",
+    changesEmptyBody: "Tu uvidíš, čo sa zmenilo pri sledovaných zákazkách – posun lehoty, nové dokumenty, zrušenie alebo výsledok.",
+    changesToday: "Dnes",
+    changesYesterday: "Včera",
+    changesUnavailable: "Zákazka už nie je v ponuke.",
     counterAll: "Všetky zhody · {count}",
     counterFilter: "{filter} · {count}",
     filterAll: "Všetky zákazky",
@@ -6836,6 +6871,13 @@ const fr: Dict = {
     noCountriesBody: "Choisissez les pays à suivre dans les paramètres.",
     viewSwitchStarred: "☆ Favoris",
     viewSwitchExcluded: "👎 Exclus",
+    viewSwitchChanges: "🔔 Modifs",
+    changesTab: "Modifications",
+    changesEmptyTitle: "Aucune modification",
+    changesEmptyBody: "Vous verrez ici ce qui a changé dans vos marchés suivis : report de délai, nouveaux documents, annulation ou résultat.",
+    changesToday: "Aujourd'hui",
+    changesYesterday: "Hier",
+    changesUnavailable: "Ce marché n'est plus disponible.",
     counterAll: "Tous les résultats · {count}",
     counterFilter: "{filter} · {count}",
     filterAll: "Tous les appels d'offres",
@@ -7787,6 +7829,13 @@ const it: Dict = {
     noCountriesBody: "Scegli i paesi da monitorare nelle impostazioni.",
     viewSwitchStarred: "☆ Preferite",
     viewSwitchExcluded: "👎 Escluse",
+    viewSwitchChanges: "🔔 Modifiche",
+    changesTab: "Modifiche",
+    changesEmptyTitle: "Nessuna modifica",
+    changesEmptyBody: "Qui vedrai cosa è cambiato nelle gare che segui: proroga della scadenza, nuovi documenti, annullamento o esito.",
+    changesToday: "Oggi",
+    changesYesterday: "Ieri",
+    changesUnavailable: "Questa gara non è più disponibile.",
     counterAll: "Tutte le corrispondenze · {count}",
     counterFilter: "{filter} · {count}",
     filterAll: "Tutte le gare",
