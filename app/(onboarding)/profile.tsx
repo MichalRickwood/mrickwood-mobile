@@ -170,8 +170,9 @@ export default function OnboardingProfile() {
       // viděl čerstvý stav (jinak by mu staleTime 5 min ukázal starý
       // profile=incomplete a redirectoval by zpět na profile → smyčka).
       await qc.invalidateQueries({ queryKey: ["profile-v2"] });
-      // Profile complete → countries picker (router guard pak rozhodne)
-      router.replace("/(onboarding)/countries");
+      // Profil hotový → sestavení filtru zakončené zkušební verzí (nový onboarding,
+      // Michal 11. 12. 2026). Výběr zemí s ceníkem zůstává v Nastavení.
+      router.replace("/(onboarding)/filtr");
     } catch (e) {
       setError(e instanceof Error ? e.message : t("onboardingProfile", "saveFailed"));
     } finally {

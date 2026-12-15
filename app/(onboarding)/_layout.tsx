@@ -19,6 +19,7 @@ export default function OnboardingLayout() {
       }}
     >
       <Stack.Screen name="profile" options={{ headerShown: false }} />
+      <Stack.Screen name="filtr" options={{ headerShown: false }} />
       <Stack.Screen
         name="countries"
         options={{ title: t("onboardingCountries", "title") }}

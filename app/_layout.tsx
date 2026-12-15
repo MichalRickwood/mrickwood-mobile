@@ -88,7 +88,7 @@ function RouterGuard() {
     }
 
     // Authenticated — gating:
-    //   1) žádná aktivní LEADS sub → /(onboarding)/countries
+    //   1) žádná aktivní LEADS sub → /(onboarding)/profile → /(onboarding)/filtr
     //   2) jinak → (tabs)
     //
     // ŽÁDNÝ profil gate — „Dokončete profil" krok v appce neexistuje (App

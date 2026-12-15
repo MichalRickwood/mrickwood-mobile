@@ -370,6 +370,44 @@ export interface WatchedChangeItem {
   available: boolean;
 }
 
+
+// ── Nový onboarding (sestavení filtru) ──
+export type OnboardingZdrojOboru = "zakazky" | "smlouvy" | "rejstrik" | "web" | "popis";
+export type OnboardingPasmoId = "s" | "m" | "l" | "xl";
+export interface OnboardingProfil {
+  ico: string | null;
+  zeme: string;
+  nazev: string | null;
+  krajSidla: string | null;
+  obory: Array<{ tag: string; zdroj: OnboardingZdrojOboru; pocet?: number }>;
+  krajeAktivity: Record<string, number>;
+  kraje: string[];
+  mena: "CZK" | "EUR";
+  pasma: Array<{ id: OnboardingPasmoId; od: number | null; do: number | null }>;
+  vybranaPasma: OnboardingPasmoId[];
+  zakazek: number;
+  smluv: number;
+  domena: string | null;
+}
+export interface OnboardingMapa {
+  zeme: string;
+  mapa: { sirka: number; vyska: number } | null;
+  regiony: Array<{ kod: string; nazev: string; d: string | null; x: number | null; y: number | null }>;
+}
+export interface OnboardingVolba {
+  obory: string[];
+  kraje: string[];
+  mena: "CZK" | "EUR";
+  pasma: OnboardingPasmoId[];
+  preskocene?: string[];
+}
+export interface OnboardingNahled {
+  zeme: string;
+  zaTyden: number;
+  vic: boolean;
+  priklady: Array<{ id: number; title: string; zadavatel: string; hodnota: number | null; mena: string | null; lhuta: string | null; nuts: string | null }>;
+}
+
 export const endpoints = {
   // Auth — výměna jednorázového kódu z veritra.io redirectu za mobilní
   // session (JWT + user). Přihlášení/registrace probíhá na webu, appka jen
@@ -708,6 +746,28 @@ export const endpoints = {
       ...(scope ? { scope } : {}),
     });
     return { ok: true as const };
+  },
+
+  // ── Nový onboarding: sestavení filtru (web /onboarding/filtr, Michal 11. 12. 2026) ──
+  /** Návrh filtru z profilu firmy (IČO z webu, průzkum domény e-mailu, popis činnosti). Až ~15 s (AI). */
+  onboardingProfilFirmy: async (popis?: string) => {
+    const r = await api.post<{ data: OnboardingProfil }>("/api/v2/onboarding/profil-firmy", { popis: popis || undefined }, { timeoutMs: 60_000 });
+    return r.data;
+  },
+  /** Obrysy a názvy regionů země pro mapu (data z rwx-ui); `mapa: null` = jen seznam. */
+  onboardingMapa: async (zeme: string, locale: string) => {
+    const r = await api.get<{ data: OnboardingMapa }>("/api/v2/onboarding/mapa", { params: { zeme, locale } });
+    return r.data;
+  },
+  /** Kolik zakázek týdně by filtr poslal + 5 příkladů. */
+  onboardingNahled: async (volba: OnboardingVolba) => {
+    const r = await api.post<{ data: OnboardingNahled }>("/api/v2/onboarding/filtr/nahled", volba, { timeoutMs: 60_000 });
+    return r.data;
+  },
+  /** Uloží (nebo přepíše) filtr z onboardingu. Trial se spouští zvlášť (activateLeadsBatch). */
+  onboardingUlozitFiltr: async (volba: OnboardingVolba) => {
+    const r = await api.post<{ data: { filterId: string | null } }>("/api/v2/onboarding/filtr", volba, { timeoutMs: 60_000 });
+    return r.data;
   },
 
   // Industry taxonomy — labels v daném locale (cs/en/de).
