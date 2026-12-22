@@ -395,7 +395,16 @@
     "filterFormStrictHelp": "Menos ruido: el sector solo se toma de códigos publicados por la entidad y las palabras clave lo acotan. Menos licitaciones.",
     "noFilterTitle": "Aún no tienes ningún filtro",
     "noFilterBody": "Sin un filtro no recibirás avisos de nuevas licitaciones. Elige los sectores y las regiones que te interesan.",
-    "noFilterCta": "Configurar un filtro"
+    "noFilterCta": "Configurar un filtro",
+    "relayTitle": "¿A qué dirección debemos escribirle?",
+    "relayBody": "Ha iniciado sesión con Apple usando una dirección oculta. Esa dirección solo reenvía el correo y a menudo lo pierde por el camino, incluida la verificación de la cuenta y el resumen diario.",
+    "relayPlaceholder": "nombre@empresa.es",
+    "relayHint": "Será la dirección principal de la cuenta y le enviaremos un enlace de verificación. Puede seguir accediendo con Apple.",
+    "relaySave": "Guardar dirección",
+    "relaySaveFailed": "No se pudo guardar la dirección. Inténtelo de nuevo.",
+    "relaySkip": "Omitir",
+    "relayTaken": "Esta dirección ya pertenece a otra cuenta. Introduce otra.",
+    "relaySent": "Listo. Hemos enviado un enlace de verificación a {email}."
   },
   "matchDetail": {
     "headerLabel": "Licitación",

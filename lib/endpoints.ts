@@ -485,6 +485,21 @@ export const endpoints = {
   updateProfileV2: async (input: { name?: string; country?: string; phone?: string; company?: string; ico?: string; dic?: string; address?: string; locale?: string; consentVop?: boolean; consentGdpr?: boolean }) => {
     await api.patch("/api/v2/account/profile", input);
   },
+  /** Skrytá adresa Apple — má se appka zeptat na běžný e-mail? */
+  getRelayEmail: async () => {
+    const r = await api.get<{ data: { skrytaAdresa: boolean; zeptatSe: boolean; email: string | null } }>(
+      "/api/v2/account/relay-email",
+    );
+    return r.data;
+  },
+  /** Vymění hlavní adresu účtu a pošle na ni ověřovací odkaz (409 = adresa je u jiného účtu). */
+  setRelayEmail: async (email: string) => {
+    const r = await api.post<{ data: { email: string } }>("/api/v2/account/relay-email", { email });
+    return r.data;
+  },
+  skipRelayEmail: async () => {
+    await api.post("/api/v2/account/relay-email", { preskocit: true });
+  },
   // Cross-border company lookup (veřejný endpoint, dispatch dle země):
   // CZ→ARES, SK→RPO, FR→SIRENE, ostatní EU→VIES; GB/jiné = ruční (resolver null).
   // byId (id=) i search (q=). 404 = nenalezeno → vrátíme { found:false }.

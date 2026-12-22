@@ -213,6 +213,15 @@ export interface Dict {
     noFilterTitle: string;
     noFilterBody: string;
     noFilterCta: string;
+    relayTitle: string;
+    relayBody: string;
+    relayPlaceholder: string;
+    relayHint: string;
+    relaySave: string;
+    relaySaveFailed: string;
+    relaySkip: string;
+    relayTaken: string;
+    relaySent: string;
     emptyBody: string;
     loadingTitle: string;
     loadingBody: string;
@@ -3180,6 +3189,15 @@ const cs: Dict = {
     noFilterTitle: "Zatím nemáte filtr",
     noFilterBody: "Bez filtru vám nebudou chodit upozornění na nové zakázky. Vyberte obory a regiony, které vás zajímají.",
     noFilterCta: "Nastavit filtr",
+    relayTitle: "Na jakou adresu vám máme psát?",
+    relayBody: "Přihlásili jste se přes Apple se skrytou adresou. Ta poštu jen přeposílá a často se po cestě ztratí — včetně ověření účtu a denního souhrnu zakázek.",
+    relayPlaceholder: "jmeno@firma.cz",
+    relayHint: "Stane se hlavní adresou účtu a pošleme na ni ověřovací odkaz. Přihlašovat se dál můžete přes Apple.",
+    relaySave: "Uložit adresu",
+    relaySaveFailed: "Adresu se nepodařilo uložit. Zkuste to prosím znovu.",
+    relaySkip: "Přeskočit",
+    relayTaken: "Tahle adresa už patří k jinému účtu. Zadejte prosím jinou.",
+    relaySent: "Hotovo. Na {email} jsme poslali ověřovací odkaz.",
     emptyBody:
       "Jakmile se objeví nová zakázka odpovídající vašim filtrům, uvidíte ji tady.",
     loadingTitle: "Prohledávám zakázky…",
@@ -4218,6 +4236,15 @@ const en: Dict = {
     noFilterTitle: "You don't have a filter yet",
     noFilterBody: "Without a filter you won't get alerts about new tenders. Choose the fields and regions you're interested in.",
     noFilterCta: "Set up a filter",
+    relayTitle: "Which address should we write to?",
+    relayBody: "You signed in with Apple using a hidden address. It only forwards mail and often loses it on the way — including account verification and the daily tender digest.",
+    relayPlaceholder: "name@company.com",
+    relayHint: "It becomes your main account address and we send a verification link to it. You can keep signing in with Apple.",
+    relaySave: "Save address",
+    relaySaveFailed: "The address could not be saved. Please try again.",
+    relaySkip: "Skip",
+    relayTaken: "This address already belongs to another account. Please enter a different one.",
+    relaySent: "Done. We sent a verification link to {email}.",
     emptyBody: "When a new tender matches your filters, you'll see it here.",
     loadingTitle: "Searching tenders…",
     loadingBody: "Picking the best matches for your criteria.",
@@ -5255,6 +5282,15 @@ const de: Dict = {
     noFilterTitle: "Sie haben noch keinen Filter",
     noFilterBody: "Ohne Filter erhalten Sie keine Benachrichtigungen über neue Ausschreibungen. Wählen Sie die Branchen und Regionen, die Sie interessieren.",
     noFilterCta: "Filter einrichten",
+    relayTitle: "An welche Adresse sollen wir schreiben?",
+    relayBody: "Sie haben sich über Apple mit einer verborgenen Adresse angemeldet. Diese leitet Nachrichten nur weiter und verliert sie häufig — auch die Kontobestätigung und die tägliche Ausschreibungsübersicht.",
+    relayPlaceholder: "name@firma.de",
+    relayHint: "Sie wird zur Hauptadresse des Kontos und erhält einen Bestätigungslink. Anmelden können Sie sich weiterhin über Apple.",
+    relaySave: "Adresse speichern",
+    relaySaveFailed: "Die Adresse konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    relaySkip: "Überspringen",
+    relayTaken: "Diese Adresse gehört bereits zu einem anderen Konto. Bitte geben Sie eine andere ein.",
+    relaySent: "Fertig. Wir haben einen Bestätigungslink an {email} gesendet.",
     emptyBody:
       "Sobald eine neue Ausschreibung Ihren Filtern entspricht, erscheint sie hier.",
     loadingTitle: "Suche Ausschreibungen…",
@@ -6294,6 +6330,15 @@ const sk: Dict = {
     noFilterTitle: "Zatiaľ nemáte filter",
     noFilterBody: "Bez filtra vám nebudú chodiť upozornenia na nové zákazky. Vyberte odbory a regióny, ktoré vás zaujímajú.",
     noFilterCta: "Nastaviť filter",
+    relayTitle: "Na akú adresu vám máme písať?",
+    relayBody: "Prihlásili ste sa cez Apple so skrytou adresou. Tá poštu iba preposiela a často sa cestou stratí — vrátane overenia účtu a denného prehľadu zákaziek.",
+    relayPlaceholder: "meno@firma.sk",
+    relayHint: "Stane sa hlavnou adresou účtu a pošleme na ňu overovací odkaz. Prihlasovať sa môžete ďalej cez Apple.",
+    relaySave: "Uložiť adresu",
+    relaySaveFailed: "Adresu sa nepodarilo uložiť. Skúste to prosím znova.",
+    relaySkip: "Preskočiť",
+    relayTaken: "Táto adresa už patrí k inému účtu. Zadajte prosím inú.",
+    relaySent: "Hotovo. Na {email} sme poslali overovací odkaz.",
     emptyBody: "Keď sa nová zákazka zhoduje s vašimi filtrami, uvidíte ju tu.",
     loadingTitle: "Vyhľadávam zákazky…",
     loadingBody: "Vyberám najlepšie zhody pre vaše kritériá.",
@@ -7331,6 +7376,15 @@ const fr: Dict = {
     noFilterTitle: "Vous n'avez pas encore de filtre",
     noFilterBody: "Sans filtre, vous ne recevrez pas d'alertes sur les nouveaux marchés. Choisissez les secteurs et les régions qui vous intéressent.",
     noFilterCta: "Créer un filtre",
+    relayTitle: "À quelle adresse devons-nous écrire ?",
+    relayBody: "Vous vous êtes connecté via Apple avec une adresse masquée. Elle ne fait que transférer le courrier et le perd souvent en route — y compris la vérification du compte et le récapitulatif quotidien.",
+    relayPlaceholder: "nom@entreprise.fr",
+    relayHint: "Elle deviendra l'adresse principale du compte et recevra un lien de vérification. Vous pourrez continuer à vous connecter via Apple.",
+    relaySave: "Enregistrer l'adresse",
+    relaySaveFailed: "L'adresse n'a pas pu être enregistrée. Veuillez réessayer.",
+    relaySkip: "Passer",
+    relayTaken: "Cette adresse appartient déjà à un autre compte. Veuillez en saisir une autre.",
+    relaySent: "C'est fait. Nous avons envoyé un lien de vérification à {email}.",
     emptyBody: "Lorsqu'un nouvel appel d'offres correspondra à vos filtres, il apparaîtra ici.",
     loadingTitle: "Recherche d'appels d'offres…",
     loadingBody: "Sélection des meilleures correspondances pour vos critères.",
@@ -8368,6 +8422,15 @@ const it: Dict = {
     noFilterTitle: "Non hai ancora un filtro",
     noFilterBody: "Senza un filtro non riceverai avvisi sulle nuove gare. Scegli i settori e le regioni che ti interessano.",
     noFilterCta: "Imposta un filtro",
+    relayTitle: "A quale indirizzo dobbiamo scrivere?",
+    relayBody: "Ha effettuato l'accesso con Apple usando un indirizzo nascosto. Questo si limita a inoltrare la posta e spesso la perde per strada — compresa la verifica dell'account e il riepilogo giornaliero delle gare.",
+    relayPlaceholder: "nome@azienda.it",
+    relayHint: "Diventerà l'indirizzo principale dell'account e vi invieremo il link di verifica. Potrà continuare ad accedere con Apple.",
+    relaySave: "Salva indirizzo",
+    relaySaveFailed: "Non è stato possibile salvare l'indirizzo. Riprovi.",
+    relaySkip: "Salta",
+    relayTaken: "Questo indirizzo appartiene già a un altro account. Inseriscine un altro.",
+    relaySent: "Fatto. Abbiamo inviato un link di verifica a {email}.",
     emptyBody: "Quando una nuova gara corrisponderà ai tuoi filtri, la vedrai qui.",
     loadingTitle: "Ricerca gare in corso…",
     loadingBody: "Stiamo selezionando le migliori corrispondenze per i tuoi criteri.",

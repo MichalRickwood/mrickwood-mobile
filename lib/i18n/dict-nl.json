@@ -395,7 +395,16 @@
     "filterFormStrictHelp": "Minder ruis: de sector komt alleen uit door de aanbesteder gepubliceerde codes en trefwoorden verfijnen. Minder aanbestedingen.",
     "noFilterTitle": "Je hebt nog geen filter",
     "noFilterBody": "Zonder filter ontvang je geen meldingen over nieuwe aanbestedingen. Kies de sectoren en regio's die je interesseren.",
-    "noFilterCta": "Filter instellen"
+    "noFilterCta": "Filter instellen",
+    "relayTitle": "Naar welk adres mogen wij schrijven?",
+    "relayBody": "U bent via Apple ingelogd met een verborgen adres. Dat stuurt post alleen door en raakt die onderweg vaak kwijt — ook de accountverificatie en de dagelijkse digest.",
+    "relayPlaceholder": "naam@bedrijf.nl",
+    "relayHint": "Het wordt het hoofdadres van het account en krijgt een verificatielink. Inloggen kan gewoon via Apple blijven.",
+    "relaySave": "Adres opslaan",
+    "relaySaveFailed": "Het adres kon niet worden opgeslagen. Probeer het opnieuw.",
+    "relaySkip": "Overslaan",
+    "relayTaken": "Dit adres hoort al bij een ander account. Vul een ander adres in.",
+    "relaySent": "Klaar. We hebben een verificatielink gestuurd naar {email}."
   },
   "matchDetail": {
     "headerLabel": "Aanbesteding",

@@ -18,6 +18,7 @@ import CategoryPickerModal from "@/components/CategoryPickerModal";
 import CpvPickerModal from "@/components/CpvPickerModal";
 import ZadavatelPickerModal from "@/components/ZadavatelPickerModal";
 import SaveFilterModal from "@/components/SaveFilterModal";
+import SkrytaAdresaBanner from "@/components/SkrytaAdresaBanner";
 import SortPickerModal, { type SortKey } from "@/components/SortPickerModal";
 import GuideModal from "@/components/GuideModal";
 import { consumeGuidePending } from "@/lib/guide";
@@ -353,7 +354,9 @@ export default function MatchesScreen() {
         data={displayMatches}
         keyExtractor={(item) => item.matchId}
         ListHeaderComponent={
-          showNewBatch ? (
+          <>
+          <SkrytaAdresaBanner />
+          {showNewBatch ? (
             <Pressable
               onPress={() => setNewBatch(null)}
               style={({ pressed }) => [styles.newBatchBanner, pressed && { opacity: 0.7 }]}
@@ -376,8 +379,10 @@ export default function MatchesScreen() {
                 <Text style={styles.noFilterCtaText}>{t("matches", "noFilterCta")}</Text>
               </Pressable>
             </View>
-          ) : null
+          ) : null}
+          </>
         }
+        keyboardShouldPersistTaps="handled"
         renderItem={({ item }) => (
           <MatchCard
             match={item}

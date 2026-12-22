@@ -395,7 +395,16 @@
     "filterFormStrictHelp": "Mniej szumu: branża tylko z kodów opublikowanych przez zamawiającego, słowa kluczowe ją zawężają. Mniej przetargów.",
     "noFilterTitle": "Nie masz jeszcze filtra",
     "noFilterBody": "Bez filtra nie będziesz otrzymywać powiadomień o nowych przetargach. Wybierz branże i regiony, które Cię interesują.",
-    "noFilterCta": "Ustaw filtr"
+    "noFilterCta": "Ustaw filtr",
+    "relayTitle": "Na jaki adres mamy pisać?",
+    "relayBody": "Zalogowałeś się przez Apple ukrytym adresem. Taki adres tylko przekazuje pocztę i często ją po drodze gubi — łącznie z weryfikacją konta i codziennym zestawieniem przetargów.",
+    "relayPlaceholder": "imie@firma.pl",
+    "relayHint": "Stanie się głównym adresem konta i wyślemy na niego link weryfikacyjny. Logować możesz się dalej przez Apple.",
+    "relaySave": "Zapisz adres",
+    "relaySaveFailed": "Nie udało się zapisać adresu. Spróbuj ponownie.",
+    "relaySkip": "Pomiń",
+    "relayTaken": "Ten adres należy już do innego konta. Podaj inny.",
+    "relaySent": "Gotowe. Wysłaliśmy link weryfikacyjny na adres {email}."
   },
   "matchDetail": {
     "headerLabel": "Przetarg",

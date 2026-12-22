@@ -187,7 +187,16 @@
     "filterFormStrictHelp": "ノイズを減らします。業種は発注者が公開したコードのみから判定し、キーワードで絞り込みます。案件数は減ります。",
     "noFilterTitle": "フィルターがまだありません",
     "noFilterBody": "フィルターがないと新しい入札の通知が届きません。関心のある分野と地域を選択してください。",
-    "noFilterCta": "フィルターを設定"
+    "noFilterCta": "フィルターを設定",
+    "relayTitle": "どのアドレスにお送りしますか？",
+    "relayBody": "Appleの「メールを非公開」でログインされています。このアドレスは転送するだけで、途中で届かなくなることが多く、アカウント確認や日次の案件まとめも失われます。",
+    "relayPlaceholder": "name@company.co.jp",
+    "relayHint": "アカウントの主アドレスになり、確認リンクをお送りします。ログインは引き続きAppleで可能です。",
+    "relaySave": "アドレスを保存",
+    "relaySaveFailed": "アドレスを保存できませんでした。もう一度お試しください。",
+    "relaySkip": "スキップ",
+    "relayTaken": "このアドレスはすでに別のアカウントで使用されています。別のアドレスを入力してください。",
+    "relaySent": "完了しました。{email} に確認リンクをお送りしました。"
   },
   "matchDetail": {
     "headerLabel": "入札案件",
