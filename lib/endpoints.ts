@@ -1,4 +1,3 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getDuvera, saveDuvera, saveToken } from "./auth-storage";
 import { api, LONG_TIMEOUT_MS } from "./api";
 import type { PrihlaseniOdpoved } from "./mfa";
@@ -410,13 +409,10 @@ export interface OnboardingNahled {
   priklady: Array<{ id: number; title: string; zadavatel: string; hodnota: number | null; mena: string | null; lhuta: string | null; nuts: string | null }>;
 }
 
-/** Čím se telefon při přihlášení prokáže: klíč důvěry (2FA) a jeho push token (sám sobě přihlášení nepotvrdí). */
-async function telefon(): Promise<{ zarizeni?: string; pushToken?: string }> {
-  const [zarizeni, pushToken] = await Promise.all([
-    getDuvera().catch(() => null),
-    AsyncStorage.getItem("veritra.pushToken").catch(() => null), // PUSH_TOKEN_STORAGE_KEY v notifications.ts
-  ]);
-  return { ...(zarizeni ? { zarizeni } : {}), ...(pushToken ? { pushToken } : {}) };
+/** Klíč důvěry, kterým se známý telefon při přihlášení prokáže (2FA). */
+async function telefon(): Promise<{ zarizeni?: string }> {
+  const zarizeni = await getDuvera().catch(() => null);
+  return zarizeni ? { zarizeni } : {};
 }
 
 export const endpoints = {
