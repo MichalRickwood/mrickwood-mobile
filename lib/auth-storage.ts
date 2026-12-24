@@ -7,6 +7,8 @@ import * as SecureStore from "expo-secure-store";
 
 const TOKEN_KEY = "veritra.session.token";
 const USER_KEY = "veritra.session.user";
+/** Klíč důvěryhodného telefonu (2FA). Odhlášením ani vypršením session se nemaže – je to pořád tentýž telefon. */
+const DUVERA_KEY = "veritra.zarizeni.duvera";
 
 export interface StoredUser {
   id: string;
@@ -25,6 +27,14 @@ export async function getToken(): Promise<string | null> {
 
 export async function clearToken(): Promise<void> {
   await SecureStore.deleteItemAsync(TOKEN_KEY);
+}
+
+export async function saveDuvera(klic: string): Promise<void> {
+  await SecureStore.setItemAsync(DUVERA_KEY, klic);
+}
+
+export async function getDuvera(): Promise<string | null> {
+  return SecureStore.getItemAsync(DUVERA_KEY);
 }
 
 export async function saveUser(user: StoredUser): Promise<void> {

@@ -1,3 +1,5 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getDuvera, saveDuvera, saveToken } from "./auth-storage";
 import { api, LONG_TIMEOUT_MS } from "./api";
 import type { PrihlaseniOdpoved } from "./mfa";
 
@@ -408,6 +410,15 @@ export interface OnboardingNahled {
   priklady: Array<{ id: number; title: string; zadavatel: string; hodnota: number | null; mena: string | null; lhuta: string | null; nuts: string | null }>;
 }
 
+/** Čím se telefon při přihlášení prokáže: klíč důvěry (2FA) a jeho push token (sám sobě přihlášení nepotvrdí). */
+async function telefon(): Promise<{ zarizeni?: string; pushToken?: string }> {
+  const [zarizeni, pushToken] = await Promise.all([
+    getDuvera().catch(() => null),
+    AsyncStorage.getItem("veritra.pushToken").catch(() => null), // PUSH_TOKEN_STORAGE_KEY v notifications.ts
+  ]);
+  return { ...(zarizeni ? { zarizeni } : {}), ...(pushToken ? { pushToken } : {}) };
+}
+
 export const endpoints = {
   // Auth — výměna jednorázového kódu z veritra.io redirectu za mobilní
   // session (JWT + user). Přihlášení/registrace probíhá na webu, appka jen
@@ -419,7 +430,7 @@ export const endpoints = {
   mfaRozhodni: (id: string, input: { akce: "schvalit" | "zamitnout"; cislo?: number }) =>
     api.post<{ data: { vysledek: "schvaleno" | "zamitnuto" | "spatne_cislo" | "neplatna" } }>(`/api/v2/account/mfa/vyzvy/${encodeURIComponent(id)}`, input),
   exchangeWebAuthCode: (code: string) =>
-    api.post<PrihlaseniOdpoved>("/api/auth/mobile/session/exchange", { code }, { noAuth: true }),
+    telefon().then((z) => api.post<PrihlaseniOdpoved>("/api/auth/mobile/session/exchange", { code, ...z }, { noAuth: true })),
 
   // Nativní registrace (email/heslo/jméno + souhlasy). IAP je v appce, takže
   // 3.1.1 je splněno (placené přes IAP, ne mimo). Vytvoří účet + pošle ověřovací
@@ -436,7 +447,7 @@ export const endpoints = {
   // Nativní login (email/heslo) → mobilní session (JWT + user). 403 když e-mail
   // není ověřený (EMAIL_NOT_VERIFIED), 401 neplatné údaje.
   mobileLogin: (input: { email: string; password: string }) =>
-    api.post<PrihlaseniOdpoved>("/api/auth/mobile/login", input, { noAuth: true }),
+    telefon().then((z) => api.post<PrihlaseniOdpoved>("/api/auth/mobile/login", { ...input, ...z }, { noAuth: true })),
 
   // Zapomenuté heslo — pošle reset link e-mailem (vždy ok, žádná enumerace
   // e-mailů). Nové heslo se nastavuje na webu, přihlášení pak zpět v appce.
@@ -451,7 +462,7 @@ export const endpoints = {
     name?: string;
     code?: string;
     redirectUri?: string;
-  }) => api.post<PrihlaseniOdpoved>("/api/auth/mobile/oauth", input, { noAuth: true }),
+  }) => telefon().then((z) => api.post<PrihlaseniOdpoved>("/api/auth/mobile/oauth", { ...input, ...z }, { noAuth: true })),
 
   // Profile read — používáme po loginu pro detekci jestli je profil kompletní
   profile: () => api.get<ProfileView>("/api/account/profile"),
@@ -529,7 +540,13 @@ export const endpoints = {
   },
 
   // Aktuální user (verifikace JWT na startu)
-  me: () => api.get<{ user: MobileLoginResponse["user"] }>("/api/auth/mobile/me"),
+  // Token starší než den server vymění za nový: přihlášení vydrží 90 dní od posledního otevření aplikace.
+  me: async () => {
+    const r = await api.get<{ user: MobileLoginResponse["user"]; token?: string; duvera?: string }>("/api/auth/mobile/me");
+    if (r.token) await saveToken(r.token);
+    if (r.duvera) await saveDuvera(r.duvera);
+    return r;
+  },
 
   // Změny sledovaných zakázek (záložka Sledované › Změny). Položka = zakázka a den,
   // `text` je hotová věta v jazyce uživatele (stejná jako v pushi). Stránkuje se po dnech.
