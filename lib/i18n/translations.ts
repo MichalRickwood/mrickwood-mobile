@@ -860,6 +860,9 @@ export interface Dict {
     reasonRegister: string;
     reasonWeb: string;
     reasonDescription: string;
+    reasonEntryTender: string;
+    industryRequired: string;
+    noIndustries: string;
     wholeCountry: string;
     anySize: string;
     allIndustries: string;
@@ -3854,6 +3857,9 @@ const cs: Dict = {
     reasonRegister: "podle předmětu činnosti v rejstříku",
     reasonWeb: "podle vašeho webu",
     reasonDescription: "podle vašeho popisu",
+    reasonEntryTender: "podle zakázky, ze které jste přišli",
+    industryRequired: "Vyberte aspoň jeden obor, jinak vám nebude co hlídat.",
+    noIndustries: "Zatím žádný",
     wholeCountry: "Celá země",
     anySize: "Bez omezení velikosti",
     allIndustries: "Všechny obory",
@@ -4919,6 +4925,9 @@ const en: Dict = {
     reasonRegister: "based on your registered business activity",
     reasonWeb: "based on your website",
     reasonDescription: "based on your description",
+    reasonEntryTender: "based on the tender you came from",
+    industryRequired: "Select at least one industry, otherwise there is nothing for us to watch.",
+    noIndustries: "None yet",
     wholeCountry: "Whole country",
     anySize: "Any size",
     allIndustries: "All industries",
@@ -5986,6 +5995,9 @@ const de: Dict = {
     reasonRegister: "laut eingetragenem Unternehmensgegenstand",
     reasonWeb: "laut Ihrer Website",
     reasonDescription: "laut Ihrer Beschreibung",
+    reasonEntryTender: "laut der Ausschreibung, über die Sie gekommen sind",
+    industryRequired: "Wählen Sie mindestens eine Branche, sonst können wir nichts für Sie beobachten.",
+    noIndustries: "Noch keine",
     wholeCountry: "Ganzes Land",
     anySize: "Jede Größe",
     allIndustries: "Alle Branchen",
@@ -7051,6 +7063,9 @@ const sk: Dict = {
     reasonRegister: "podľa predmetu činnosti v registri",
     reasonWeb: "podľa vášho webu",
     reasonDescription: "podľa vášho popisu",
+    reasonEntryTender: "podľa zákazky, z ktorej ste prišli",
+    industryRequired: "Vyberte aspoň jeden odbor, inak nebude čo sledovať.",
+    noIndustries: "Zatiaľ žiadny",
     wholeCountry: "Celá krajina",
     anySize: "Bez obmedzenia veľkosti",
     allIndustries: "Všetky odbory",
@@ -8116,6 +8131,9 @@ const fr: Dict = {
     reasonRegister: "d'après l'activité enregistrée",
     reasonWeb: "d'après votre site web",
     reasonDescription: "d'après votre description",
+    reasonEntryTender: "d'après le marché qui vous a amené ici",
+    industryRequired: "Choisissez au moins un secteur, sinon nous n'aurons rien à surveiller.",
+    noIndustries: "Aucun pour l'instant",
     wholeCountry: "Tout le pays",
     anySize: "Toutes tailles",
     allIndustries: "Tous les secteurs",
@@ -9181,6 +9199,9 @@ const it: Dict = {
     reasonRegister: "in base all'attività registrata",
     reasonWeb: "in base al suo sito web",
     reasonDescription: "in base alla sua descrizione",
+    reasonEntryTender: "in base alla gara da cui è arrivato/a",
+    industryRequired: "Selezioni almeno un settore, altrimenti non avremo nulla da monitorare.",
+    noIndustries: "Ancora nessuno",
     wholeCountry: "Tutto il paese",
     anySize: "Qualsiasi dimensione",
     allIndustries: "Tutti i settori",

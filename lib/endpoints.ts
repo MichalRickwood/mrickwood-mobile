@@ -383,7 +383,7 @@ export interface WatchedChangeItem {
 
 
 // ── Nový onboarding (sestavení filtru) ──
-export type OnboardingZdrojOboru = "zakazky" | "smlouvy" | "rejstrik" | "web" | "popis";
+export type OnboardingZdrojOboru = "zakazky" | "smlouvy" | "rejstrik" | "web" | "popis" | "vstup";
 export type OnboardingPasmoId = "s" | "m" | "l" | "xl";
 export interface OnboardingProfil {
   ico: string | null;

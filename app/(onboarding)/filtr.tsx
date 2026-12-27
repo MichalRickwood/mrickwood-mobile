@@ -92,6 +92,7 @@ export default function OnboardingFiltr() {
         const p = await endpoints.onboardingProfilFirmy(text);
         setProfil(p);
         setObory(p.obory.map((o) => o.tag));
+        if (!p.obory.length) setVsechnyObory(true);
         setKraje(p.kraje);
         setPasma(p.vybranaPasma);
       } catch {
@@ -128,6 +129,8 @@ export default function OnboardingFiltr() {
   }, [krok, volba]);
 
   const index = KROKY.indexOf(krok);
+  // Filtr bez oboru nic neposílá (stejně jako na webu): bez výběru se dál nejde.
+  const chybiObor = (krok === "obory" || krok === "shrnuti") && !hleda && !obory.length;
   const dal = () => setKrok(KROKY[Math.min(index + 1, KROKY.length - 1)]);
   const zpet = () => setKrok(KROKY[Math.max(index - 1, 0)]);
   const preskocit = () => {
@@ -199,6 +202,7 @@ export default function OnboardingFiltr() {
       : o.zdroj === "smlouvy" ? tt("reasonContracts")
       : o.zdroj === "rejstrik" ? tt("reasonRegister")
       : o.zdroj === "web" ? tt("reasonWeb")
+      : o.zdroj === "vstup" ? tt("reasonEntryTender")
       : tt("reasonDescription");
   const prepniObor = (tag: string) => setObory((p) => (p.includes(tag) ? p.filter((x) => x !== tag) : [...p, tag]));
   const prepniKraj = (kod: string) =>
@@ -212,7 +216,7 @@ export default function OnboardingFiltr() {
       return dalsi.length === (profil?.pasma.length ?? 4) ? [] : dalsi;
     });
 
-  const souhrnObory = obory.length ? obory.map(nazevOboru).join(", ") : tt("allIndustries");
+  const souhrnObory = obory.length ? obory.map(nazevOboru).join(", ") : tt("noIndustries");
   const souhrnUzemi = kraje.length ? kraje.map(nazevKraje).join(", ") : tt("wholeCountry");
   const souhrnVelikost = pasma.length && profil ? profil.pasma.filter((p) => pasma.includes(p.id)).map(popisPasma).join(", ") : tt("anySize");
 
@@ -462,12 +466,13 @@ export default function OnboardingFiltr() {
         ) : null}
 
         <View style={st.akce}>
+          {chybiObor ? <Text style={st.chyba}>{tt("industryRequired")}</Text> : null}
           {krok === "shrnuti" ? (
-            <Pressable onPress={spustit} disabled={spousti || hleda} style={[st.tlacitko, (spousti || hleda) && st.disabled]} testID="spustit-trial">
+            <Pressable onPress={spustit} disabled={spousti || hleda || chybiObor} style={[st.tlacitko, (spousti || hleda || chybiObor) && st.disabled]} testID="spustit-trial">
               <Text style={st.tlacitkoText}>{spousti ? tt("starting") : maPredplatne ? tt("saveFilter") : tt("startTrial")}</Text>
             </Pressable>
           ) : (
-            <Pressable onPress={dal} disabled={hleda} style={[st.tlacitko, hleda && st.disabled]} testID="pokracovat">
+            <Pressable onPress={dal} disabled={hleda || chybiObor} style={[st.tlacitko, (hleda || chybiObor) && st.disabled]} testID="pokracovat">
               <Text style={st.tlacitkoText}>{tt("continue")}</Text>
             </Pressable>
           )}
@@ -477,7 +482,7 @@ export default function OnboardingFiltr() {
                 <Text style={st.muted}>{tt("back")}</Text>
               </Pressable>
             ) : null}
-            {krok !== "shrnuti" && krok !== "firma" ? (
+            {krok !== "shrnuti" && krok !== "firma" && !(krok === "obory" && !profil?.obory.length) ? (
               <Pressable onPress={preskocit} disabled={hleda}>
                 <Text style={st.muted}>{tt("skip")}</Text>
               </Pressable>
