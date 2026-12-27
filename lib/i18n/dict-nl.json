@@ -1250,5 +1250,24 @@
     "kodSpatne": "De code klopt niet of is al gebruikt.",
     "vyprselo": "Het verzoek is verlopen. Meld je opnieuw aan.",
     "zpet": "Terug naar aanmelden"
+  },
+  "nakupniSystem": {
+    "tabZakazky": "Aanbestedingen",
+    "tabSystemy": "Aankoopsystemen (DAS)",
+    "badgeDns": "Aankoopsysteem",
+    "badgeKvalifikace": "Erkenningsregeling",
+    "badgeVyzva": "Opdracht binnen een aankoopsysteem",
+    "prihlasitDo": "aanmelden kan tot {date}",
+    "prihlasitPrubezne": "aanmelden kan doorlopend",
+    "prvniLhuta": "eerste termijn {date}",
+    "infoDns": "Dynamisch aankoopsysteem: aanmelden kan gedurende de hele looptijd.",
+    "infoKvalifikace": "Erkenningsregeling: aanmelden kan gedurende de hele looptijd.",
+    "infoPrvniMinula": "De eerste termijn voor aanmelding was {date}.",
+    "infoPrvniBude": "De eerste termijn voor aanmelding is {date}; ook daarna kunt u zich aanmelden.",
+    "vyzvaInfo": "Opdracht binnen een dynamisch aankoopsysteem. Alleen toegelaten leveranciers kunnen inschrijven.",
+    "vyzvaSystem": "Aankoopsysteem bekijken",
+    "vyzvyNadpis": "Open opdrachten in dit systeem",
+    "vyzvyPozn": "Alleen toegelaten leveranciers kunnen inschrijven.",
+    "platiDo": "Aanmelden kan tot"
   }
 }

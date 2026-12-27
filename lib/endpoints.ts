@@ -55,6 +55,15 @@ export interface PublicTender {
   firstSeenAt: string;
   cpvCode: string | null;
   tenderType: string | null;
+  /** ZAKAZKA | DNS | VYZVA_V_DNS | KVALIFIKACE */
+  typZaznamu?: string;
+  /** Do kdy se dá do systému přihlásit (null = portál konec neuvádí). */
+  systemPlatiDo?: string | null;
+  systemPrvniLhutaAt?: string | null;
+  /** U výzvy: id nákupního systému. */
+  systemId?: number | null;
+  /** Živé výzvy v systému (jen v detailu). */
+  vyzvy?: { id: number; title: string; deadlineAt: string | null }[];
   contractingAuthority: ContractingAuthority;
   documents?: TenderDocument[];
   starred?: boolean;
@@ -568,6 +577,8 @@ export const endpoints = {
     cursor?: string;
     limit?: number;
     view?: "all" | "starred" | "excluded";
+    /** Běžné zakázky (výchozí), nebo dynamické nákupní systémy a systémy kvalifikace. */
+    druh?: "zakazky" | "systemy";
     sort?: "newest" | "deadline" | "value";
     q?: string;
     regions?: string;
@@ -605,6 +616,7 @@ export const endpoints = {
     if (params?.industryTags) v2Params.industryTags = params.industryTags;
     if (params?.zadavatelIcos) v2Params.zadavatelIcos = params.zadavatelIcos;
     if (params?.view === "starred" || params?.view === "excluded") v2Params.view = params.view;
+    if (params?.druh === "systemy") v2Params.druh = "systemy";
     if (params?.count) v2Params.count = params.count;
 
     const r = await api.get<{

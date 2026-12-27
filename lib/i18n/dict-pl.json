@@ -1250,5 +1250,24 @@
     "kodSpatne": "Kod jest błędny lub został już użyty.",
     "vyprselo": "Żądanie wygasło. Zaloguj się ponownie.",
     "zpet": "Wróć do logowania"
+  },
+  "nakupniSystem": {
+    "tabZakazky": "Przetargi",
+    "tabSystemy": "Systemy zakupów (DSZ)",
+    "badgeDns": "System zakupów",
+    "badgeKvalifikace": "System kwalifikowania",
+    "badgeVyzva": "Zaproszenie w systemie zakupów",
+    "prihlasitDo": "zgłoszenia do {date}",
+    "prihlasitPrubezne": "zgłoszenia na bieżąco",
+    "prvniLhuta": "pierwszy termin {date}",
+    "infoDns": "Dynamiczny system zakupów: wniosek o dopuszczenie można złożyć przez cały okres jego trwania.",
+    "infoKvalifikace": "System kwalifikowania: wniosek o dopuszczenie można złożyć przez cały okres jego trwania.",
+    "infoPrvniMinula": "Pierwszy termin składania wniosków minął {date}.",
+    "infoPrvniBude": "Pierwszy termin składania wniosków to {date}; wniosek można złożyć także później.",
+    "vyzvaInfo": "Zaproszenie w dynamicznym systemie zakupów. Ofertę mogą złożyć tylko wykonawcy dopuszczeni do systemu.",
+    "vyzvaSystem": "Pokaż system zakupów",
+    "vyzvyNadpis": "Otwarte zaproszenia w tym systemie",
+    "vyzvyPozn": "Ofertę mogą złożyć tylko dopuszczeni wykonawcy.",
+    "platiDo": "Zgłoszenia do"
   }
 }

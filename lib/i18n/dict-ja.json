@@ -1250,5 +1250,24 @@
     "kodSpatne": "コードが正しくないか、すでに使用されています。",
     "vyprselo": "有効期限が切れました。もう一度ログインしてください。",
     "zpet": "ログインに戻る"
+  },
+  "nakupniSystem": {
+    "tabZakazky": "案件",
+    "tabSystemy": "動的購買システム（DPS）",
+    "badgeDns": "購買システム",
+    "badgeKvalifikace": "資格審査制度",
+    "badgeVyzva": "購買システム内の案件",
+    "prihlasitDo": "{date} まで参加申請可",
+    "prihlasitPrubezne": "随時参加申請可",
+    "prvniLhuta": "初回期限 {date}",
+    "infoDns": "動的購買システム：有効期間中はいつでも参加を申請できます。",
+    "infoKvalifikace": "資格審査制度：有効期間中はいつでも登録を申請できます。",
+    "infoPrvniMinula": "初回の申請期限は {date} でした。",
+    "infoPrvniBude": "初回の申請期限は {date} です。その後も申請できます。",
+    "vyzvaInfo": "動的購買システム内の案件です。システムに登録された事業者のみ入札できます。",
+    "vyzvaSystem": "購買システムを表示",
+    "vyzvyNadpis": "このシステムで募集中の案件",
+    "vyzvyPozn": "登録された事業者のみ入札できます。",
+    "platiDo": "参加申請の期限"
   }
 }

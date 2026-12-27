@@ -27,6 +27,8 @@ export default function MatchCard({ match, onPress, onToggleStar, onExclude, mod
   const prelozeno = titlesMode === "translated" && tender.titleTranslated ? tender.titleTranslated : null;
   const isNew = !match.viewedAt;
   const starred = tender.starred === true;
+  const jeSystem = tender.typZaznamu === "DNS" || tender.typZaznamu === "KVALIFIKACE";
+  const stitek = tender.typZaznamu === "DNS" ? "badgeDns" : tender.typZaznamu === "KVALIFIKACE" ? "badgeKvalifikace" : tender.typZaznamu === "VYZVA_V_DNS" ? "badgeVyzva" : null;
   const deadlineLabel = t("matches", "deadline", { date: "{date}" });
 
   return (
@@ -36,6 +38,7 @@ export default function MatchCard({ match, onPress, onToggleStar, onExclude, mod
     >
       <View style={styles.titleRow}>
         <View style={{ flex: 1 }}>
+          {stitek ? <Text style={styles.stitek}>{t("nakupniSystem", stitek)}</Text> : null}
           <Text style={styles.cardTitle} numberOfLines={3}>
             {prelozeno ?? tender.title}
           </Text>
@@ -61,7 +64,15 @@ export default function MatchCard({ match, onPress, onToggleStar, onExclude, mod
         <Text style={styles.cardMetaText} numberOfLines={1}>
           {tender.contractingAuthority.name}
         </Text>
-        {tender.deadlineAt && (
+        {jeSystem ? (
+          <Text style={styles.cardMetaSub}>
+            {tender.systemPlatiDo
+              ? t("nakupniSystem", "prihlasitDo", { date: formatDate(tender.systemPlatiDo, locale) })
+              : tender.systemPrvniLhutaAt && new Date(tender.systemPrvniLhutaAt).getTime() > Date.now()
+                ? t("nakupniSystem", "prvniLhuta", { date: formatDate(tender.systemPrvniLhutaAt, locale) })
+                : t("nakupniSystem", "prihlasitPrubezne")}
+          </Text>
+        ) : tender.deadlineAt && (
           <Text style={styles.cardMetaSub}>
             {deadlineLabel.replace("{date}", formatDate(tender.deadlineAt, locale))}
           </Text>
@@ -127,6 +138,7 @@ const makeStyles = (colors: Colors) =>
     priceFromDocs: { fontSize: fontSize.xs, color: colors.textSubtle },
     newDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.link },
     cardOriginal: { fontSize: fontSize.xs ?? 12, color: colors.textMuted ?? colors.text, marginTop: 2, opacity: 0.7 },
+    stitek: { fontSize: fontSize.xs, color: colors.link, fontWeight: "600", marginBottom: 2 },
     cardTitle: { fontSize: fontSize.base, fontWeight: "600", color: colors.text, lineHeight: 22, flex: 1 },
     cardMeta: { marginTop: spacing.md },
     cardMetaText: { fontSize: fontSize.xs, color: colors.textMuted, marginBottom: spacing.xs },

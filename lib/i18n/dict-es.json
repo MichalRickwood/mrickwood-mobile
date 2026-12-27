@@ -1250,5 +1250,24 @@
     "kodSpatne": "El código no es correcto o ya se ha usado.",
     "vyprselo": "La solicitud ha caducado. Inicie sesión de nuevo.",
     "zpet": "Volver al inicio de sesión"
+  },
+  "nakupniSystem": {
+    "tabZakazky": "Licitaciones",
+    "tabSystemy": "Sistemas de adquisición (SDA)",
+    "badgeDns": "Sistema de adquisición",
+    "badgeKvalifikace": "Sistema de clasificación",
+    "badgeVyzva": "Convocatoria en un sistema de adquisición",
+    "prihlasitDo": "solicitudes hasta el {date}",
+    "prihlasitPrubezne": "solicitudes en cualquier momento",
+    "prvniLhuta": "primer plazo {date}",
+    "infoDns": "Sistema dinámico de adquisición: se puede solicitar la admisión durante toda su vigencia.",
+    "infoKvalifikace": "Sistema de clasificación: se puede solicitar la admisión durante toda su vigencia.",
+    "infoPrvniMinula": "El primer plazo de solicitudes fue el {date}.",
+    "infoPrvniBude": "El primer plazo de solicitudes es el {date}; también se puede solicitar después.",
+    "vyzvaInfo": "Convocatoria en un sistema dinámico de adquisición. Solo pueden presentar oferta los proveedores admitidos en el sistema.",
+    "vyzvaSystem": "Ver el sistema de adquisición",
+    "vyzvyNadpis": "Convocatorias abiertas en este sistema",
+    "vyzvyPozn": "Solo pueden presentar oferta los proveedores admitidos.",
+    "platiDo": "Solicitudes hasta"
   }
 }

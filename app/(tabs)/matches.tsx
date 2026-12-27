@@ -105,6 +105,8 @@ export default function MatchesScreen() {
   const [zadavatelPickerOpen, setZadavatelPickerOpen] = useState(false);
   const [saveFilterOpen, setSaveFilterOpen] = useState(false);
   const [sort, setSort] = useState<SortKey>("newest");
+  // Zakázky a nákupní systémy (DNS) jsou dva oddělené výpisy, stejně jako na webu.
+  const [druh, setDruh] = useState<"zakazky" | "systemy">("zakazky");
   const [sortPickerOpen, setSortPickerOpen] = useState(false);
   const setPreference = useToggleTenderPreference();
   // Deep-link z push notifikace „nové zakázky": otevři filtr + ukaž JEN nové z dávky.
@@ -138,6 +140,7 @@ export default function MatchesScreen() {
       appliedSinceRef.current = since;
       if (fid) setActiveFilterId(fid);
       setNewBatch({ filterId: fid, since });
+      setDruh("zakazky");
     }
   }, [params.filterId, params.since]);
 
@@ -221,7 +224,7 @@ export default function MatchesScreen() {
     // Neaktivní LEADS → nestřílíme matches (vrátilo by 402); paywall se ukáže z
     // subsQuery rovnou.
     enabled: !leadsInactive,
-    queryKey: ["matches", activeFilterId, searchDebounced, adHoc, sort],
+    queryKey: ["matches", activeFilterId, searchDebounced, adHoc, sort, druh],
     // Při změně dotazu neklesni na prázdno — drž předchozí výsledky, dokud
     // nedorazí nové (jinak seznam problikne na 0).
     placeholderData: keepPreviousData,
@@ -247,6 +250,7 @@ export default function MatchesScreen() {
           ? { zadavatelIcos: adHoc.zadavatele.map((z) => z.ico).join(",") }
           : {}),
         ...(sort !== "newest" ? { sort } : {}),
+        druh,
         ...(hasNarrowingFilter ? { limit: 200 } : {}),
         // Řádky hned — drahý COUNT (u všech zemí ~5 s) nesmí zdržovat první
         // render; počet do pillu dotáhne matchesCountQuery (z cache i inline).
@@ -259,7 +263,7 @@ export default function MatchesScreen() {
   // to jen součet globálních per-country počtů → ~0 ms).
   const matchesCountQuery = useQuery({
     enabled: !leadsInactive,
-    queryKey: ["matches-count", activeFilterId, searchDebounced, adHoc],
+    queryKey: ["matches-count", activeFilterId, searchDebounced, adHoc, druh],
     staleTime: 120 * 1000,
     queryFn: ({ signal }) =>
       endpoints.myMatches({
@@ -274,6 +278,7 @@ export default function MatchesScreen() {
         ...(adHoc.cpvPrefixes.length > 0 ? { cpvPrefixes: adHoc.cpvPrefixes.join(",") } : {}),
         ...(adHoc.industryTags.length > 0 ? { industryTags: adHoc.industryTags.join(",") } : {}),
         ...(adHoc.zadavatele.length > 0 ? { zadavatelIcos: adHoc.zadavatele.map((z) => z.ico).join(",") } : {}),
+        druh,
         limit: 1,
         count: "only",
       }, { signal }),
@@ -603,6 +608,25 @@ export default function MatchesScreen() {
             </Text>
           </Pressable>
         </View>
+        <View style={styles.druhRow}>
+          {(["zakazky", "systemy"] as const).map((d) => (
+            <Pressable
+              key={d}
+              onPress={() => {
+                setDruh(d);
+                if (d === "systemy") setNewBatch(null);
+              }}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: druh === d }}
+              hitSlop={6}
+              style={[styles.druhTab, druh === d && styles.druhTabActive]}
+            >
+              <Text style={[styles.druhText, druh === d && styles.druhTextActive]} numberOfLines={1}>
+                {t("nakupniSystem", d === "zakazky" ? "tabZakazky" : "tabSystemy")}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
         {adHocOpen && (
           <View style={styles.adHocPanel}>
             <Pressable
@@ -778,6 +802,11 @@ const makeStyles = (colors: Colors) =>
       marginBottom: spacing.md,
     },
     newBatchText: { flex: 1, color: colors.accentForeground, fontSize: fontSize.sm, fontWeight: "600" },
+    druhRow: { flexDirection: "row", gap: spacing.lg, marginTop: spacing.sm },
+    druhTab: { paddingBottom: spacing.xs, borderBottomWidth: 2, borderBottomColor: "transparent", flexShrink: 1 },
+    druhTabActive: { borderBottomColor: colors.text },
+    druhText: { fontSize: fontSize.sm, fontWeight: "600", color: colors.textMuted },
+    druhTextActive: { color: colors.text },
     noFilterBanner: {
       backgroundColor: colors.card,
       borderWidth: 1,

@@ -134,6 +134,26 @@ export interface Dict {
     signOut: string;
     error: string;
   };
+  /** Oddělení zakázek a nákupních systémů (DNS), texty shodné s webem (NakupniSystem). */
+  nakupniSystem: {
+    tabZakazky: string;
+    tabSystemy: string;
+    badgeDns: string;
+    badgeKvalifikace: string;
+    badgeVyzva: string;
+    prihlasitDo: string;
+    prihlasitPrubezne: string;
+    prvniLhuta: string;
+    infoDns: string;
+    infoKvalifikace: string;
+    infoPrvniMinula: string;
+    infoPrvniBude: string;
+    vyzvaInfo: string;
+    vyzvaSystem: string;
+    vyzvyNadpis: string;
+    vyzvyPozn: string;
+    platiDo: string;
+  };
   matches: {
     title: string;
     starredTab: string;
@@ -3110,6 +3130,25 @@ const cs: Dict = {
     signOut: "Odhlásit a vrátit se na přihlášení",
     error: "Uložení selhalo. Zkuste to znovu.",
   },
+  nakupniSystem: {
+    tabZakazky: "Zakázky",
+    tabSystemy: "Nákupní systémy (DNS)",
+    badgeDns: "Nákupní systém",
+    badgeKvalifikace: "Systém kvalifikace",
+    badgeVyzva: "Výzva v nákupním systému",
+    prihlasitDo: "přihlásit se lze do {date}",
+    prihlasitPrubezne: "přihlásit se lze průběžně",
+    prvniLhuta: "první lhůta {date}",
+    infoDns: "Dynamický nákupní systém: přihlásit se lze po celou dobu jeho trvání.",
+    infoKvalifikace: "Systém kvalifikace: o zařazení lze žádat po celou dobu jeho trvání.",
+    infoPrvniMinula: "První lhůta pro žádosti byla {date}.",
+    infoPrvniBude: "První lhůta pro žádosti je {date}, přihlásit se lze i po ní.",
+    vyzvaInfo: "Výzva v dynamickém nákupním systému. Nabídku mohou podat jen dodavatelé, kteří jsou do systému zařazení.",
+    vyzvaSystem: "Zobrazit nákupní systém",
+    vyzvyNadpis: "Otevřené výzvy v tomto systému",
+    vyzvyPozn: "Nabídku mohou podat jen zařazení dodavatelé.",
+    platiDo: "Přihlásit se lze do",
+  },
   matches: {
     title: "Zakázky",
     starredTab: "Sledované",
@@ -4157,6 +4196,25 @@ const en: Dict = {
     signOut: "Sign out and return to login",
     error: "Save failed. Please try again.",
   },
+  nakupniSystem: {
+    tabZakazky: "Tenders",
+    tabSystemy: "Purchasing systems (DPS)",
+    badgeDns: "Purchasing system",
+    badgeKvalifikace: "Qualification system",
+    badgeVyzva: "Call within a purchasing system",
+    prihlasitDo: "open to join until {date}",
+    prihlasitPrubezne: "open to join at any time",
+    prvniLhuta: "first deadline {date}",
+    infoDns: "Dynamic purchasing system: you can apply to join throughout its entire duration.",
+    infoKvalifikace: "Qualification system: you can apply for admission throughout its entire duration.",
+    infoPrvniMinula: "The first deadline for requests was {date}.",
+    infoPrvniBude: "The first deadline for requests is {date}; you can still apply after it.",
+    vyzvaInfo: "Call within a dynamic purchasing system. Only suppliers admitted to the system can submit a bid.",
+    vyzvaSystem: "View the purchasing system",
+    vyzvyNadpis: "Open calls in this system",
+    vyzvyPozn: "Only admitted suppliers can submit a bid.",
+    platiDo: "Open to join until",
+  },
   matches: {
     title: "Tenders",
     starredTab: "Starred",
@@ -5202,6 +5260,25 @@ const de: Dict = {
     submitting: "Speichere…",
     signOut: "Abmelden und zurück zur Anmeldung",
     error: "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+  },
+  nakupniSystem: {
+    tabZakazky: "Ausschreibungen",
+    tabSystemy: "Beschaffungssysteme (DBS)",
+    badgeDns: "Beschaffungssystem",
+    badgeKvalifikace: "Qualifizierungssystem",
+    badgeVyzva: "Aufruf im Beschaffungssystem",
+    prihlasitDo: "Aufnahme möglich bis {date}",
+    prihlasitPrubezne: "Aufnahme laufend möglich",
+    prvniLhuta: "erste Frist {date}",
+    infoDns: "Dynamisches Beschaffungssystem: Die Aufnahme kann während der gesamten Laufzeit beantragt werden.",
+    infoKvalifikace: "Qualifizierungssystem: Die Aufnahme kann während der gesamten Laufzeit beantragt werden.",
+    infoPrvniMinula: "Die erste Frist für Teilnahmeanträge war der {date}.",
+    infoPrvniBude: "Die erste Frist für Teilnahmeanträge ist der {date}; die Aufnahme ist auch danach möglich.",
+    vyzvaInfo: "Aufruf in einem dynamischen Beschaffungssystem. Nur zum System zugelassene Unternehmen können ein Angebot abgeben.",
+    vyzvaSystem: "Beschaffungssystem anzeigen",
+    vyzvyNadpis: "Offene Aufrufe in diesem System",
+    vyzvyPozn: "Nur zugelassene Unternehmen können ein Angebot abgeben.",
+    platiDo: "Aufnahme möglich bis",
   },
   matches: {
     title: "Ausschreibungen",
@@ -6251,6 +6328,25 @@ const sk: Dict = {
     signOut: "Odhlásiť sa a vrátiť na prihlásenie",
     error: "Uloženie zlyhalo. Skúste to znova.",
   },
+  nakupniSystem: {
+    tabZakazky: "Zákazky",
+    tabSystemy: "Nákupné systémy (DNS)",
+    badgeDns: "Nákupný systém",
+    badgeKvalifikace: "Kvalifikačný systém",
+    badgeVyzva: "Výzva v nákupnom systéme",
+    prihlasitDo: "prihlásiť sa dá do {date}",
+    prihlasitPrubezne: "prihlásiť sa dá priebežne",
+    prvniLhuta: "prvá lehota {date}",
+    infoDns: "Dynamický nákupný systém: prihlásiť sa dá počas celého jeho trvania.",
+    infoKvalifikace: "Kvalifikačný systém: o zaradenie sa dá žiadať počas celého jeho trvania.",
+    infoPrvniMinula: "Prvá lehota na žiadosti bola {date}.",
+    infoPrvniBude: "Prvá lehota na žiadosti je {date}, prihlásiť sa dá aj po nej.",
+    vyzvaInfo: "Výzva v dynamickom nákupnom systéme. Ponuku môžu predložiť len dodávatelia zaradení do systému.",
+    vyzvaSystem: "Zobraziť nákupný systém",
+    vyzvyNadpis: "Otvorené výzvy v tomto systéme",
+    vyzvyPozn: "Ponuku môžu predložiť len zaradení dodávatelia.",
+    platiDo: "Prihlásiť sa dá do",
+  },
   matches: {
     title: "Zákazky",
     starredTab: "Označené",
@@ -7297,6 +7393,25 @@ const fr: Dict = {
     signOut: "Se déconnecter et revenir à la connexion",
     error: "Échec de l'enregistrement. Veuillez réessayer.",
   },
+  nakupniSystem: {
+    tabZakazky: "Marchés",
+    tabSystemy: "Systèmes d'acquisition (SAD)",
+    badgeDns: "Système d'acquisition",
+    badgeKvalifikace: "Système de qualification",
+    badgeVyzva: "Marché dans un système d'acquisition",
+    prihlasitDo: "candidatures jusqu'au {date}",
+    prihlasitPrubezne: "candidatures à tout moment",
+    prvniLhuta: "premier délai {date}",
+    infoDns: "Système d'acquisition dynamique : il est possible de candidater pendant toute sa durée.",
+    infoKvalifikace: "Système de qualification : il est possible de candidater pendant toute sa durée.",
+    infoPrvniMinula: "Le premier délai de candidature était le {date}.",
+    infoPrvniBude: "Le premier délai de candidature est le {date} ; il reste possible de candidater ensuite.",
+    vyzvaInfo: "Marché passé dans un système d'acquisition dynamique. Seuls les fournisseurs admis dans le système peuvent remettre une offre.",
+    vyzvaSystem: "Voir le système d'acquisition",
+    vyzvyNadpis: "Marchés ouverts dans ce système",
+    vyzvyPozn: "Seuls les fournisseurs admis peuvent remettre une offre.",
+    platiDo: "Candidatures jusqu'au",
+  },
   matches: {
     title: "Appels d'offres",
     starredTab: "Favoris",
@@ -8342,6 +8457,25 @@ const it: Dict = {
     submitting: "Salvataggio…",
     signOut: "Esci e torna all'accesso",
     error: "Salvataggio non riuscito. Riprova.",
+  },
+  nakupniSystem: {
+    tabZakazky: "Gare",
+    tabSystemy: "Sistemi di acquisizione (SDA)",
+    badgeDns: "Sistema di acquisizione",
+    badgeKvalifikace: "Sistema di qualificazione",
+    badgeVyzva: "Appalto specifico nel sistema",
+    prihlasitDo: "domande entro il {date}",
+    prihlasitPrubezne: "domande sempre aperte",
+    prvniLhuta: "prima scadenza {date}",
+    infoDns: "Sistema dinamico di acquisizione: si può chiedere l'ammissione per tutta la sua durata.",
+    infoKvalifikace: "Sistema di qualificazione: si può chiedere l'ammissione per tutta la sua durata.",
+    infoPrvniMinula: "La prima scadenza per le domande era il {date}.",
+    infoPrvniBude: "La prima scadenza per le domande è il {date}; si può fare domanda anche dopo.",
+    vyzvaInfo: "Appalto specifico in un sistema dinamico di acquisizione. Possono presentare offerta solo i fornitori ammessi al sistema.",
+    vyzvaSystem: "Vedi il sistema di acquisizione",
+    vyzvyNadpis: "Appalti specifici aperti in questo sistema",
+    vyzvyPozn: "Possono presentare offerta solo i fornitori ammessi.",
+    platiDo: "Domande entro il",
   },
   matches: {
     title: "Gare",

@@ -79,7 +79,8 @@ export default function MatchDetailScreen() {
   const zivy = useQuery({
     queryKey: ["match-live", zivaZakazka?.[1] ?? ""],
     queryFn: () => endpoints.liveTenderDetail(Number(zivaZakazka![1])),
-    enabled: !zeSeznamu && !!zivaZakazka && !fallback.isLoading && !fallback.isFetching,
+    // U nákupního systému se detail čte vždy, výzvy v něm seznam nenese.
+    enabled: !!zivaZakazka && (zeSeznamu ? zeSeznamu.tender.typZaznamu === "DNS" : !fallback.isLoading && !fallback.isFetching),
     staleTime: 60_000,
     retry: false,
   });
@@ -321,6 +322,8 @@ export default function MatchDetailScreen() {
   }
 
   const tender = match.tender;
+  const vyzvy = zivy.data?.tender.vyzvy;
+  const jeSystem = tender.typZaznamu === "DNS" || tender.typZaznamu === "KVALIFIKACE";
   return (
     <SafeAreaView style={styles.safe} edges={["bottom"]}>
       <Stack.Screen
@@ -394,6 +397,38 @@ export default function MatchDetailScreen() {
           return <Text style={styles.subtitleSub}>{parts.join(" · ")}</Text>;
         })()}
 
+        {tender.typZaznamu && tender.typZaznamu !== "ZAKAZKA" ? (
+          <View style={styles.systemBox}>
+            <Text style={styles.systemText}>
+              {tender.typZaznamu === "VYZVA_V_DNS"
+                ? t("nakupniSystem", "vyzvaInfo")
+                : [
+                    t("nakupniSystem", tender.typZaznamu === "DNS" ? "infoDns" : "infoKvalifikace"),
+                    tender.systemPrvniLhutaAt
+                      ? t("nakupniSystem", new Date(tender.systemPrvniLhutaAt).getTime() < Date.now() ? "infoPrvniMinula" : "infoPrvniBude", { date: formatDate(tender.systemPrvniLhutaAt) })
+                      : null,
+                  ].filter(Boolean).join(" ")}
+            </Text>
+            {tender.systemId ? (
+              <Pressable onPress={() => router.push({ pathname: "/match/[id]", params: { id: `live-${tender.systemId}` } })}>
+                <Text style={styles.systemLink}>{t("nakupniSystem", "vyzvaSystem")}</Text>
+              </Pressable>
+            ) : null}
+            {vyzvy?.length ? (
+              <View style={{ gap: spacing.xs }}>
+                <Text style={[styles.systemText, { fontWeight: "600" }]}>{t("nakupniSystem", "vyzvyNadpis")}</Text>
+                <Text style={styles.systemText}>{t("nakupniSystem", "vyzvyPozn")}</Text>
+                {vyzvy.map((v) => (
+                  <Pressable key={v.id} onPress={() => router.push({ pathname: "/match/[id]", params: { id: `live-${v.id}` } })}>
+                    <Text style={styles.systemLink}>
+                      {v.title}{v.deadlineAt ? ` · ${formatDate(v.deadlineAt)}` : ""}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
+            ) : null}
+          </View>
+        ) : null}
         {translatePending && !translation ? (
           <Text style={styles.translateHint}>{t("matchDetail", "translatePending")}</Text>
         ) : null}
@@ -484,8 +519,8 @@ export default function MatchDetailScreen() {
                 <View style={{ flex: 1 }}>
                   <MetaCell
                     styles={styles}
-                    label={t("matchDetail", "deadlineLabel")}
-                    value={formatDate(tender.deadlineAt)}
+                    label={jeSystem ? t("nakupniSystem", "platiDo") : t("matchDetail", "deadlineLabel")}
+                    value={jeSystem && !tender.systemPlatiDo ? t("nakupniSystem", "prihlasitPrubezne") : formatDate((jeSystem && tender.systemPlatiDo) || tender.deadlineAt)}
                     accent
                   />
                 </View>
@@ -799,6 +834,9 @@ const makeStyles = (colors: Colors) =>
   title: { fontSize: fontSize.xl, fontWeight: "700", color: colors.text, lineHeight: 30, letterSpacing: -0.3 },
   subtitle: { fontSize: fontSize.sm, color: colors.textMuted, marginTop: spacing.sm, fontWeight: "500" },
   subtitleSub: { fontSize: fontSize.xs, color: colors.textSubtle, marginTop: spacing.xs },
+  systemBox: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.md, backgroundColor: colors.card, padding: spacing.md, marginTop: spacing.md, gap: spacing.sm },
+  systemText: { fontSize: fontSize.sm, color: colors.text, lineHeight: 20 },
+  systemLink: { fontSize: fontSize.sm, color: colors.link, textDecorationLine: "underline", lineHeight: 20 },
   metaGrid: {
     marginTop: spacing.xl,
     gap: spacing.md,
