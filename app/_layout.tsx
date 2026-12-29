@@ -238,10 +238,6 @@ function routeFor(d: Record<string, unknown> | null): PushTarget | null {
       if (filterId) params.filterId = filterId;
       return { pathname: "/(tabs)/matches", params };
     }
-    case "inbox_proposal": {
-      const mailId = str("mailId");
-      return mailId ? { pathname: `/(tabs)/admin/inbox/${mailId}` } : null;
-    }
     case "login-challenge":
       // 2FA: potvrzení přihlášení na webu / nového zařízení (lib/mfa.ts)
       return { pathname: "/potvrzeni-prihlaseni" };
@@ -252,10 +248,6 @@ function routeFor(d: Record<string, unknown> | null): PushTarget | null {
       const count = Number(str("count") ?? "1");
       if (tenderId && !(count > 1)) return { pathname: "/match/[id]", params: { id: `live-${tenderId}` } };
       return { pathname: "/(tabs)/starred", params: { view: "changes" } };
-    }
-    case "feedback_triage": {
-      const feedbackId = str("feedbackId");
-      return feedbackId ? { pathname: `/(tabs)/admin/feedback/${feedbackId}` } : null;
     }
     default:
       return null;

@@ -1,23 +1,7 @@
 import { useMemo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTheme } from "@/lib/theme-context";
-import type { HealthBand } from "@/lib/admin-api";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
-
-/** Barvy pro health band badge. */
-export function bandColors(band: HealthBand, colors: Colors): { color: string; bg: string } {
-  switch (band) {
-    case "critical":
-      return { color: colors.danger, bg: colors.dangerBg };
-    case "at_risk":
-      return { color: colors.warning, bg: colors.warningBg };
-    case "champion":
-    case "healthy":
-      return { color: colors.success, bg: colors.successBg };
-    default:
-      return { color: colors.textSubtle, bg: colors.bg };
-  }
-}
 
 /**
  * Řádek v seznamu (rozcestník / list položek) — sjednocené styly s settings.
@@ -59,15 +43,6 @@ export function AdminCard({ children, style }: { children: React.ReactNode; styl
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   return <View style={[styles.card, style]}>{children}</View>;
-}
-
-/** Barevný badge (health band, status…). */
-export function AdminBadge({ text, color, bg }: { text: string; color: string; bg: string }) {
-  return (
-    <View style={{ backgroundColor: bg, paddingHorizontal: spacing.sm, paddingVertical: 2, borderRadius: radius.sm }}>
-      <Text style={{ color, fontSize: fontSize.xs, fontWeight: "600" }}>{text}</Text>
-    </View>
-  );
 }
 
 const makeStyles = (colors: Colors) =>

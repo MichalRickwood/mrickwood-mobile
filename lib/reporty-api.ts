@@ -2,7 +2,7 @@ import { api, ApiError } from "./api";
 
 /**
  * Veritra · Reporty — typovaný klient pro `/api/v2/admin/veritra-reporty`
- * (owner-only, stejná bearer autentizace jako zbytek `lib/admin-api.ts`).
+ * (bearer autentizace přes `lib/api.ts`).
  *
  * Jediný endpoint, druh reportu se volí parametrem `kind`. Odpověď chodí ve v2
  * obálce `{ data }`, chyba jako `{ error: { code, message } }` — rozbaluje se tady,

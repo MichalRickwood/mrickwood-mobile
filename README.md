@@ -74,7 +74,7 @@ eas build --platform ios --profile development
 - **Nativní modul = nutný EAS build, OTA nestačí** (např. `expo-local-authentication`, `react-native-purchases`). Opravnou verzi do obchodů odeslat sama, novou verzi s funkcemi nebo cenami nejdřív ukázat Michalovi.
 - Číslo WhatsApp podpory je centrálně `site.ts whatsappNumber` / `config.ts SUPPORT_WHATSAPP_URL`.
 - **i18n:** `lib/i18n/translations.ts` (`Dict` vynucuje kompletní klíče), 10 jazyků vč. ja přes `dict-ja.json`; postup `mrickwood-web/docs/ADDING_A_LANGUAGE.md`.
-- **Admin záložka:** jen `user.role === "ADMIN"`, parita s webem přes `/api/v2/admin/*` (`withAuth(handler, { requireAdmin: true })`, `adminApi` v `lib/admin-api.ts`); „pauza“ subscription = `cancelAtPeriodEnd`. Administrace Veritry se postupně převádí do RWX Admin mobilu (most `/api/mobile/admin/veritra/<cesta>`, viz `rwx-admin/mobile`). Mazat admin obrazovky v tomto repu až po Michalově testu.
+- **Administrace** v aplikaci není (fáze 4, V-2026-4679): správa Veritry je v RWX Admin (podpora.rickwood.cz › Veritra) nad `/api/v2/admin/*`. Reporty (`lib/reporty-api.ts`) používají `/api/v2/admin/veritra-reporty`, protože jde o službu zákazníkům.
 - **AI funkce:** AI analýza zakázky a příprava dokumentace (SSE přes XHR `lib/sse.ts`, soubory `lib/file-open.ts`); kredit mobil jen zobrazuje, dobití odkazuje na web. „Otevřít v AI asistentovi“ viz `mrickwood-web/docs/AI.md`.
 - **Logování aktivity:** `UserActivity` zapisuje web (`/api/track`) i mobil (`lib/tracker.ts` → `/api/v2/track`, batch 20) a `withAuth` pro mobilní mutace; `User.lastSeenAt` z mobilu se touchuje v `identifyByJwt` (throttle 15 min).
 
