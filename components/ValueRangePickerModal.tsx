@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 import { useI18n } from "@/lib/i18n";
+import { useKurzFiltru, zCzk, zPole } from "@/lib/mena-filtru";
 import { useTheme } from "@/lib/theme-context";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
 
@@ -30,20 +31,22 @@ export default function ValueRangePickerModal({
   onClose,
   onApply,
 }: Props) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  // Limity chodí v CZK, pole jsou v měně jazyka (česky Kč, jinak EUR).
+  const kurz = useKurzFiltru(locale);
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
-  const [minStr, setMinStr] = useState(initialMin != null ? String(initialMin) : "");
-  const [maxStr, setMaxStr] = useState(initialMax != null ? String(initialMax) : "");
+  const [minStr, setMinStr] = useState(initialMin != null ? String(zCzk(initialMin, kurz)) : "");
+  const [maxStr, setMaxStr] = useState(initialMax != null ? String(zCzk(initialMax, kurz)) : "");
   const [includeUnknown, setIncludeUnknown] = useState(initialIncludeUnknown);
 
   useEffect(() => {
     if (visible) {
-      setMinStr(initialMin != null ? String(initialMin) : "");
-      setMaxStr(initialMax != null ? String(initialMax) : "");
+      setMinStr(initialMin != null ? String(zCzk(initialMin, kurz)) : "");
+      setMaxStr(initialMax != null ? String(zCzk(initialMax, kurz)) : "");
       setIncludeUnknown(initialIncludeUnknown);
     }
-  }, [visible, initialMin, initialMax, initialIncludeUnknown]);
+  }, [visible, initialMin, initialMax, initialIncludeUnknown, kurz]);
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -85,7 +88,7 @@ export default function ValueRangePickerModal({
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() => {
-                onApply(minStr ? Number(minStr) || null : null, maxStr ? Number(maxStr) || null : null, includeUnknown);
+                onApply(zPole(minStr, initialMin, kurz), zPole(maxStr, initialMax, kurz), includeUnknown);
                 onClose();
               }}
               style={styles.applyBtn}

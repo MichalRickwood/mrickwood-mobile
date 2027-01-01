@@ -31,20 +31,13 @@ import {
 import { useLokalneVyloucene, useToggleTenderPreference } from "@/lib/use-tender-preference";
 import { reportClientError } from "@/lib/tracker";
 import { useTheme } from "@/lib/theme-context";
+import { kratce, useKurzFiltru } from "@/lib/mena-filtru";
 import { useI18n } from "@/lib/i18n";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
 
 type FilterT = ReturnType<typeof useI18n>["t"];
 
 const LAST_FILTER_KEY = "veritra.lastFilterId";
-
-function fmtMoney(n: number): string {
-  return n >= 1_000_000
-    ? `${(n / 1_000_000).toFixed(n % 1_000_000 === 0 ? 0 : 1)}M`
-    : n >= 1_000
-      ? `${Math.round(n / 1_000)}k`
-      : String(n);
-}
 
 function fmtIsoShort(iso: string): string {
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
@@ -64,17 +57,18 @@ function deadlineChipLabel(from: string | null, to: string | null, t: FilterT): 
   return t("filters", "chipDeadlineTo", { date: fmtIsoShort(to!) });
 }
 
-function valueChipLabel(min: number | null, max: number | null, t: FilterT): string {
+function valueChipLabel(min: number | null, max: number | null, t: FilterT, kurz: number): string {
   if (min == null && max == null) return t("filters", "chipPrice");
-  if (min != null && max != null) return `${fmtMoney(min)} – ${fmtMoney(max)} ${t("filters", "currencyCzk")}`;
-  if (min != null) return t("filters", "chipPriceFrom", { value: fmtMoney(min) });
-  return t("filters", "chipPriceTo", { value: fmtMoney(max!) });
+  if (min != null && max != null) return `${kratce(min, kurz)} – ${kratce(max, kurz)} ${t("filters", "currencyFilter")}`;
+  if (min != null) return t("filters", "chipPriceFrom", { value: kratce(min, kurz) });
+  return t("filters", "chipPriceTo", { value: kratce(max!, kurz) });
 }
 
 export default function MatchesScreen() {
   const router = useRouter();
   const { colors } = useTheme();
   const { t, locale } = useI18n();
+  const kurz = useKurzFiltru(locale);
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const qc = useQueryClient();
   const [activeFilterId, setActiveFilterId] = useState<string | null>(null);
@@ -661,7 +655,7 @@ export default function MatchesScreen() {
                     styles.adHocChipTextActive,
                 ]}
               >
-                {valueChipLabel(adHoc.minValue, adHoc.maxValue, t)}
+                {valueChipLabel(adHoc.minValue, adHoc.maxValue, t, kurz)}
               </Text>
             </Pressable>
             <Pressable

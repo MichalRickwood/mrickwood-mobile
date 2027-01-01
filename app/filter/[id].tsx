@@ -23,6 +23,7 @@ import ValueRangePickerModal from "@/components/ValueRangePickerModal";
 import CategoryPickerModal from "@/components/CategoryPickerModal";
 import CpvPickerModal from "@/components/CpvPickerModal";
 import ZadavatelPickerModal from "@/components/ZadavatelPickerModal";
+import { kratce, useKurzFiltru } from "@/lib/mena-filtru";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme-context";
 import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
@@ -35,19 +36,13 @@ import { fontSize, radius, spacing, type Colors } from "@/constants/theme";
  */
 type FilterMode = "keywords" | "industry" | "cpv";
 
-function fmtMoney(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n % 1_000_000 === 0 ? 0 : 1)}M`;
-  if (n >= 1_000) return `${Math.round(n / 1_000)}k`;
-  return String(n);
-}
-
 type FilterT = ReturnType<typeof useI18n>["t"];
 
-function valueRangeLabel(min: number | null, max: number | null, anyLabel: string, t: FilterT): string {
+function valueRangeLabel(min: number | null, max: number | null, anyLabel: string, t: FilterT, kurz: number): string {
   if (min == null && max == null) return anyLabel;
-  if (min != null && max != null) return `${fmtMoney(min)} – ${fmtMoney(max)} ${t("filters", "currencyCzk")}`;
-  if (min != null) return t("filters", "chipPriceFrom", { value: fmtMoney(min) });
-  return t("filters", "chipPriceTo", { value: fmtMoney(max!) });
+  if (min != null && max != null) return `${kratce(min, kurz)} – ${kratce(max, kurz)} ${t("filters", "currencyFilter")}`;
+  if (min != null) return t("filters", "chipPriceFrom", { value: kratce(min, kurz) });
+  return t("filters", "chipPriceTo", { value: kratce(max!, kurz) });
 }
 
 export default function FilterFormScreen() {
@@ -55,6 +50,7 @@ export default function FilterFormScreen() {
   const router = useRouter();
   const qc = useQueryClient();
   const { t, locale } = useI18n();
+  const kurz = useKurzFiltru(locale);
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const isNew = id === "new";
@@ -244,7 +240,7 @@ export default function FilterFormScreen() {
         ? regionLabel(regions[0], locale)
         : t("matches", "filterFormPickCount", { count: String(regions.length) });
 
-  const valueSummary = valueRangeLabel(minValue, maxValue, t("matches", "filterFormValueAny"), t);
+  const valueSummary = valueRangeLabel(minValue, maxValue, t("matches", "filterFormValueAny"), t, kurz);
 
   const zadavatelSummary =
     zadavatele.length === 0

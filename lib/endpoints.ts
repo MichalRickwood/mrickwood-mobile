@@ -803,6 +803,12 @@ export const endpoints = {
     const r = await api.get<{ data: OnboardingMapa }>("/api/v2/onboarding/mapa", { params: { zeme, locale } });
     return r.data;
   },
+  /** Kolik CZK je 1 EUR — kurz, kterým server porovnává limity hodnoty ve filtrech. */
+  kurzFiltru: async (): Promise<number> => {
+    const r = await api.get<{ data: { czkZaEur: number } }>("/api/v2/leads/kurz");
+    if (!(r.data.czkZaEur > 0)) throw new Error("kurz");
+    return r.data.czkZaEur;
+  },
   /** Kolik zakázek týdně by filtr poslal + 5 příkladů. */
   onboardingNahled: async (volba: OnboardingVolba) => {
     const r = await api.post<{ data: OnboardingNahled }>("/api/v2/onboarding/filtr/nahled", volba, { timeoutMs: 60_000 });

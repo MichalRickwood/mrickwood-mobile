@@ -14,6 +14,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { endpoints } from "@/lib/endpoints";
 import { ApiError } from "@/lib/api";
 import { regionLabel } from "@/lib/nuts-cz";
+import { kratce, useKurzFiltru } from "@/lib/mena-filtru";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme-context";
 import type { AdHocFilter } from "@/lib/ad-hoc-filter";
@@ -27,15 +28,9 @@ interface Props {
   onSaved: (newFilterId: string) => void;
 }
 
-// Stejný kompaktní formát jako chips v seznamu (5M / 500k) — jazykově neutrální.
-function formatMoney(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n % 1_000_000 === 0 ? 0 : 1)}M`;
-  if (n >= 1_000) return `${Math.round(n / 1_000)}k`;
-  return String(n);
-}
-
 export default function SaveFilterModal({ visible, adHoc, onClose, onSaved }: Props) {
   const { t, locale } = useI18n();
+  const kurz = useKurzFiltru(locale);
   const { colors } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const qc = useQueryClient();
@@ -121,10 +116,10 @@ export default function SaveFilterModal({ visible, adHoc, onClose, onSaved }: Pr
                 label={t("filters", "saveSummaryValue")}
                 value={[
                   adHoc.minValue
-                    ? t("filters", "chipPriceFrom", { value: formatMoney(adHoc.minValue) })
+                    ? t("filters", "chipPriceFrom", { value: kratce(adHoc.minValue, kurz) })
                     : "",
                   adHoc.maxValue
-                    ? t("filters", "chipPriceTo", { value: formatMoney(adHoc.maxValue) })
+                    ? t("filters", "chipPriceTo", { value: kratce(adHoc.maxValue, kurz) })
                     : "",
                 ]
                   .filter(Boolean)
